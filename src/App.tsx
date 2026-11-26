@@ -45,7 +45,7 @@ const T = {
     awardK: 'За членовите', awardT: 'Член на месецот добива маица, на подарок',
     awardP: ['Roster сам го наоѓа најредовниот член. Вие го прогласувате и ни кажувате име, презиме и број на маица. Ние ја изработуваме, со логото на вашата теретана и „powered by Roster“, ', 'бесплатно', ', како подарок и благодарност од тимот на Roster за секој член што е дел од приказната на теретаната.'],
     awardM: 'Членот и теретаната го споделуваат на Instagram. Мотивација за членовите, бесплатна реклама за вас.',
-    tee: { title: 'Член на месецот', name: 'Ана П.', logo1: 'Логото на', logo2: 'теретаната', aria: 'Маица: логото на теретаната на средина, име на членот на градите, powered by Roster' },
+    tee: { title: 'Член на месецот', month: 'Ноември 2026', name: 'Ана Петровска', logo1: 'Логото на', logo2: 'теретаната', aria: 'Маица: логото на теретаната на средина, име на членот на градите, powered by Roster' },
     stepsT: 'Од тетратка до Roster за еден ден',
     steps: [
       ['Средба', '15 минути во вашата теретана. Ви покажувам на вашиот таблет, без обврска.'],
@@ -107,7 +107,7 @@ const T = {
     awardK: 'For members', awardT: 'Member of the month gets a T-shirt, as a gift',
     awardP: ['Roster finds the most regular member on its own. You announce them and tell us their name and T-shirt size. We make it, with your gym’s logo and “powered by Roster”, ', 'free', ', as a gift and a thank-you from the Roster team to every member who is part of the gym’s story.'],
     awardM: 'The member and the gym share it on Instagram. Motivation for members, free advertising for you.',
-    tee: { title: 'Member of the month', name: 'Ana P.', logo1: 'Your gym’s', logo2: 'logo', aria: 'T-shirt: the gym’s logo in the middle, the member’s name on the chest, powered by Roster' },
+    tee: { title: 'Member of the month', month: 'November 2026', name: 'Ana Petrovska', logo1: 'Your gym’s', logo2: 'logo', aria: 'T-shirt: the gym’s logo in the middle, the member’s name on the chest, powered by Roster' },
     stepsT: 'From notebook to Roster in one day',
     steps: [
       ['Meeting', '15 minutes at your gym. I show you on your own tablet, no obligation.'],
@@ -368,6 +368,14 @@ export default function App() {
 }
 
 function Tee({ t }: { t: Dict }) {
+  // centre the "powered by Roster" line once its fonts are in
+  const txt = useRef<SVGTextElement>(null)
+  const [off, setOff] = useState(-105)
+  useEffect(() => {
+    const fit = () => { const w = txt.current?.getComputedTextLength(); if (w) setOff(-(36 + w) / 2) }
+    fit(); document.fonts?.ready.then(fit).catch(() => {})
+  }, [t])
+  // the same print as the shirt preview in the Roster app: the chest on the wearer's left, the gym's logo and "powered by Roster" in the middle
   return (
     <svg className="tee" viewBox="0 0 520 560" role="img" aria-label={t.tee.aria}>
       <defs>
@@ -375,12 +383,23 @@ function Tee({ t }: { t: Dict }) {
       </defs>
       <path d="M190 30 Q260 70 330 30 L470 90 L430 210 L410 200 L410 530 L110 530 L110 200 L90 210 L50 90 Z" fill="url(#tg)" />
       <path d="M190 30 Q260 70 330 30" fill="none" stroke="#33383E" strokeWidth="10" />
-      <text x="345" y="140" fill="#FF7A5E" fontFamily="Manrope, sans-serif" fontSize="15" fontWeight="700" textAnchor="middle">{t.tee.title}</text>
-      <text x="345" y="162" fill="#F3F4F1" fontFamily="Manrope, sans-serif" fontSize="17" fontStyle="italic" textAnchor="middle">{t.tee.name}</text>
-      <rect x="195" y="230" width="130" height="130" rx="28" fill="none" stroke="#F3F4F1" strokeWidth="3" strokeDasharray="10 8" />
-      <text x="260" y="290" fill="#F3F4F1" fontFamily="Inter, sans-serif" fontSize="16" fontWeight="600" textAnchor="middle">{t.tee.logo1}</text>
-      <text x="260" y="312" fill="#F3F4F1" fontFamily="Inter, sans-serif" fontSize="16" fontWeight="600" textAnchor="middle">{t.tee.logo2}</text>
-      <text x="260" y="420" fill="#F3F4F1" fontFamily="Manrope, sans-serif" fontSize="26" fontWeight="800" textAnchor="middle">powered by Roster</text>
+      <g textAnchor="middle">
+        <text x="345" y="128" fill="#FF4D2E" fontFamily="'Cormorant Garamond', Georgia, serif" fontStyle="italic" fontWeight="600" fontSize="17">{t.tee.title}</text>
+        <text x="345" y="143" fill="rgba(255,255,255,.7)" fontFamily="Inter, sans-serif" fontWeight="500" fontSize="9.5">{t.tee.month}</text>
+        <text x="345" y="170" fill="#FFFFFF" fontFamily="'Marck Script', cursive" fontSize="19">{t.tee.name}</text>
+      </g>
+      <rect x="185" y="215" width="150" height="150" rx="30" fill="none" stroke="rgba(255,255,255,.55)" strokeWidth="2.5" strokeDasharray="10 8" />
+      <text x="260" y="286" fill="rgba(255,255,255,.8)" fontFamily="Inter, sans-serif" fontSize="15" fontWeight="600" textAnchor="middle">{t.tee.logo1}</text>
+      <text x="260" y="306" fill="rgba(255,255,255,.8)" fontFamily="Inter, sans-serif" fontSize="15" fontWeight="600" textAnchor="middle">{t.tee.logo2}</text>
+      <g transform="translate(260 440)">
+        <g transform={`translate(${off} 0)`}>
+          <rect x="0" y="-21" width="26" height="26" rx="7.3" fill="#FF4D2E" />
+          <g stroke="#111315" strokeWidth="2.4" strokeLinecap="round">
+            <path d="M5.2 -8 H20.8" /><path d="M6.4 -12.7 V-3.3" /><path d="M19.6 -12.7 V-3.3" />
+          </g>
+          <text ref={txt} x="36" y="0" fontSize="20"><tspan fill="rgba(255,255,255,.7)" fontFamily="Inter, sans-serif" fontWeight="500">powered by </tspan><tspan fill="#FFFFFF" fontFamily="Manrope, sans-serif" fontWeight="800">Roster</tspan></text>
+        </g>
+      </g>
     </svg>
   )
 }
