@@ -1,0 +1,386 @@
+// roster.mk: the site a gym owner opens after the meeting. Everything here is true today; no made-up clients or numbers.
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+
+const Hero3D = lazy(() => import('./Hero3D'))
+
+const PHONE = '075 549 499'
+const PHONE_TEL = '+38975549499'
+
+export type Lang = 'mk' | 'en'
+type Theme = 'dark' | 'light'
+const store = { get: (k: string) => { try { return localStorage.getItem(k) } catch { return null } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* private mode */ } } }
+
+const T = {
+  mk: {
+    name: 'Давид', nav: ['Предности', 'Почеток', 'Понуда', 'Прашања'], contact: 'Контакт', home: 'Roster, почеток',
+    kicker: 'Софтвер за теретани · Скопје', h1a: 'Теретаната', h1b: 'во вашиот џеб.',
+    lead: 'Членови, влезови со QR код, наплата и каса на едно место. Направено од човек што години работел на рецепција и знае каде се губат парите.',
+    cta: 'Закажи бесплатна средба', copied: 'Копирано',
+    facts: [['3 месеци', 'бесплатно'], ['1 ден', 'до старт'], ['0', 'хартија']],
+    whyK: 'Зошто Roster',
+    quote: '„Работев на рецепција со Remaris. Кога ќе паднеше интернетот, немаше никаков систем. Пишувавме на лист хартија, а потоа еден по еден одевме кај менаџерите да го искуцаме сè, под надзор и притисок. Затоа направив систем што рецепцијата не ја остава сама.“',
+    founder: 'основач на Roster',
+    pillarsT: 'Три работи што тетратката не може',
+    pillars: [
+      ['Без интернет', 'Рецепцијата не застанува', 'Кога ќе падне интернетот, влезовите и наплатите се чуваат во таблетот и се испраќаат сами кога ќе се врати, со точното време. Без хартија, без двојно внесување.'],
+      ['Каса', 'Касата се совпаѓа, секоја вечер', 'Секоја смена се брои посебно, без рецепционерот да знае колку треба да има. Грешка се поправа со сторно, никогаш со бришење. Дневниот извештај го споредува Z-извештајот од фискалната каса со Roster.'],
+      ['QR', 'Никој не влегува бесплатно', 'QR-кодот од телефонот на членот важи за едно скенирање. Слика од екранот пратена на другар не работи. Истечена членарина се гледа веднаш, а секој рачен влез е запишан со име и време.'],
+    ],
+    ownerK: 'За сопственикот', ownerT: 'Знаете што се случува, и кога не сте таму',
+    ownerP: 'Од дома, од одмор, од телефон: кој е внатре, колку е наплатено, која смена има разлика и кому му истекува членарината. Секоја вечер дневен извештај за цела рецепција, спореден со Z-извештајот од фискалната каса.',
+    ticks: ['Смените се бројат слепо, секоја посебно', 'Чесниот рецепционер има доказ дека е чесен', 'Известување за секое сторно и разлика'],
+    scr: { live: 'во живо', inside: 'Во теретана сега', paid: 'Наплатено денес', diff: 'Смена со разлика', cur: 'ден.', locker: 'Ормар', manual: 'рачно', note: 'Примерен приказ со измислени имиња.', aria: 'Примерен приказ на екранот на сопственикот',
+      rows: [['Ана Петровска', 'QR', '07:12', '14'], ['Марко Илиевски', 'QR', '07:18', '3'], ['Елена Стојанова', 'FitKit', '07:25', '22'], ['Игор Трајков', 'm', '07:31', '']] },
+    featT: 'Сè што рецепцијата прави секој ден',
+    features: [
+      ['FitKit и партнери', 'Гостите од FitKit се внесуваат со еден клик. Месечен извештај по датум и име, за споредба со нивната пресметка.'],
+      ['Апликација за членови', 'Членарина, посети и серија на доаѓање. Се отвора од QR на постерот, без продавница за апликации.'],
+      ['Ормарчиња и клучеви', 'Ормарчето се доделува при влез. Се гледа кој клуч не е вратен и кој е изгубен.'],
+      ['Фактури на фирми', 'Членарина што ја плаќа фирмата, со фактура, рок и потсетник за неплатените.'],
+      ['Одложено и замрзнато', '„Ќе платам утре“ се води како долг. Членарината се замрзнува кога членот е болен или патува.'],
+      ['Надзор', 'Разлика во каса, сторно, рачен влез, смена што останала отворена: сè стигнува до сопственикот, со име.'],
+      ['Сите податоци во Excel', 'Со едно копче, кога сакате: членови, плаќања, посети, смени. Податоците се ваши.'],
+      ['Македонски и англиски', 'За рецепцијата и за членовите, со светла и темна тема, на компјутер, таблет и телефон.'],
+    ],
+    awardK: 'За членовите', awardT: 'Член на месецот добива маица, на подарок',
+    awardP: ['Roster сам го наоѓа најредовниот член. Вие го прогласувате и ни кажувате име, презиме и број на маица. Ние ја изработуваме, со логото на вашата теретана и „powered by Roster“, ', 'бесплатно', ', како подарок и благодарност од тимот на Roster за секој член што е дел од приказната на теретаната.'],
+    awardM: 'Членот и теретаната го споделуваат на Instagram. Мотивација за членовите, бесплатна реклама за вас.',
+    tee: { title: 'Член на месецот', name: 'Ана П.', logo1: 'Логото на', logo2: 'теретаната', aria: 'Маица: логото на теретаната на средина, име на членот на градите, powered by Roster' },
+    stepsT: 'Од тетратка до Roster за еден ден',
+    steps: [
+      ['Средба', '15 минути во вашата теретана. Ви покажувам на вашиот таблет, без обврска.'],
+      ['Поставување', 'Еден час заедно: цени, вработени, ормарчиња. Членовите ги префрламе од Excel одеднаш.'],
+      ['Обука', '15 минути со рецепционерите. Сè е на македонски, со големи копчиња.'],
+      ['Првите денови', 'Јас сум на рецепција во најголемата гужва, рамо до рамо со вашиот тим.'],
+    ],
+    trustT: 'Вашите податоци се ваши',
+    trust: [['Извоз во секое време', 'Сите податоци во еден Excel-фајл, со едно копче, без да прашувате никого.'], ['Писмена гаранција', 'Ако Roster некогаш престане: известување најмалку 3 месеци однапред, а платеното се враќа.'], ['Одвоено и заштитено', 'Секоја теретана ги гледа само своите податоци. Шифрите се чуваат шифрирани.']],
+    offerK: 'Пилот понуда', offerT: '3 месеци бесплатно, потоа основачка цена засекогаш', per: 'ден. месечно',
+    offerP: 'Само за првите 3 теретани. Во замена барам повратна информација и дозвола да ве спомнам како клиент, ако сте задоволни.',
+    tiers: [['Старт', 'до 150 членови', '1.490 ден.'], ['Стандард', 'до 500 членови', '2.490 ден.'], ['Ланец', 'повеќе подружници', 'по договор']],
+    offerS: 'Цени месечно. Без долг договор: прекинувате кога сакате. Годишно плаќате 10 месеци, добивате 12.',
+    faqT: 'Прашања што ги поставуваат сопствениците',
+    faq: [
+      ['Што ако падне интернетот?', 'Рецепцијата работи и понатаму. Сè што ќе се направи се чува во таблетот и се испраќа само кога интернетот ќе се врати.'],
+      ['Што со членовите без паметен телефон?', 'Рецепцијата ги пушта по име, за пет секунди. Секој рачен влез е запишан, кој го внел и во колку часот.'],
+      ['Дали Roster издава фискални сметки?', 'Не. Фискалната каса се користи како и досега. Roster води евиденција и во дневниот извештај го споредува Z-извештајот со наплатите.'],
+      ['Работи ли со FitKit?', 'Да. Посетата се потврдува во апликацијата на FitKit како и досега, а во Roster се запишува со еден клик и влегува во месечниот извештај.'],
+      ['Што ако Roster престане да работи?', 'Податоците ги симнувате во Excel кога сакате. Во условите пишува: најмалку 3 месеци писмено известување однапред, а платеното се враќа.'],
+      ['Колку трае да почнеме?', 'Еден ден. Вечерта поставуваме и ги внесуваме членовите, утрото обука, и теретаната работи со Roster.'],
+    ],
+    endT: 'Да почнеме?', endP: 'Еден час заедно и вашата теретана е во Roster. Првите 3 месеци не плаќате ништо.', city: 'iomys, Скопје',
+    foot: '© 2026 iomys · Скопје · Направено во Македонија', theme: ['Светла тема', 'Темна тема'], lang: 'English',
+    phone: { hello: 'Добредојде,', member: 'Ана Петровска', once: 'Важи за едно скенирање', active: 'Членарина активна', until: 'до 31.12 · серија 12 недели' },
+    canvas: 'Телефон на член со QR код за влез во теретана',
+  },
+  en: {
+    name: 'David', nav: ['Benefits', 'Getting started', 'Offer', 'FAQ'], contact: 'Contact', home: 'Roster, home',
+    kicker: 'Gym software · Skopje', h1a: 'Your gym,', h1b: 'in your pocket.',
+    lead: 'Members, QR check-ins, payments and the till in one place. Built by someone who spent years at a front desk and knows where the money slips away.',
+    cta: 'Book a free meeting', copied: 'Copied',
+    facts: [['3 months', 'free'], ['1 day', 'to go live'], ['0', 'paper']],
+    whyK: 'Why Roster',
+    quote: '“I worked a front desk on Remaris. When the internet went down, there was no system at all. We wrote everything on paper, then one by one went to the managers to type it all in, under supervision and pressure. So I built a system that never leaves the front desk alone.”',
+    founder: 'founder of Roster',
+    pillarsT: 'Three things a notebook can’t do',
+    pillars: [
+      ['Offline', 'The front desk never stops', 'When the internet drops, check-ins and payments are kept on the tablet and sent on their own when it returns, with the exact time. No paper, no typing it twice.'],
+      ['Till', 'The till adds up, every night', 'Each shift is counted on its own, without the receptionist knowing what should be there. Mistakes are fixed with a storno, never deleted. The daily report checks the fiscal register’s Z report against Roster.'],
+      ['QR', 'Nobody trains for free', 'The QR code on the member’s phone works for one scan. A screenshot sent to a friend doesn’t work. An expired membership shows at once, and every manual check-in is logged with name and time.'],
+    ],
+    ownerK: 'For the owner', ownerT: 'Know what happens, even when you’re not there',
+    ownerP: 'From home, on holiday, on your phone: who is inside, what was taken, which shift is short and whose membership is ending. Every evening a daily report for the whole front desk, checked against the fiscal register’s Z report.',
+    ticks: ['Shifts are counted blind, each on its own', 'An honest receptionist has proof of it', 'An alert for every storno and difference'],
+    scr: { live: 'live', inside: 'In the gym now', paid: 'Taken today', diff: 'Shift difference', cur: 'MKD', locker: 'Locker', manual: 'manual', note: 'Sample view with made-up names.', aria: 'Sample view of the owner’s screen',
+      rows: [['Ana Petrovska', 'QR', '07:12', '14'], ['Marko Ilievski', 'QR', '07:18', '3'], ['Elena Stojanova', 'FitKit', '07:25', '22'], ['Igor Trajkov', 'm', '07:31', '']] },
+    featT: 'Everything the front desk does every day',
+    features: [
+      ['FitKit and partners', 'FitKit guests are checked in with one click. A monthly report by date and name, to check against their statement.'],
+      ['Member app', 'Membership, visits and attendance streak. Opened from the QR on the poster, no app store needed.'],
+      ['Lockers and keys', 'A locker is assigned at check-in. You see which key wasn’t returned and which was lost.'],
+      ['Company invoices', 'Memberships paid by a company, with an invoice, due date and a reminder for unpaid ones.'],
+      ['Pay later and freeze', '“I’ll pay tomorrow” is kept as a debt. A membership can be frozen when a member is ill or travelling.'],
+      ['Oversight', 'Till differences, stornos, manual check-ins, a shift left open: it all reaches the owner, with a name.'],
+      ['All your data in Excel', 'One click, whenever you like: members, payments, visits, shifts. The data is yours.'],
+      ['Macedonian and English', 'For the front desk and for members, light and dark, on computer, tablet and phone.'],
+    ],
+    awardK: 'For members', awardT: 'Member of the month gets a T-shirt, as a gift',
+    awardP: ['Roster finds the most regular member on its own. You announce them and tell us their name and T-shirt size. We make it, with your gym’s logo and “powered by Roster”, ', 'free', ', as a gift and a thank-you from the Roster team to every member who is part of the gym’s story.'],
+    awardM: 'The member and the gym share it on Instagram. Motivation for members, free advertising for you.',
+    tee: { title: 'Member of the month', name: 'Ana P.', logo1: 'Your gym’s', logo2: 'logo', aria: 'T-shirt: the gym’s logo in the middle, the member’s name on the chest, powered by Roster' },
+    stepsT: 'From notebook to Roster in one day',
+    steps: [
+      ['Meeting', '15 minutes at your gym. I show you on your own tablet, no obligation.'],
+      ['Setup', 'One hour together: prices, staff, lockers. Members come over from Excel all at once.'],
+      ['Training', '15 minutes with your receptionists. All in Macedonian, with big buttons.'],
+      ['The first days', 'I’m at the front desk at the busiest hours, side by side with your team.'],
+    ],
+    trustT: 'Your data is yours',
+    trust: [['Export any time', 'All your data in one Excel file, one click, without asking anyone.'], ['A written guarantee', 'If Roster ever stops: at least 3 months’ notice, and paid time is refunded.'], ['Separate and protected', 'Each gym sees only its own data. Passwords are stored encrypted.']],
+    offerK: 'Pilot offer', offerT: '3 months free, then a founding price for good', per: 'MKD a month',
+    offerP: 'Only for the first 3 gyms. In return I ask for feedback, and permission to name you as a client if you’re happy.',
+    tiers: [['Start', 'up to 150 members', '1,490 MKD'], ['Standard', 'up to 500 members', '2,490 MKD'], ['Chain', 'several branches', 'by agreement']],
+    offerS: 'Monthly prices. No long contract: stop whenever you like. Pay yearly: 10 months for 12.',
+    faqT: 'Questions owners ask',
+    faq: [
+      ['What if the internet goes down?', 'The front desk keeps working. Everything is kept on the tablet and sent on its own when the internet is back.'],
+      ['What about members without a smartphone?', 'The front desk checks them in by name in five seconds. Every manual check-in is logged: who did it and when.'],
+      ['Does Roster issue fiscal receipts?', 'No. You keep using your fiscal register. Roster keeps the records, and the daily report checks the Z report against the payments.'],
+      ['Does it work with FitKit?', 'Yes. The visit is confirmed in the FitKit app as before, recorded in Roster with one click, and counted in the monthly report.'],
+      ['What if Roster stops working?', 'You can download your data to Excel at any time. The terms promise at least 3 months’ written notice, and paid time is refunded.'],
+      ['How long does it take to start?', 'One day. Setup and members in the evening, training in the morning, and the gym runs on Roster.'],
+    ],
+    endT: 'Shall we start?', endP: 'One hour together and your gym is on Roster. You pay nothing for the first 3 months.', city: 'iomys, Skopje',
+    foot: '© 2026 iomys · Skopje · Made in North Macedonia', theme: ['Light theme', 'Dark theme'], lang: 'Македонски',
+    phone: { hello: 'Welcome,', member: 'Ana Petrovska', once: 'Valid for one scan', active: 'Membership active', until: 'until 31.12 · 12-week streak' },
+    canvas: 'A member’s phone with a QR code for the gym entrance',
+  },
+}
+export type Dict = typeof T.mk
+
+/** Reveal on scroll. */
+function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect() } }, { threshold: 0.15 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return <div ref={ref} className={'reveal ' + (on ? 'in ' : '') + className} style={{ transitionDelay: delay + 'ms' }}>{children}</div>
+}
+
+/** A card that leans toward the pointer, in 3D. */
+function Tilt({ children, className = '' }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const move = (e: React.PointerEvent) => {
+    const el = ref.current; if (!el || e.pointerType !== 'mouse') return
+    const r = el.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5
+    el.style.transform = `perspective(900px) rotateX(${-y * 8}deg) rotateY(${x * 10}deg) translateZ(0)`
+    el.style.setProperty('--gx', (x + 0.5) * 100 + '%'); el.style.setProperty('--gy', (y + 0.5) * 100 + '%')
+  }
+  const leave = () => { if (ref.current) ref.current.style.transform = '' }
+  return <div ref={ref} className={'tilt ' + className} onPointerMove={move} onPointerLeave={leave}>{children}</div>
+}
+
+function Logo({ size = 34 }: { size?: number }) {
+  return (
+    <span className="logo">
+      <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="12" fill="#FF4D2E" />
+        <g fill="#111315" transform="translate(24 24) rotate(-28) scale(1.45) translate(-12 -12)">
+          <rect x="7.5" y="10.9" width="9" height="2.2" rx="1.1" /><rect x="1.6" y="8.2" width="2.4" height="7.6" rx="1.1" opacity=".75" />
+          <rect x="4.4" y="5.4" width="3.3" height="13.2" rx="1.4" /><rect x="16.3" y="5.4" width="3.3" height="13.2" rx="1.4" />
+          <rect x="20" y="8.2" width="2.4" height="7.6" rx="1.1" opacity=".75" />
+        </g>
+      </svg>
+      <b>Roster</b>
+    </span>
+  )
+}
+
+function CallButton({ t, big }: { t: Dict; big?: boolean }) {
+  const [copied, setCopied] = useState(false)
+  return (
+    <span className="call">
+      <a className={'btn primary' + (big ? ' big' : '')} href={'tel:' + PHONE_TEL}>{t.cta}</a>
+      <button className="btn ghost" onClick={async () => { try { await navigator.clipboard.writeText(PHONE); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch { /* the number is shown anyway */ } }}>
+        {copied ? t.copied : PHONE}
+      </button>
+    </span>
+  )
+}
+
+/** A believable view of the owner's screen, built in HTML. */
+function OwnerScreen({ t }: { t: Dict }) {
+  const s = t.scr
+  return (
+    <div className="screen" aria-label={s.aria}>
+      <div className="screen-top"><Logo size={22} /><span className="dot-live">{s.live}</span></div>
+      <div className="kpis">
+        <div><small>{s.inside}</small><b>23</b></div>
+        <div><small>{s.paid}</small><b>18.400 <i>{s.cur}</i></b></div>
+        <div className="warn"><small>{s.diff}</small><b>−200 <i>{s.cur}</i></b></div>
+      </div>
+      <ul className="feed">
+        {s.rows.map(([n, h, tm, l]) => (
+          <li key={n}><span className="av">{n.split(' ').map((w) => w[0]).join('')}</span><span className="who"><b>{n}</b><small>{l ? s.locker + ' ' + l : '—'}</small></span>
+            <span className={'tag ' + (h === 'FitKit' ? 'fk' : h === 'm' ? 'mn' : '')}>{h === 'm' ? s.manual : h}</span><time>{tm}</time></li>
+        ))}
+      </ul>
+      <p className="screen-note">{s.note}</p>
+    </div>
+  )
+}
+
+function Toggles({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang; setLang: (l: Lang) => void; theme: Theme; setTheme: (x: Theme) => void }) {
+  return (
+    <span className="toggles">
+      <button className="tog" onClick={() => setLang(lang === 'mk' ? 'en' : 'mk')} aria-label={t.lang}>{lang === 'mk' ? 'EN' : 'MK'}</button>
+      <button className="tog" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? t.theme[0] : t.theme[1]}>
+        {theme === 'dark'
+          ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>}
+      </button>
+    </span>
+  )
+}
+
+export default function App() {
+  const [lang, setLangS] = useState<Lang>(() => (store.get('roster.site.lang') as Lang) ?? 'mk')
+  const [theme, setThemeS] = useState<Theme>(() => (store.get('roster.site.theme') as Theme) ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
+  const setLang = (l: Lang) => { setLangS(l); store.set('roster.site.lang', l) }
+  const setTheme = (x: Theme) => { setThemeS(x); store.set('roster.site.theme', x) }
+  useEffect(() => { document.documentElement.lang = lang; document.title = lang === 'mk' ? 'Roster: софтвер за теретани' : 'Roster: gym software' }, [lang])
+  useEffect(() => { document.documentElement.dataset.theme = theme; document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#111315' : '#F3F4F1') }, [theme])
+  const t = T[lang]
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => { const f = () => setScrolled(scrollY > 20); addEventListener('scroll', f, { passive: true }); f(); return () => removeEventListener('scroll', f) }, [])
+  const [open, setOpen] = useState<number | null>(0)
+  const ids = ['prednosti', 'pocetok', 'ponuda', 'prasanja']
+
+  return (
+    <>
+      <header className={'nav' + (scrolled ? ' solid' : '')}>
+        <a href="#top" aria-label={t.home}><Logo /></a>
+        <nav className="links">{t.nav.map((n, i) => <a key={n} href={'#' + ids[i]}>{n}</a>)}</nav>
+        <span className="nav-right"><Toggles t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} /><a className="btn primary sm" href="#kontakt">{t.contact}</a></span>
+      </header>
+
+      <main id="top">
+        <section className="hero">
+          <div className="hero-glow" aria-hidden="true" />
+          <div className="hero-copy">
+            <p className="kicker">{t.kicker}</p>
+            <h1>{t.h1a}<br />{t.h1b}</h1>
+            <p className="lead">{t.lead}</p>
+            <CallButton t={t} big />
+            <ul className="hero-facts">{t.facts.map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ul>
+          </div>
+          <div className="hero-3d">
+            <Suspense fallback={<div className="hero-canvas" />}><Hero3D t={t} /></Suspense>
+          </div>
+        </section>
+
+        <section className="story band">
+          <Reveal className="story-inner">
+            <p className="kicker">{t.whyK}</p>
+            <blockquote>{t.quote}</blockquote>
+            <p className="sign"><b>{t.name}</b>, {t.founder}</p>
+          </Reveal>
+        </section>
+
+        <section id="prednosti" className="band">
+          <Reveal><h2 className="title">{t.pillarsT}</h2></Reveal>
+          <div className="pillars">
+            {t.pillars.map(([n, h, d], i) => (
+              <Reveal key={h} delay={i * 120}><Tilt className="pillar"><span className="pnum">{n}</span><h3>{h}</h3><p>{d}</p></Tilt></Reveal>
+            ))}
+          </div>
+        </section>
+
+        <section className="band owner">
+          <div className="owner-grid">
+            <Reveal className="owner-copy">
+              <p className="kicker">{t.ownerK}</p>
+              <h2 className="title">{t.ownerT}</h2>
+              <p>{t.ownerP}</p>
+              <ul className="ticks">{t.ticks.map((x) => <li key={x}>{x}</li>)}</ul>
+            </Reveal>
+            <Reveal delay={150}><Tilt className="screen-wrap"><OwnerScreen t={t} /></Tilt></Reveal>
+          </div>
+        </section>
+
+        <section className="band features">
+          <Reveal><h2 className="title">{t.featT}</h2></Reveal>
+          <div className="fgrid">
+            {t.features.map(([h, d], i) => <Reveal key={h} delay={(i % 4) * 80}><div className="feat"><h3>{h}</h3><p>{d}</p></div></Reveal>)}
+          </div>
+        </section>
+
+        <section className="band award">
+          <div className="award-grid">
+            <Reveal className="award-copy">
+              <p className="kicker">{t.awardK}</p>
+              <h2 className="title">{t.awardT}</h2>
+              <p>{t.awardP[0]}<b>{t.awardP[1]}</b>{t.awardP[2]}</p>
+              <p className="muted">{t.awardM}</p>
+            </Reveal>
+            <Reveal delay={150}><Tilt className="tee-wrap"><Tee t={t} /></Tilt></Reveal>
+          </div>
+        </section>
+
+        <section id="pocetok" className="band">
+          <Reveal><h2 className="title">{t.stepsT}</h2></Reveal>
+          <ol className="steps">
+            {t.steps.map(([h, d], i) => <Reveal key={h} delay={i * 100}><li><span className="snum">{i + 1}</span><h3>{h}</h3><p>{d}</p></li></Reveal>)}
+          </ol>
+        </section>
+
+        <section className="band trust">
+          <Reveal className="trust-inner">
+            <h2 className="title">{t.trustT}</h2>
+            <div className="trust-grid">{t.trust.map(([h, d]) => <div key={h}><h3>{h}</h3><p>{d}</p></div>)}</div>
+          </Reveal>
+        </section>
+
+        <section id="ponuda" className="band offer">
+          <Reveal className="offer-inner">
+            <p className="kicker dark">{t.offerK}</p>
+            <h2 className="title">{t.offerT}</h2>
+            <div className="offer-row">
+              <p className="price">990 <span>{t.per}</span></p>
+              <p>{t.offerP}</p>
+            </div>
+            <div className="tiers">{t.tiers.map(([h, w, pr]) => <div key={h}><h3>{h}</h3><p>{w}</p><b>{pr}</b></div>)}</div>
+            <p className="small">{t.offerS}</p>
+          </Reveal>
+        </section>
+
+        <section id="prasanja" className="band faq">
+          <Reveal><h2 className="title">{t.faqT}</h2></Reveal>
+          <div className="qa">
+            {t.faq.map(([q, a], i) => (
+              <div key={q} className={'q' + (open === i ? ' open' : '')}>
+                <button aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>{q}<span aria-hidden="true">+</span></button>
+                <div className="a"><p>{a}</p></div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="kontakt" className="band contact">
+          <Reveal className="contact-inner">
+            <h2>{t.endT}</h2>
+            <p className="lead">{t.endP}</p>
+            <CallButton t={t} big />
+            <p className="who">{t.name} · {PHONE} · {t.city}</p>
+          </Reveal>
+        </section>
+      </main>
+
+      <footer className="foot"><Logo size={26} /><span>{t.foot}</span></footer>
+    </>
+  )
+}
+
+function Tee({ t }: { t: Dict }) {
+  return (
+    <svg className="tee" viewBox="0 0 520 560" role="img" aria-label={t.tee.aria}>
+      <defs>
+        <linearGradient id="tg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#24282D" /><stop offset="1" stopColor="#0E1012" /></linearGradient>
+      </defs>
+      <path d="M190 30 Q260 70 330 30 L470 90 L430 210 L410 200 L410 530 L110 530 L110 200 L90 210 L50 90 Z" fill="url(#tg)" />
+      <path d="M190 30 Q260 70 330 30" fill="none" stroke="#33383E" strokeWidth="10" />
+      <text x="345" y="140" fill="#FF7A5E" fontFamily="Manrope, sans-serif" fontSize="15" fontWeight="700" textAnchor="middle">{t.tee.title}</text>
+      <text x="345" y="162" fill="#F3F4F1" fontFamily="Manrope, sans-serif" fontSize="17" fontStyle="italic" textAnchor="middle">{t.tee.name}</text>
+      <rect x="195" y="230" width="130" height="130" rx="28" fill="none" stroke="#F3F4F1" strokeWidth="3" strokeDasharray="10 8" />
+      <text x="260" y="290" fill="#F3F4F1" fontFamily="Inter, sans-serif" fontSize="16" fontWeight="600" textAnchor="middle">{t.tee.logo1}</text>
+      <text x="260" y="312" fill="#F3F4F1" fontFamily="Inter, sans-serif" fontSize="16" fontWeight="600" textAnchor="middle">{t.tee.logo2}</text>
+      <text x="260" y="420" fill="#F3F4F1" fontFamily="Manrope, sans-serif" fontSize="26" fontWeight="800" textAnchor="middle">powered by Roster</text>
+    </svg>
+  )
+}
