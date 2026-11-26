@@ -14,9 +14,9 @@ const T = {
   mk: {
     name: 'Давид', nav: ['Предности', 'Почеток', 'Понуда', 'Прашања'], contact: 'Контакт', home: 'Roster, почеток',
     kicker: 'Софтвер за теретани · Скопје', h1a: 'Теретаната', h1b: 'во вашиот џеб.',
-    lead: 'Членови, влезови со QR код, наплата и каса на едно место. Направено од некого кој со години работел на рецепција и знае каде се губат парите.',
+    lead: 'Членови, влезови со QR код, наплата и каса на едно место. Направено од некого кој со години работел на рецепција и знае каде се губат парите. Работи на телефоните и компјутерите што веќе ги имате.',
     cta: 'Закажи бесплатна средба', copied: 'Копирано',
-    facts: [['3 месеци', 'бесплатно'], ['1 ден', 'до старт'], ['0', 'хартија']],
+    facts: [['3 месеци', 'бесплатно'], ['1 ден', 'до старт'], ['0 ден.', 'за опрема']],
     whyK: 'Зошто Roster',
     quote: '„Работев на рецепција со Remaris. Кога ќе паднеше интернетот, немаше никаков систем. Пишувавме на лист хартија, а потоа еден по еден одевме кај менаџерите да ги искуцаме сите податоци, под надзор и притисок. Затоа направив систем што рецепцијата не ја остава сама.“',
     founder: 'основач на Roster',
@@ -61,6 +61,7 @@ const T = {
     offerS: 'Цени месечно. Без долг договор: прекинувате кога сакате. Годишно плаќате 10 месеци, добивате 12.',
     faqT: 'Прашања што ги поставуваат сопствениците',
     faq: [
+      ['Дали треба да купам скенер или посебна опрема?', 'Не. Roster работи на телефоните и компјутерите што веќе ги имате: рецепцијата го скенира QR-кодот со камерата на телефонот или лаптопот. Ако подоцна сакате побрзо, USB-читач чини околу 4.500 ден., а екран за членовите на влезот е обичен таблет. Тоа е ваш избор, не услов.'],
       ['Што ако падне интернетот?', 'Рецепцијата работи и понатаму. Сè што ќе се направи се чува во таблетот и се испраќа само кога интернетот ќе се врати.'],
       ['Што со членовите без паметен телефон?', 'Рецепцијата ги пушта по име, за пет секунди. Секој рачен влез е запишан, кој го внел и во колку часот.'],
       ['Дали Roster издава фискални сметки?', 'Не. Фискалната каса се користи како и досега. Roster води евиденција и во дневниот извештај го споредува Z-извештајот со наплатите.'],
@@ -76,9 +77,9 @@ const T = {
   en: {
     name: 'David', nav: ['Benefits', 'Getting started', 'Offer', 'FAQ'], contact: 'Contact', home: 'Roster, home',
     kicker: 'Gym software · Skopje', h1a: 'Your gym,', h1b: 'in your pocket.',
-    lead: 'Members, QR check-ins, payments and the till in one place. Built by someone who spent years at a front desk and knows where the money slips away.',
+    lead: 'Members, QR check-ins, payments and the till in one place. Built by someone who spent years at a front desk and knows where the money slips away. It runs on the phones and computers you already have.',
     cta: 'Book a free meeting', copied: 'Copied',
-    facts: [['3 months', 'free'], ['1 day', 'to go live'], ['0', 'paper']],
+    facts: [['3 months', 'free'], ['1 day', 'to go live'], ['0 MKD', 'on hardware']],
     whyK: 'Why Roster',
     quote: '“I worked a front desk on Remaris. When the internet went down, there was no system at all. We wrote everything on paper, then one by one went to the managers to type in all the data, under supervision and pressure. So I built a system that never leaves the front desk alone.”',
     founder: 'founder of Roster',
@@ -123,6 +124,7 @@ const T = {
     offerS: 'Monthly prices. No long contract: stop whenever you like. Pay yearly: 10 months for 12.',
     faqT: 'Questions owners ask',
     faq: [
+      ['Do I need to buy a scanner or special hardware?', 'No. Roster runs on the phones and computers you already have: the front desk scans the QR code with the phone or laptop camera. If you want it faster later, a USB reader costs about 4,500 MKD, and a screen for members at the entrance is an ordinary tablet. Your choice, not a requirement.'],
       ['What if the internet goes down?', 'The front desk keeps working. Everything is kept on the tablet and sent on its own when the internet is back.'],
       ['What about members without a smartphone?', 'The front desk checks them in by name in five seconds. Every manual check-in is logged: who did it and when.'],
       ['Does Roster issue fiscal receipts?', 'No. You keep using your fiscal register. Roster keeps the records, and the daily report checks the Z report against the payments.'],
