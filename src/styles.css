@@ -32,6 +32,7 @@ a { color: inherit; }
 .btn.ghost { background: var(--ghost); color: var(--fg); border-color: var(--line); }
 .btn.ghost:hover { background: var(--ghost2); }
 .btn.big { min-height: 56px; padding: 0 28px; font-size: 17px; }
+.call .btn { max-width: 100%; }
 .btn.sm { min-height: 40px; padding: 0 16px; font-size: 15px; }
 .btn:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--or2); outline-offset: 3px; }
 .call { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -175,8 +176,8 @@ a { color: inherit; }
   .fgrid, .steps { grid-template-columns: 1fr; }
   .kpis { grid-template-columns: 1fr 1fr; } .kpis .warn { grid-column: span 2; }
   .feed li { grid-template-columns: auto minmax(0, 1fr) auto; } .feed time { display: none; }
-  .btn.big { width: 100%; }
-  .call { width: 100%; } .call .btn { flex: 1; }
+  .call { width: 100%; flex-direction: column; }
+  .call .btn { width: 100%; white-space: normal; text-align: center; line-height: 1.25; padding: 12px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
