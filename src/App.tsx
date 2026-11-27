@@ -59,9 +59,12 @@ const T = {
     offerP: 'Само за првите 3 теретани. Во замена барам повратна информација и дозвола да ве спомнам како клиент, ако сте задоволни.',
     tiers: [['Старт', 'до 150 членови', '1.490 ден.'], ['Стандард', 'до 500 членови', '2.490 ден.'], ['Ланец', 'повеќе подружници', 'по договор']],
     offerS: 'Цени месечно. Без долг договор: прекинувате кога сакате. Годишно плаќате 10 месеци, добивате 12.',
+    inclK: 'Во секој пакет:', incl: [['Бизнис-сајт за вашата теретана', ''], ['Маица за Member of the Quarter', ''], ['Обука и поддршка од мене', ''], ['Плаќање членарина во апликацијата', 'наскоро']],
     faqT: 'Прашања што ги поставуваат сопствениците',
     faq: [
       ['Дали треба да купам скенер или посебна опрема?', 'Не. Roster работи на телефоните и компјутерите што веќе ги имате: рецепцијата го скенира QR-кодот со камерата на телефонот или лаптопот. Ако подоцна сакате побрзо, USB-читач чини околу 4.500 ден., а екран за членовите на влезот е обичен таблет. Тоа е ваш избор, не услов.'],
+      ['Што е бизнис-сајтот што го добивам?', 'Модерен сајт за вашата теретана: цени, работно време, локација и контакт, на македонски и англиски, прилагоден за телефон. Го изработуваме ние и е вклучен во месечната цена, без доплата.'],
+      ['Можат ли членовите да ја платат членарината во апликацијата?', 'Наскоро. Ако сакате, членот ќе може да ја продолжи членарината со картичка директно во апликацијата, а уплатата веднаш ќе се гледа кај вас. Тоа е опција по ваша желба: кој сака, продолжува да плаќа на рецепција.'],
       ['Што ако падне интернетот?', 'Рецепцијата работи и понатаму. Сè што ќе се направи се чува во таблетот и се испраќа само кога интернетот ќе се врати.'],
       ['Што со членовите без паметен телефон?', 'Рецепцијата ги пушта по име, за пет секунди. Секој рачен влез е запишан, кој го внел и во колку часот.'],
       ['Дали Roster издава фискални сметки?', 'Не. Фискалната каса се користи како и досега. Roster води евиденција и во дневниот извештај го споредува Z-извештајот со наплатите.'],
@@ -122,9 +125,12 @@ const T = {
     offerP: 'Only for the first 3 gyms. In return I ask for feedback, and permission to name you as a client if you’re happy.',
     tiers: [['Start', 'up to 150 members', '1,490 MKD'], ['Standard', 'up to 500 members', '2,490 MKD'], ['Chain', 'several branches', 'by agreement']],
     offerS: 'Monthly prices. No long contract: stop whenever you like. Pay yearly: 10 months for 12.',
+    inclK: 'In every plan:', incl: [['A business website for your gym', ''], ['Member of the Quarter T-shirts', ''], ['Training and support from me', ''], ['Membership payments in the app', 'coming soon']],
     faqT: 'Questions owners ask',
     faq: [
       ['Do I need to buy a scanner or special hardware?', 'No. Roster runs on the phones and computers you already have: the front desk scans the QR code with the phone or laptop camera. If you want it faster later, a USB reader costs about 4,500 MKD, and a screen for members at the entrance is an ordinary tablet. Your choice, not a requirement.'],
+      ['What is the business website I get?', 'A modern website for your gym: prices, opening hours, location and contact, in Macedonian and English, made for phones. We build it, and it is included in the monthly price at no extra cost.'],
+      ['Can members pay their membership in the app?', 'Coming soon. If you want it, a member will be able to renew with a card right in the app, and you will see the payment at once. It is your choice: anyone who prefers can keep paying at the front desk.'],
       ['What if the internet goes down?', 'The front desk keeps working. Everything is kept on the tablet and sent on its own when the internet is back.'],
       ['What about members without a smartphone?', 'The front desk checks them in by name in five seconds. Every manual check-in is logged: who did it and when.'],
       ['Does Roster issue fiscal receipts?', 'No. You keep using your fiscal register. Roster keeps the records, and the daily report checks the Z report against the payments.'],
@@ -338,6 +344,7 @@ export default function App() {
               <p>{t.offerP}</p>
             </div>
             <div className="tiers">{t.tiers.map(([h, w, pr]) => <div key={h}><h3>{h}</h3><p>{w}</p><b>{pr}</b></div>)}</div>
+            <ul className="incl" aria-label={t.inclK}><li className="incl-k">{t.inclK}</li>{t.incl.map(([h, tag]) => <li key={h} className="incl-i"><span aria-hidden="true">✓</span>{h}{tag && <em>{tag}</em>}</li>)}</ul>
             <p className="small">{t.offerS}</p>
           </Reveal>
         </section>
