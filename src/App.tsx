@@ -18,7 +18,7 @@ const T = {
     cta: 'Закажи бесплатна средба', copied: 'Копирано',
     facts: [['3 месеци', 'бесплатно'], ['1 ден', 'до старт'], ['0 ден.', 'за опрема']],
     whyK: 'Зошто Roster',
-    quote: '„Работев на рецепција со Remaris. Кога ќе паднеше интернетот, немаше никаков систем. Пишувавме на лист хартија, а потоа еден по еден одевме кај менаџерите да ги искуцаме сите податоци, под надзор и притисок. Затоа направив систем што рецепцијата не ја остава сама.“',
+    quote: '„Знам како изгледа рецепција во гужва, затоа што со години стоев зад неа: редица пред пултот, телефонот ѕвони, касата на крајот мора да се совпадне, а интернетот токму тогаш решава да падне. Roster е системот што тогаш ми требаше.“',
     founder: 'основач на Roster',
     pillarsT: 'Три работи што тетратката не може',
     pillars: [
@@ -81,7 +81,7 @@ const T = {
     cta: 'Book a free meeting', copied: 'Copied',
     facts: [['3 months', 'free'], ['1 day', 'to go live'], ['0 MKD', 'on hardware']],
     whyK: 'Why Roster',
-    quote: '“I worked a front desk on Remaris. When the internet went down, there was no system at all. We wrote everything on paper, then one by one went to the managers to type in all the data, under supervision and pressure. So I built a system that never leaves the front desk alone.”',
+    quote: '“I know what a busy front desk looks like, because I stood behind one for years: a queue at the desk, the phone ringing, a till that has to balance at the end of the day, and the internet choosing that exact moment to drop. Roster is the system I wish I’d had.”',
     founder: 'founder of Roster',
     pillarsT: 'Three things a notebook can’t do',
     pillars: [
