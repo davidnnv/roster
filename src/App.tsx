@@ -34,7 +34,7 @@ const T = {
     featT: 'Сè што рецепцијата прави секој ден',
     features: [
       ['FitKit и партнери', 'Гостите од FitKit се внесуваат со еден клик. Месечен извештај по датум и име, за споредба со нивната пресметка.'],
-      ['Апликација за членови', 'Членарина, посети и серија на доаѓање. Се отвора од QR на постерот, без продавница за апликации.'],
+      ['Апликација за членови', 'Членарина, посети, серија на доаѓање и потсетник пред да истече. Се отвора од QR на постерот, без продавница за апликации.'],
       ['Ормарчиња и клучеви', 'Ормарчето се доделува при влез. Се гледа кој клуч не е вратен и кој е изгубен.'],
       ['Фактури на фирми', 'Членарина што ја плаќа фирмата, со фактура, рок и потсетник за неплатените.'],
       ['Одложено и замрзнато', '„Ќе платам утре“ се води како долг. Членарината се замрзнува кога членот е болен или патува.'],
@@ -45,6 +45,10 @@ const T = {
     awardK: 'За членовите', awardT: 'Member of the Quarter добива маица, на подарок',
     awardP: ['Годината ја делиме на 4 поглавја. На крајот на секое, Roster сам го наоѓа најредовниот член. Вие го прогласувате и ни го кажувате неговото Instagram име и бројот на маицата. Ние ја изработуваме, со логото на вашата теретана и „powered by Roster“, ', 'бесплатно', ', како подарок и благодарност од тимот на Roster за секој член што е дел од приказната на теретаната.'],
     awardM: 'Членот и теретаната го споделуваат на Instagram. Мотивација за членовите, бесплатна реклама за вас.',
+    wallK: 'Ново за членовите', wallT: 'Ѕидот на денот: слики само од теретаната',
+    wallP: 'Членовите објавуваат слика само додека се внатре во вашата теретана. На секоја слика Roster сам става печат што не може да се смени: време на влез, посети овој месец и недели по ред. Не е обично story, туку доказ дека бил на тренинг.',
+    wallM: 'Ѕидот почнува празен секој ден. Другите членови даваат 💪, а рецепцијата со еден клик ја гледа секоја слика и ја крие ако не е во ред.',
+    wallMock: { who: 'Ана П.', av: 'АП', ago: 'пред 5 мин', inT: 'Влез 07:12', month: '14. посета овој месец', weeks: '🔥 6 недели по ред', cap: 'Прва во теретаната денес', aria: 'Пример на слика на ѕидот на денот, со печат: време на влез, посети овој месец и недели по ред' },
     tee: { title: 'Member of the Quarter', month: 'Winner of Q4 2026', name: '@ime.na.clenot', logo1: 'Логото на', logo2: 'теретаната', aria: 'Маица: Member of the Quarter и Instagram името на членот на градите, логото на теретаната на средина, powered by Roster веднаш под него' },
     stepsT: 'Од тетратка до Roster за еден ден',
     steps: [
@@ -100,7 +104,7 @@ const T = {
     featT: 'Everything the front desk does every day',
     features: [
       ['FitKit and partners', 'FitKit guests are checked in with one click. A monthly report by date and name, to check against their statement.'],
-      ['Member app', 'Membership, visits and attendance streak. Opened from the QR on the poster, no app store needed.'],
+      ['Member app', 'Membership, visits, attendance streak and a reminder before it runs out. Opened from the QR on the poster, no app store needed.'],
       ['Lockers and keys', 'A locker is assigned at check-in. You see which key wasn’t returned and which was lost.'],
       ['Company invoices', 'Memberships paid by a company, with an invoice, due date and a reminder for unpaid ones.'],
       ['Pay later and freeze', '“I’ll pay tomorrow” is kept as a debt. A membership can be frozen when a member is ill or travelling.'],
@@ -111,6 +115,10 @@ const T = {
     awardK: 'For members', awardT: 'Member of the Quarter gets a T-shirt, as a gift',
     awardP: ['We split the year into 4 chapters. At the end of each, Roster finds the most regular member on its own. You announce them and tell us their Instagram name and T-shirt size. We make it, with your gym’s logo and “powered by Roster”, ', 'free', ', as a gift and a thank-you from the Roster team to every member who is part of the gym’s story.'],
     awardM: 'The member and the gym share it on Instagram. Motivation for members, free advertising for you.',
+    wallK: 'New for members', wallT: 'The wall of the day: photos from the gym only',
+    wallP: 'Members post a photo only while they are inside your gym. Roster puts a stamp on every photo that cannot be changed: check-in time, visits this month and weeks in a row. Not just another story, but proof they trained.',
+    wallM: 'The wall starts empty every day. Other members give a 💪, and the front desk sees every photo with one click and hides it if it is not right.',
+    wallMock: { who: 'Ana P.', av: 'AP', ago: '5 min ago', inT: 'In 07:12', month: 'visit 14 this month', weeks: '🔥 6 weeks in a row', cap: 'First one in today', aria: 'Example photo on the wall of the day, with its stamp: check-in time, visits this month and weeks in a row' },
     tee: { title: 'Member of the Quarter', month: 'Winner of Q4 2026', name: '@member.name', logo1: 'Your gym’s', logo2: 'logo', aria: 'T-shirt: Member of the Quarter and the member’s Instagram name on the chest, the gym’s logo in the middle, powered by Roster right under it' },
     stepsT: 'From notebook to Roster in one day',
     steps: [
@@ -321,6 +329,18 @@ export default function App() {
           </div>
         </section>
 
+        <section className="band wall">
+          <div className="award-grid">
+            <Reveal delay={150} className="wall-mock-wrap"><Tilt className="wall-tilt"><WallMock t={t} /></Tilt></Reveal>
+            <Reveal className="award-copy">
+              <p className="kicker">{t.wallK}</p>
+              <h2 className="title">{t.wallT}</h2>
+              <p>{t.wallP}</p>
+              <p className="muted">{t.wallM}</p>
+            </Reveal>
+          </div>
+        </section>
+
         <section id="pocetok" className="band">
           <Reveal><h2 className="title">{t.stepsT}</h2></Reveal>
           <ol className="steps">
@@ -410,5 +430,30 @@ function Tee({ t }: { t: Dict }) {
         </g>
       </g>
     </svg>
+  )
+}
+
+/** A post on the wall of the day, drawn (no real person): a sunrise over the rowing machine, with Roster's stamp. */
+function WallMock({ t }: { t: Dict }) {
+  const w = t.wallMock
+  return (
+    <figure className="wall-mock" role="img" aria-label={w.aria}>
+      <div className="wm-img">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="wm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffb37a" /><stop offset="1" stopColor="#FF4D2E" /></linearGradient></defs>
+          <rect width="400" height="500" fill="url(#wm-sky)" />
+          <circle cx="200" cy="300" r="90" fill="#fff3e0" opacity=".85" />
+          <rect y="330" width="400" height="170" fill="#111315" />
+          <g stroke="#2a2f35" strokeWidth="10"><line x1="0" y1="385" x2="400" y2="385" /><line x1="0" y1="445" x2="400" y2="445" /></g>
+        </svg>
+        <span className="wm-stamp"><b>{w.inT}</b><span>{w.month}</span><span>{w.weeks}</span></span>
+      </div>
+      <figcaption className="wm-meta">
+        <span className="wm-av" aria-hidden="true">{w.av}</span>
+        <span className="wm-who"><b>{w.who}</b> <small>· {w.ago}</small></span>
+        <span className="wm-fire">💪 12</span>
+      </figcaption>
+      <p className="wm-cap">{w.cap}</p>
+    </figure>
   )
 }

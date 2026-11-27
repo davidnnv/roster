@@ -198,3 +198,17 @@ a { color: inherit; }
 :root[data-theme=light] .screen { background: #FFFFFF; }
 :root[data-theme=light] .ticks li::before { background: var(--or); }
 @media (max-width: 560px) { .nav .btn.sm { display: none; } }
+
+/* the wall of the day */
+.wall-mock-wrap { display: grid; place-items: center; }
+.wall-mock { width: min(340px, 100%); margin: 0; background: var(--bg2); border: 1px solid var(--line); border-radius: 26px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+.wm-img { position: relative; aspect-ratio: 4 / 5; }
+.wm-img svg { width: 100%; height: 100%; display: block; }
+.wm-stamp { position: absolute; left: 12px; right: 12px; bottom: 12px; width: fit-content; display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 7px 12px; border-radius: 14px; background: rgba(17,19,21,.8); color: #fff; font-size: 13px; }
+.wm-stamp b { color: #FF7A5E; }
+.wm-meta { display: flex; align-items: center; gap: 10px; padding: 12px 14px 4px; }
+.wm-av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--line); font: 700 13px Manrope, sans-serif; flex: none; }
+.wm-who { flex: 1; } .wm-who small { color: var(--fg2); }
+.wm-fire { border: 1px solid #FF4D2E; background: rgba(255,77,46,.12); border-radius: 999px; padding: 6px 12px; font-weight: 600; }
+.wm-cap { margin: 2px 16px 16px; }
+@media (max-width: 900px) { .wall .award-grid > :first-child { order: 2; } }
