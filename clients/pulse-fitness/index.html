@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse Fitness Zagreb</title>
+<meta name="description" content="Pulse Fitness, Zagreb: individualni, poluindividualni i grupni treninzi te specijalizirani programi od 2018. godine. Ulaz u teretanu preko aplikacije Roster.">
+<meta name="theme-color" content="#121316">
+<link rel="icon" href="logo/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE  an energetic neighbourhood gym: confident, warm, personal, never shouty
+   IDEA   the heart-rate trace on a treadmill console: one red pulse line runs through the page
+   PICTURE the real gym floor full-bleed, the pulse line drawn across it, the name in its quiet corner
+   COLOUR charcoal #121316 and white grounds, pulse red #ff2e4d as the one accent, warm wood from the photos
+   TYPE   Barlow Condensed 800 for titles (console lettering) + Barlow for text
+   LAYOUT laptop: photo band with title bottom-left, facts strip, then full-width bands; phone: stacked, photo first */
+/* fonts are served with the site (no Google servers, no visitor data sent elsewhere) */
+@font-face{font-family: 'Barlow Condensed'; font-style: normal; font-display: swap; font-weight: 800; src: url(fonts/barlow-condensed-latin-ext-800-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Barlow Condensed'; font-style: normal; font-display: swap; font-weight: 800; src: url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family: 'Barlow'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/barlow-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Barlow'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/barlow-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family: 'Barlow'; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/barlow-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Barlow'; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/barlow-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family: 'Barlow'; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/barlow-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Barlow'; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/barlow-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family: 'Barlow'; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/barlow-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Barlow'; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/barlow-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--bg2:light-dark(#f3f1ee,#1a1c20);--ink:light-dark(#141518,#f2f2f0);--mute:light-dark(#5b5e66,#a7aab1);--line:light-dark(#e3e0db,#2b2e34);--red:#ff2e4d;--red-ink:#ffffff;--card:light-dark(#ffffff,#1d2024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,52px)}
+h3{font-size:24px}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,1.8vw,21px);color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font:700 16px Barlow,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.red{background:var(--red);color:var(--red-ink)}
+.btn.red:hover{background:#e8183a}
+.btn.line{border-color:currentColor;background:transparent}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand svg{width:40px;height:40px}
+.brand b{font:800 24px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}
+.brand b span{color:var(--red)}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:15.5px;padding:10px 12px;border-radius:10px;color:var(--mute)}
+nav a:hover{color:var(--ink);background:var(--bg2)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lang button{border:0;background:none;color:var(--mute);font:700 14px Barlow,sans-serif;min-width:44px;min-height:36px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:min(86svh,780px);display:grid;align-items:end;color:#fff;background:#121316}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,.05) 30%,rgba(10,11,13,.82) 100%)}
+.hero .trace{display:block;width:calc(100% + 2*max(5vw,16px));margin:0 calc(-1*max(5vw,16px)) 18px;height:80px;pointer-events:none}
+.trace path{fill:none;stroke:var(--red);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,46,77,.7))}
+.trace .run{stroke-dasharray:1400;stroke-dashoffset:1400;animation:beat 3.2s ease-out .3s forwards}
+@keyframes beat{to{stroke-dashoffset:0}}
+.hero .wrap{position:relative;z-index:2;width:100%;max-width:none;padding:0 max(5vw,16px) clamp(32px,5vw,60px)}
+.hero .wrap>*:not(.trace){max-width:1240px}
+.hero h1{font-size:clamp(46px,7.4vw,92px);max-width:13ch}
+.hero p{margin-top:16px;font-size:clamp(18px,1.9vw,22px);max-width:46ch;color:#e9e9e6}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .btn.line{color:#fff}
+
+/* facts strip */
+.facts{background:var(--red);color:#fff;padding:22px max(5vw,16px)}
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:18px 32px}
+.fact b{display:block;font:800 clamp(38px,4vw,50px)/1 "Barlow Condensed",sans-serif}
+.fact span{font-weight:600;font-size:16px;opacity:.95}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about h2{margin-bottom:20px}
+.about p+p{margin-top:16px}
+.about blockquote{margin:28px 0 0;padding:20px 24px;border-radius:18px;background:var(--bg2);font:700 clamp(21px,2.2vw,26px)/1.3 "Barlow Condensed",sans-serif}
+.about blockquote::before{content:"";display:block;width:64px;height:18px;margin-bottom:10px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 18'%3E%3Cpath d='M0 11h18l4-8 5 14 4-10 3 4h30' fill='none' stroke='%23ff2e4d' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E")}
+.photo{border-radius:22px;overflow:hidden;aspect-ratio:1062/870;background:var(--bg2)}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+/* programs */
+.programs{background:var(--bg2)}
+.programs .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:36px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.prog svg{width:52px;height:52px}
+.prog p{color:var(--mute);font-size:16px}
+.prog ul{margin:2px 0 0;padding-left:18px;color:var(--mute);font-size:16px}
+.prog li+li{margin-top:2px}
+
+/* entry with Roster */
+.entry{background:#121316;color:#f2f2f0;overflow:hidden}
+.entry .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.entry .lead{color:#b3b6bc}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font:800 20px "Barlow Condensed",sans-serif;font-style:normal}
+.steps b{display:block;font-size:18px}
+.steps span{color:#b3b6bc;font-size:16px}
+.entry .note{margin-top:24px;color:#b3b6bc;font-size:15.5px}
+.entry .note a{color:#fff}
+.stage{position:relative;display:grid;place-items:center;padding:20px 0}
+.stage .trace{position:absolute;left:-10%;right:-10%;top:50%;width:120%;height:90px;transform:translateY(-50%);opacity:.9}
+.phone{position:relative;width:min(300px,78vw);aspect-ratio:9/16.5;border-radius:42px;background:#0b0c0e;border:10px solid #2a2d33;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 0 0 1px #3a3e45;padding:18px 14px;display:flex;flex-direction:column;gap:12px}
+.phone .top{display:flex;justify-content:space-between;align-items:center;color:#9a9da4;font-size:12px;padding:0 6px}
+.phone .hello{color:#f2f2f0;padding:0 6px;font-size:13px}
+.phone .hello b{display:block;font:800 26px/1.05 "Barlow Condensed",sans-serif}
+.qrcard{background:#fff;color:#141518;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.qrcard .row{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.qrcard .ok{background:#dff6e6;color:#127a3a;border-radius:999px;padding:2px 10px;font-size:12px}
+.qrcard svg{width:100%;aspect-ratio:1}
+.qrcard .tick{height:5px;border-radius:9px;background:#eee;overflow:hidden}
+.qrcard .tick i{display:block;height:100%;width:40%;background:var(--red);animation:tick 7s linear infinite}
+@keyframes tick{from{width:100%}to{width:0}}
+.qrcard small{color:#6b6e75;font-size:12px;text-align:center}
+.inside{background:#16301f;color:#8de0a8;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:600}
+.inside b{color:#fff;display:block}
+
+/* gallery */
+.gallery .head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.strip figure{margin:0;flex:0 0 min(78%,560px);scroll-snap-align:start;border-radius:20px;overflow:hidden;aspect-ratio:3/2;background:var(--bg2)}
+.strip img{width:100%;height:100%;object-fit:cover}
+
+/* contact form */
+.goals{background:var(--bg2)}
+.goals .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.goals h2{margin-bottom:18px}
+.info{display:grid;gap:18px;margin:32px 0 0}
+.info div{border-top:1px solid var(--line);padding-top:14px}
+.info dt{color:var(--mute);font-weight:600;font-size:15px}
+.info dd{margin:2px 0 0;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.info .big{font:800 clamp(34px,4vw,44px)/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--mute)}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--red)}
+.err{color:#d61f3d;font-weight:600;font-size:15px;min-height:1em}
+.done{border:1.5px solid var(--red);border-radius:16px;padding:16px;display:grid;gap:10px}
+.done pre{margin:0;white-space:pre-wrap;font:15px/1.5 Barlow,sans-serif;background:var(--bg2);border-radius:10px;padding:12px}
+.done .acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* footer */
+footer{background:#0b0c0e;color:#b3b6bc;font-size:15.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:center}
+footer .brand b{color:#fff}
+footer a{color:#fff}
+
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:none}.lang{margin-left:auto}}
+@media(max-width:760px){.about .wrap,.entry .wrap,.goals .wrap{grid-template-columns:minmax(0,1fr)}.entry .stage{order:-1}}
+@media(max-width:600px){.grid4,.two{grid-template-columns:minmax(0,1fr)}.hero{min-height:82svh}.strip figure{flex-basis:86%}.hero .trace{height:60px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trace .run{animation:none;stroke-dashoffset:0}.qrcard .tick i{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Pulse Fitness">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#ff2e4d"/><path d="M7 27h9l3-8 5 15 5-20 4 13h8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <b>PULSE <span>FITNESS</span></b>
+    </a>
+    <nav aria-label="Glavna navigacija">
+      <a href="#o-nama" data-t="navAbout">O nama</a>
+      <a href="#treninzi" data-t="navPrograms">Treninzi</a>
+      <a href="#ulaz" data-t="navEntry">Ulaz s aplikacijom</a>
+      <a href="#galerija" data-t="navGallery">Galerija</a>
+      <a href="#upit" data-t="navContact">Javite nam se</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Jezik / Language">
+      <button type="button" id="l-hr" aria-pressed="true">HR</button>
+      <button type="button" id="l-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img src="img/floor.webp" alt="" data-alt="altFloor" fetchpriority="high">
+  <div class="wrap">
+    <svg class="trace" viewBox="0 0 1400 90" preserveAspectRatio="none" aria-hidden="true"><path class="run" d="M0 55H520l18-26 22 48 30-74 32 92 22-62 14 22H1400"/></svg>
+    <h1 data-t="heroT">Vaš uspjeh je i naš uspjeh.</h1>
+    <p data-t="heroP">Teretana u Zagrebu s individualnim, poluindividualnim i grupnim treninzima te programima prilagođenima baš vama.</p>
+    <div class="cta">
+      <a class="btn red" href="#upit" data-t="ctaForm">Ispunite obrazac</a>
+      <a class="btn line" href="#ulaz" data-t="ctaEntry">Kako ulazim u teretanu</a>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Pulse Fitness u brojkama">
+  <div class="wrap">
+    <div class="fact"><b>2018.</b><span data-t="f1">godina osnivanja</span></div>
+    <div class="fact"><b>400+</b><span data-t="f2">ljudi kojima smo pomogli promijeniti život nabolje</span></div>
+    <div class="fact"><b>3</b><span data-t="f3">oblika treninga: individualni, poluindividualni, grupni</span></div>
+    <div class="fact"><b>QR</b><span data-t="f4">ulaz mobitelom, preko aplikacije Roster</span></div>
+  </div>
+</section>
+
+<section class="band about" id="o-nama">
+  <div class="wrap">
+    <div>
+      <h2 data-t="aboutT">Stručni tim koji vas vodi od prvog treninga</h2>
+      <p data-t="aboutP1">Pulse Fitness osnovan je 2018. godine. Od tada je naš stručni tim pomogao više od 400 ljudi da svoj život preokrenu na bolje, kroz individualne, poluindividualne i grupne treninge te specijalizirane programe.</p>
+      <p data-t="aboutP2">Muče vas bolovi u kralježnici, želite smanjiti prekomjernu tjelesnu masu ili se jednostavno dovesti u formu? Javite nam se. Uz motivaciju, podršku i trening osmišljen prema vašim osobnim potrebama, cilj je da do svojih ciljeva stignete što brže i bolje.</p>
+      <blockquote data-t="motto">„Vaš uspjeh je i naš uspjeh, a zadovoljstvo naših klijenata nam je na prvom mjestu.“</blockquote>
+    </div>
+    <div class="photo"><img src="img/cardio-800.webp" srcset="img/cardio-800.webp 800w, img/cardio.webp 1062w" sizes="(max-width:760px) 92vw, 44vw" alt="" data-alt="altCardio" loading="lazy" width="1062" height="870"></div>
+  </div>
+</section>
+
+<section class="band programs" id="treninzi">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-t="progT">Trening koji odgovara vama</h2>
+      <p class="lead" data-t="progP">Još niste sigurni što je najbolje za vas? Bez brige: zajedno ćemo odabrati oblik treninga.</p>
+    </div>
+    <div class="grid4">
+      <article class="prog">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#ff2e4d" opacity=".14"/><circle cx="26" cy="19" r="7" fill="#ff2e4d"/><path d="M13 40c1.5-8 6.5-12 13-12s11.5 4 13 12" fill="#ff2e4d"/></svg>
+        <h3 data-t="p1T">Individualni treninzi</h3>
+        <p data-t="p1P">Vi i trener, jedan na jedan. Program, tempo i opterećenje slažemo prema vašem tijelu i cilju.</p>
+      </article>
+      <article class="prog">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#ff2e4d" opacity=".14"/><circle cx="19" cy="20" r="6" fill="#ff2e4d"/><circle cx="34" cy="20" r="6" fill="#ff2e4d" opacity=".7"/><path d="M8 40c1-7 5-10 11-10s10 3 11 10M23 40c1-7 5-10 11-10s10 3 11 10" fill="#ff2e4d"/></svg>
+        <h3 data-t="p2T">Poluindividualni treninzi</h3>
+        <p data-t="p2P">Mala grupa uz punu pažnju trenera. Osobni pristup, a uz društvo je lakše ostati dosljedan.</p>
+      </article>
+      <article class="prog">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#ff2e4d" opacity=".14"/><circle cx="14" cy="22" r="5" fill="#ff2e4d" opacity=".7"/><circle cx="26" cy="18" r="6" fill="#ff2e4d"/><circle cx="38" cy="22" r="5" fill="#ff2e4d" opacity=".7"/><path d="M5 40c1-6 4-9 9-9s8 3 9 9M15 40c1.4-8 5.5-11 11-11s9.6 3 11 11M29 40c1-6 4-9 9-9s8 3 9 9" fill="#ff2e4d"/></svg>
+        <h3 data-t="p3T">Grupni treninzi</h3>
+        <p data-t="p3P">Energija grupe i jasan plan treninga. Dođete, odradite, osjetite napredak.</p>
+      </article>
+      <article class="prog">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#ff2e4d" opacity=".14"/><path d="M9 28h9l3-7 5 13 5-17 3 11h9" fill="none" stroke="#ff2e4d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <h3 data-t="p4T">Specijalizirani programi</h3>
+        <ul>
+          <li data-t="p4a">bolovi u kralježnici</li>
+          <li data-t="p4b">smanjenje prekomjerne tjelesne mase</li>
+          <li data-t="p4c">povratak u formu</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band entry" id="ulaz">
+  <div class="wrap">
+    <div>
+      <h2 data-t="entryT">U teretanu ulazite mobitelom</h2>
+      <p class="lead" data-t="entryP">Bez kartica i papira: vaša članarina i ulaz su u aplikaciji Roster.</p>
+      <ol class="steps">
+        <li><i>1</i><div><b data-t="s1T">Dobijete pozivnicu</b><span data-t="s1P">Nakon upisa na recepciji stiže vam poruka s poveznicom.</span></div></li>
+        <li><i>2</i><div><b data-t="s2T">Instalirate Roster</b><span data-t="s2P">Otvorite poveznicu i dodate aplikaciju na početni zaslon. Traje desetak sekundi.</span></div></li>
+        <li><i>3</i><div><b data-t="s3T">Na ulazu pokažete QR kod</b><span data-t="s3P">Recepcija ga skenira, a vi dobijete ključ ormarića koji vam pokaže Roster.</span></div></li>
+        <li><i>4</i><div><b data-t="s4T">Na izlazu opet skenirate</b><span data-t="s4P">Pokažete kod i vratite ključ. To je sve.</span></div></li>
+      </ol>
+      <p class="note" data-t="entryNote">Kod se mijenja svakih nekoliko sekundi, pa snimka zaslona ne vrijedi kod nekog drugog. U aplikaciji vidite i do kada vam vrijedi članarina, svoje dolaske i napredak.</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <svg class="trace" viewBox="0 0 1400 90" preserveAspectRatio="none"><path d="M0 50H560l18-24 22 44 30-66 32 82 22-56 14 20H1400"/></svg>
+      <div class="phone">
+        <div class="top"><span>9:41</span><span>Roster</span></div>
+        <div class="hello"><span data-t="mHello">Bok,</span><b>Ivana</b></div>
+        <div class="qrcard">
+          <div class="row"><span>Pulse Fitness</span><span class="ok" data-t="mActive">Aktivna</span></div>
+          <svg id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg>
+          <div class="tick"><i></i></div>
+          <small data-t="mRenew">Kod se obnavlja</small>
+        </div>
+        <div class="inside"><span data-t="mIn">U teretani ste od 18:05</span><b data-t="mLocker">Vaš ormarić: Ž 12</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band gallery" id="galerija">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-t="galT">Pogled u teretanu</h2>
+      <div class="arrows"><button type="button" id="prev" aria-label="Prethodna">‹</button><button type="button" id="next" aria-label="Sljedeća">›</button></div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Galerija">
+      <figure><img src="img/floor-800.webp" srcset="img/floor-800.webp 800w, img/floor.webp 1200w" sizes="(max-width:600px) 86vw, 560px" alt="" data-alt="altFloor" loading="lazy" width="1200" height="800"></figure>
+      <figure><img src="img/weights-800.webp" srcset="img/weights-800.webp 800w, img/weights.webp 1200w" sizes="(max-width:600px) 86vw, 560px" alt="" data-alt="altWeights" loading="lazy" width="1200" height="711"></figure>
+      <figure><img src="img/cardio-800.webp" srcset="img/cardio-800.webp 800w, img/cardio.webp 1062w" sizes="(max-width:600px) 86vw, 560px" alt="" data-alt="altCardio" loading="lazy" width="1062" height="870"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band goals" id="upit">
+  <div class="wrap">
+    <div>
+      <h2 data-t="goalT">Ostvarite svoje ciljeve</h2>
+      <p class="lead" data-t="goalP">Već znate koji vam oblik treninga odgovara, ili još niste sigurni? Ispunite obrazac i javit ćemo vam se s prijedlogom najboljeg programa za vas.</p>
+      <dl class="info">
+        <div><dt data-t="hoursL">Radno vrijeme</dt><dd><span class="big">8:00 – 22:00</span></dd></div>
+        <div><dt data-t="mailL">E-mail</dt><dd><a href="mailto:pulsefitness-zg@gmail.com">pulsefitness-zg@gmail.com</a></dd></div>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label for="f-name"><span data-t="fName">Ime i prezime</span><input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-phone"><span data-t="fPhone">Telefon</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      </div>
+      <label for="f-email"><span data-t="fEmail">E-mail (nije obavezno)</span><input id="f-email" name="email" type="email" autocomplete="email"></label>
+      <label for="f-type"><span data-t="fType">Što vas zanima?</span>
+        <select id="f-type" name="type">
+          <option value="o1" data-t="o1">Individualni trening</option>
+          <option value="o2" data-t="o2">Poluindividualni trening</option>
+          <option value="o3" data-t="o3">Grupni trening</option>
+          <option value="o4" data-t="o4">Specijalizirani program</option>
+          <option value="o5" data-t="o5" selected>Još nisam siguran/na</option>
+        </select>
+      </label>
+      <label for="f-msg"><span data-t="fMsg">Vaš cilj ili pitanje</span><textarea id="f-msg" name="msg" data-ph="fMsgPh" placeholder="Npr. bolovi u leđima nakon dugog sjedenja, želim ojačati leđa."></textarea></label>
+      <label class="check" for="f-ok"><input id="f-ok" type="checkbox" required><span data-t="fOk">Slažem se da me Pulse Fitness kontaktira u vezi s ovim upitom.</span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn red" type="submit" data-t="fSend">Pošalji upit</button>
+      <div class="done" id="done" hidden>
+        <b data-t="dT">Vaš upit je spreman</b>
+        <span data-t="dP">Pošaljite ga jednim klikom ili ga kopirajte:</span>
+        <pre id="out"></pre>
+        <div class="acts" id="acts"></div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Pulse Fitness">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#ff2e4d"/><path d="M7 27h9l3-8 5 15 5-20 4 13h8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <b>PULSE <span>FITNESS</span></b>
+    </a>
+    <div id="contact"></div>
+    <p><span data-t="since">Zagreb · od 2018.</span> · <span data-t="powered">Ulaz i članarine:</span> <a href="https://roster-mk.onrender.com" rel="noopener">Roster</a></p>
+  </div>
+</footer>
+
+<script>
+{
+  // Contact details: fill these in and the footer and the form use them. Empty ones are not shown.
+  const CONFIG = { phone: '', whatsapp: '', email: 'pulsefitness-zg@gmail.com', instagram: '', address: '' }
+
+  const T = {
+    hr: {},
+    en: {
+      navAbout: 'About', navPrograms: 'Training', navEntry: 'Entry by app', navGallery: 'Gallery', navContact: 'Get in touch',
+      heroT: 'Your success is our success.',
+      heroP: 'A gym in Zagreb with one-to-one, small-group and group training, and programmes shaped around you.',
+      ctaForm: 'Fill in the form', ctaEntry: 'How do I get in',
+      f1: 'the year we opened', f2: 'people we have helped change their life for the better', f3: 'ways to train: one-to-one, small group, group', f4: 'entry by phone, with the Roster app',
+      aboutT: 'An expert team that guides you from the first workout',
+      aboutP1: 'Pulse Fitness opened in 2018. Since then our expert team has helped more than 400 people turn their life around for the better, through one-to-one, small-group and group training and specialised programmes.',
+      aboutP2: 'Back pain, extra weight you want to lose, or simply getting in shape? Talk to us. With motivation, support and training designed around your own needs, the aim is to reach your goals faster and better.',
+      motto: '“Your success is our success, and our clients’ satisfaction comes first.”',
+      progT: 'Training that suits you', progP: 'Not sure yet what is best for you? No worries: we will choose the right kind of training together.',
+      p1T: 'One-to-one training', p1P: 'You and a trainer. Programme, pace and load are set for your body and your goal.',
+      p2T: 'Small-group training', p2P: 'A small group with the trainer’s full attention. Personal, and company makes it easier to stay consistent.',
+      p3T: 'Group training', p3P: 'The energy of a group and a clear plan. Come in, do the work, feel the progress.',
+      p4T: 'Specialised programmes', p4a: 'back and spine pain', p4b: 'losing excess weight', p4c: 'getting back in shape',
+      entryT: 'You get in with your phone', entryP: 'No cards, no paper: your membership and your entry are in the Roster app.',
+      s1T: 'You get an invitation', s1P: 'After you sign up at the front desk, a message with a link arrives.',
+      s2T: 'You install Roster', s2P: 'Open the link and add the app to your home screen. It takes about ten seconds.',
+      s3T: 'Show your QR code at the door', s3P: 'The front desk scans it and you get the key to the locker Roster shows you.',
+      s4T: 'Scan again on the way out', s4P: 'Show the code and return the key. That’s it.',
+      entryNote: 'The code changes every few seconds, so a screenshot will not work for anyone else. In the app you also see until when your membership is valid, your visits and your progress.',
+      mHello: 'Hi,', mActive: 'Active', mRenew: 'The code renews', mIn: 'In the gym since 18:05', mLocker: 'Your locker: W 12',
+      galT: 'A look inside',
+      goalT: 'Reach your goals', goalP: 'Already know which training suits you, or not sure yet? Fill in the form and we will get back to you with the programme that fits you best.',
+      fName: 'Full name', fPhone: 'Phone', fEmail: 'Email (optional)', fType: 'What are you interested in?',
+      o1: 'One-to-one training', o2: 'Small-group training', o3: 'Group training', o4: 'Specialised programme', o5: 'Not sure yet',
+      fMsg: 'Your goal or question', fMsgPh: 'E.g. back pain after long hours of sitting, I want a stronger back.',
+      fOk: 'I agree that Pulse Fitness may contact me about this enquiry.', fSend: 'Send enquiry',
+      hoursL: 'Opening hours', mailL: 'Email',
+      dT: 'Your enquiry is ready', dP: 'Send it in one click or copy it:',
+      since: 'Zagreb · since 2018', powered: 'Entry and memberships:',
+      altFloor: 'The weights floor at Pulse Fitness', altCardio: 'A member on the treadmill by the window', altWeights: 'A barbell with plates on the gym floor',
+      eName: 'Please enter your name.', ePhone: 'Please enter a phone number we can call.', eOk: 'Please tick the box so we may contact you.',
+      copy: 'Copy', copied: 'Copied', mail: 'Send by email', wa: 'Send on WhatsApp', call: 'Call', noSend: 'Call or message us at the front desk with this text.',
+      msgHead: 'Enquiry from the website', lName: 'Name', lPhone: 'Phone', lEmail: 'Email', lType: 'Interested in', lMsg: 'Message'
+    }
+  }
+  // the Croatian text is the page itself: read it once
+  document.querySelectorAll('[data-t]').forEach(el => { T.hr[el.dataset.t] = el.textContent })
+  document.querySelectorAll('[data-ph]').forEach(el => { T.hr[el.dataset.ph] = el.placeholder })
+  Object.assign(T.hr, {
+    altFloor: 'Dio s utezima i spravama u Pulse Fitnessu', altCardio: 'Članica na traci za trčanje uz prozor', altWeights: 'Šipka s utezima na podu teretane',
+    eName: 'Upišite ime i prezime.', ePhone: 'Upišite broj telefona na koji vas možemo nazvati.', eOk: 'Označite da vas smijemo kontaktirati.',
+    copy: 'Kopiraj', copied: 'Kopirano', mail: 'Pošalji e-mailom', wa: 'Pošalji na WhatsApp', call: 'Nazovi', noSend: 'Nazovite nas ili nam se javite na recepciji s ovim tekstom.',
+    msgHead: 'Upit s web stranice', lName: 'Ime', lPhone: 'Telefon', lEmail: 'E-mail', lType: 'Zanima me', lMsg: 'Poruka'
+  })
+
+  let lang = 'hr'
+  const t = k => T[lang][k] ?? T.hr[k] ?? k
+  const setLang = l => {
+    lang = l
+    document.documentElement.lang = l
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t) })
+    document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph) })
+    document.querySelectorAll('[data-alt]').forEach(el => { el.alt = t(el.dataset.alt) })
+    document.getElementById('l-hr').setAttribute('aria-pressed', l === 'hr')
+    document.getElementById('l-en').setAttribute('aria-pressed', l === 'en')
+    try { localStorage.setItem('pulse.lang', l) } catch (e) {}
+    renderContact()
+  }
+  const hoursTxt = () => (lang === 'en' ? 'Open ' : 'Radno vrijeme ') + '8:00 – 22:00'
+  document.getElementById('l-hr').addEventListener('click', () => setLang('hr'))
+  document.getElementById('l-en').addEventListener('click', () => setLang('en'))
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+  function renderContact() {
+    const c = CONFIG, out = [esc(hoursTxt())]
+    if (c.address) out.push(esc(c.address))
+    if (c.phone) out.push(`<a href="tel:${esc(c.phone.replace(/\s/g, ''))}">${esc(c.phone)}</a>`)
+    if (c.email) out.push(`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`)
+    if (c.instagram) out.push(`<a href="https://instagram.com/${esc(c.instagram.replace('@', ''))}" rel="noopener">Instagram @${esc(c.instagram.replace('@', ''))}</a>`)
+    document.getElementById('contact').innerHTML = out.join(' · ')
+  }
+
+  // a decorative QR-like pattern for the phone picture (it is not a real code)
+  {
+    let s = 20181, cells = ''
+    const rnd = () => (s = s * 16807 % 2147483647) / 2147483647
+    const finder = (x, y) => `<path d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z" fill-rule="evenodd"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`
+    const inFinder = (x, y) => (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20)
+    for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) if (!inFinder(x, y) && rnd() > .52) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`
+    document.getElementById('qr').innerHTML = `<g fill="#141518">${finder(0, 0)}${finder(22, 0)}${finder(0, 22)}${cells}</g>`
+  }
+
+  // gallery arrows and keys
+  const strip = document.getElementById('strip')
+  const step = d => strip.scrollBy({ left: d * strip.querySelector('figure').offsetWidth, behavior: 'smooth' })
+  document.getElementById('prev').addEventListener('click', () => step(-1))
+  document.getElementById('next').addEventListener('click', () => step(1))
+  strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1) })
+
+  // the enquiry: written out for the visitor to send by email, WhatsApp or phone; nothing is sent from here
+  const form = document.getElementById('form'), err = document.getElementById('err'), done = document.getElementById('done')
+  form.addEventListener('submit', e => {
+    e.preventDefault()
+    const v = id => document.getElementById(id).value.trim()
+    if (!v('f-name')) { err.textContent = t('eName'); document.getElementById('f-name').focus(); return }
+    if (v('f-phone').replace(/\D/g, '').length < 6) { err.textContent = t('ePhone'); document.getElementById('f-phone').focus(); return }
+    if (!document.getElementById('f-ok').checked) { err.textContent = t('eOk'); return }
+    err.textContent = ''
+    const sel = document.getElementById('f-type')
+    const text = [t('msgHead'), `${t('lName')}: ${v('f-name')}`, `${t('lPhone')}: ${v('f-phone')}`,
+      v('f-email') && `${t('lEmail')}: ${v('f-email')}`, `${t('lType')}: ${sel.options[sel.selectedIndex].text}`,
+      v('f-msg') && `${t('lMsg')}: ${v('f-msg')}`].filter(Boolean).join('\n')
+    document.getElementById('out').textContent = text
+    const acts = []
+    if (CONFIG.email) acts.push(`<a class="btn red" href="mailto:${esc(CONFIG.email)}?subject=${encodeURIComponent(t('msgHead'))}&body=${encodeURIComponent(text)}">${esc(t('mail'))}</a>`)
+    if (CONFIG.whatsapp) acts.push(`<a class="btn red" href="https://wa.me/${esc(CONFIG.whatsapp.replace(/\D/g, ''))}?text=${encodeURIComponent(text)}" rel="noopener">${esc(t('wa'))}</a>`)
+    if (CONFIG.phone) acts.push(`<a class="btn line" href="tel:${esc(CONFIG.phone.replace(/\s/g, ''))}">${esc(t('call'))} ${esc(CONFIG.phone)}</a>`)
+    acts.push(`<button type="button" class="btn line" id="copy">${esc(t('copy'))}</button>`)
+    document.getElementById('acts').innerHTML = acts.join('') + (CONFIG.email || CONFIG.whatsapp || CONFIG.phone ? '' : `<p class="err" style="color:var(--mute)">${esc(t('noSend'))}</p>`)
+    done.hidden = false
+    document.getElementById('copy').addEventListener('click', async ev => {
+      try { await navigator.clipboard.writeText(text); ev.target.textContent = t('copied') } catch (x) { }
+    })
+    done.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  })
+
+  let saved = 'hr'
+  try { saved = localStorage.getItem('pulse.lang') || 'hr' } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'hr')
+}
+</script>
+</body>
+</html>
