@@ -65,7 +65,7 @@ const T = {
       ['p-progress', 'Напредок', 'Тренинзи, недели по ред и значки.'],
       ['p-wall', 'Ѕидот на денот', 'Слики само од внатре, со печат.'],
     ] as [string, string, string][],
-    wallMock: { who: 'Ана П.', av: 'АП', ago: 'пред 5 мин', inT: 'Влез 07:12', month: '14. посета овој месец', weeks: '🔥 6 недели по ред', cap: 'Прва во теретаната денес', aria: 'Пример на слика на ѕидот на денот, со печат: време на влез, посети овој месец и недели по ред' },
+    wallMock: { who: 'Тимот на noLMTS', av: 'NL', ago: 'пред 5 мин', inT: 'Влез 18:40', month: '14. посета овој месец', weeks: '🔥 6 недели по ред', cap: 'Тројцата пред тренинг', aria: 'Пример на слика на ѕидот на денот, со печат: време на влез, посети овој месец и недели по ред' },
     tee: { title: 'Member of the Quarter', month: 'Winner of Q4 2026', name: '@ime.na.clenot', logo1: 'Логото на', logo2: 'теретаната', aria: 'Маица: Member of the Quarter и Instagram името на членот на градите, логото на теретаната на средина, powered by Roster веднаш под него' },
     stepsT: 'Од тетратка до Roster за еден ден',
     steps: [
@@ -155,7 +155,7 @@ const T = {
       ['p-progress', 'Progress', 'Workouts, weeks in a row and badges.'],
       ['p-wall', 'Wall of the day', 'Photos from inside only, with a stamp.'],
     ] as [string, string, string][],
-    wallMock: { who: 'Ana P.', av: 'AP', ago: '5 min ago', inT: 'In 07:12', month: 'visit 14 this month', weeks: '🔥 6 weeks in a row', cap: 'First one in today', aria: 'Example photo on the wall of the day, with its stamp: check-in time, visits this month and weeks in a row' },
+    wallMock: { who: 'The noLMTS team', av: 'NL', ago: '5 min ago', inT: 'In 18:40', month: 'visit 14 this month', weeks: '🔥 6 weeks in a row', cap: 'The three of us before training', aria: 'Example photo on the wall of the day, with its stamp: check-in time, visits this month and weeks in a row' },
     tee: { title: 'Member of the Quarter', month: 'Winner of Q4 2026', name: '@member.name', logo1: 'Your gym’s', logo2: 'logo', aria: 'T-shirt: Member of the Quarter and the member’s Instagram name on the chest, the gym’s logo in the middle, powered by Roster right under it' },
     stepsT: 'From notebook to Roster in one day',
     steps: [
@@ -537,7 +537,7 @@ function WallMock({ t }: { t: Dict }) {
   return (
     <figure className="wall-mock" role="img" aria-label={w.aria}>
       <div className="wm-img">
-        <img src="/shots/wall-photo.webp" alt="" width="415" height="519" loading="lazy" />
+        <img src="/shots/wall-team.webp" alt="" width="830" height="1038" loading="lazy" />
         <span className="wm-stamp"><b>{w.inT}</b><span>{w.month}</span><span>{w.weeks}</span></span>
       </div>
       <figcaption className="wm-meta">
