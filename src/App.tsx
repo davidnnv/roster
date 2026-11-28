@@ -48,6 +48,23 @@ const T = {
     wallK: 'Ново за членовите', wallT: 'Ѕидот на денот: слики само од теретаната',
     wallP: 'Членовите објавуваат слика само додека се внатре во вашата теретана. На секоја слика Roster сам става печат што не може да се смени: време на влез, посети овој месец и недели по ред. Не е обично story, туку доказ дека бил на тренинг.',
     wallM: 'Ѕидот почнува празен секој ден. Другите членови даваат 💪, а рецепцијата со еден клик ја гледа секоја слика и ја крие ако не е во ред.',
+    shotsK: 'Од демото', shotsT: 'Погледнете ја апликацијата',
+    shotsP: 'Вистински екрани од Roster, од демо-теретана со измислени членови.',
+    shots: [
+      ['d-dashboard', 'Преглед', 'Сè на еден поглед: кој е внатре, приходот овој месец, најпрометните часови и предупредувања.'],
+      ['d-checkin', 'Влезови', 'QR-кодот на членот се скенира со камерата на лаптоп или телефон. Рачен влез секогаш се запишува со име.'],
+      ['d-lockers', 'Ормари', 'Машки ормари во сино, женски во розово. Системот сам дава слободен ормар и памти кој не го вратил клучот.'],
+      ['d-member', 'Членови', 'Картичка на член: посети, плаќања, замрзнување и продолжување со еден клик.'],
+      ['d-audit', 'Надзор', 'Каса по вработен, отворени смени и секој настан со име и време.'],
+      ['d-revenue', 'Приходи', 'Приход овој и минатиот месец, по кеш, картичка и фактура, со партнерските посети одделно.'],
+    ] as [string, string, string][],
+    phonesT: 'Апликацијата за членови',
+    phones: [
+      ['p-member', 'Мој QR', 'Кодот се менува и важи за едно скенирање.'],
+      ['p-trainer', 'Дигитален тренер', 'Одговара за справи, програма и исхрана.'],
+      ['p-progress', 'Напредок', 'Тренинзи, недели по ред и значки.'],
+      ['p-wall', 'Ѕидот на денот', 'Слики само од внатре, со печат.'],
+    ] as [string, string, string][],
     wallMock: { who: 'Ана П.', av: 'АП', ago: 'пред 5 мин', inT: 'Влез 07:12', month: '14. посета овој месец', weeks: '🔥 6 недели по ред', cap: 'Прва во теретаната денес', aria: 'Пример на слика на ѕидот на денот, со печат: време на влез, посети овој месец и недели по ред' },
     tee: { title: 'Member of the Quarter', month: 'Winner of Q4 2026', name: '@ime.na.clenot', logo1: 'Логото на', logo2: 'теретаната', aria: 'Маица: Member of the Quarter и Instagram името на членот на градите, логото на теретаната на средина, powered by Roster веднаш под него' },
     stepsT: 'Од тетратка до Roster за еден ден',
@@ -118,6 +135,23 @@ const T = {
     wallK: 'New for members', wallT: 'The wall of the day: photos from the gym only',
     wallP: 'Members post a photo only while they are inside your gym. Roster puts a stamp on every photo that cannot be changed: check-in time, visits this month and weeks in a row. Not just another story, but proof they trained.',
     wallM: 'The wall starts empty every day. Other members give a 💪, and the front desk sees every photo with one click and hides it if it is not right.',
+    shotsK: 'From the demo', shotsT: 'See the app',
+    shotsP: 'Real Roster screens, from a demo gym with made-up members.',
+    shots: [
+      ['d-dashboard', 'Overview', 'Everything at a glance: who is inside, revenue this month, the busiest hours and warnings.'],
+      ['d-checkin', 'Check-in', 'The member’s QR code is scanned with a laptop or phone camera. A manual entry is always logged with a name.'],
+      ['d-lockers', 'Lockers', 'Men’s lockers in blue, women’s in pink. Roster hands out a free locker and remembers who kept the key.'],
+      ['d-member', 'Members', 'A member card: visits, payments, freezing and renewing in one click.'],
+      ['d-audit', 'Oversight', 'Cash per staff member, open shifts and every event with a name and time.'],
+      ['d-revenue', 'Revenue', 'Revenue this month and last, by cash, card and invoice, with partner visits apart.'],
+    ] as [string, string, string][],
+    phonesT: 'The member app',
+    phones: [
+      ['p-member', 'My QR', 'The code changes and works for one scan.'],
+      ['p-trainer', 'Digital trainer', 'Answers about machines, programs and food.'],
+      ['p-progress', 'Progress', 'Workouts, weeks in a row and badges.'],
+      ['p-wall', 'Wall of the day', 'Photos from inside only, with a stamp.'],
+    ] as [string, string, string][],
     wallMock: { who: 'Ana P.', av: 'AP', ago: '5 min ago', inT: 'In 07:12', month: 'visit 14 this month', weeks: '🔥 6 weeks in a row', cap: 'First one in today', aria: 'Example photo on the wall of the day, with its stamp: check-in time, visits this month and weeks in a row' },
     tee: { title: 'Member of the Quarter', month: 'Winner of Q4 2026', name: '@member.name', logo1: 'Your gym’s', logo2: 'logo', aria: 'T-shirt: Member of the Quarter and the member’s Instagram name on the chest, the gym’s logo in the middle, powered by Roster right under it' },
     stepsT: 'From notebook to Roster in one day',
@@ -317,6 +351,8 @@ export default function App() {
           </div>
         </section>
 
+        <Gallery t={t} />
+
         <section className="band award">
           <div className="award-grid">
             <Reveal className="award-copy">
@@ -434,18 +470,47 @@ function Tee({ t }: { t: Dict }) {
 }
 
 /** A post on the wall of the day, drawn (no real person): a sunrise over the rowing machine, with Roster's stamp. */
+function Gallery({ t }: { t: Dict }) {
+  const [i, setI] = useState(0)
+  const [id, label, cap] = t.shots[i]
+  return (
+    <section id="aplikacija" className="band gallery">
+      <Reveal>
+        <p className="kicker">{t.shotsK}</p>
+        <h2 className="title">{t.shotsT}</h2>
+        <p className="muted gal-sub">{t.shotsP}</p>
+      </Reveal>
+      <div className="gal-tabs" role="tablist" aria-label={t.shotsT}>
+        {t.shots.map(([k, l], n) => <button key={k} role="tab" aria-selected={n === i} className={n === i ? 'on' : ''} onClick={() => setI(n)}>{l}</button>)}
+      </div>
+      <figure className="browser">
+        <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>roster.iomys.workers.dev</span></div>
+        <a href={`/shots/${id}.webp`} target="_blank" rel="noopener"><img key={id} src={`/shots/${id}.webp`} alt={`${label}: ${cap}`} width={1600} height={1000} /></a>
+        <figcaption><b>{label}</b> {cap}</figcaption>
+      </figure>
+      {/* preload the other screens so switching is instant */}
+      <div hidden>{t.shots.map(([k]) => k !== id && <link key={k} rel="prefetch" href={`/shots/${k}.webp`} />)}</div>
+      <h3 className="gal-phones-t">{t.phonesT}</h3>
+      <div className="phones">
+        {t.phones.map(([k, l, c], n) => (
+          <Reveal key={k} delay={n * 90}>
+            <figure className="phone">
+              <img src={`/shots/${k}.webp`} alt={`${l}: ${c}`} width={540} height={1169} loading="lazy" />
+              <figcaption><b>{l}</b><span>{c}</span></figcaption>
+            </figure>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function WallMock({ t }: { t: Dict }) {
   const w = t.wallMock
   return (
     <figure className="wall-mock" role="img" aria-label={w.aria}>
       <div className="wm-img">
-        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="wm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffb37a" /><stop offset="1" stopColor="#FF4D2E" /></linearGradient></defs>
-          <rect width="400" height="500" fill="url(#wm-sky)" />
-          <circle cx="200" cy="300" r="90" fill="#fff3e0" opacity=".85" />
-          <rect y="330" width="400" height="170" fill="#111315" />
-          <g stroke="#2a2f35" strokeWidth="10"><line x1="0" y1="385" x2="400" y2="385" /><line x1="0" y1="445" x2="400" y2="445" /></g>
-        </svg>
+        <img src="/shots/wall-photo.webp" alt="" width="415" height="519" loading="lazy" />
         <span className="wm-stamp"><b>{w.inT}</b><span>{w.month}</span><span>{w.weeks}</span></span>
       </div>
       <figcaption className="wm-meta">
