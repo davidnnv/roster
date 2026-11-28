@@ -65,7 +65,8 @@ const T = {
       ['p-progress', 'Напредок', 'Тренинзи, недели по ред и значки.'],
       ['p-wall', 'Ѕидот на денот', 'Слики само од внатре, со печат.'],
     ] as [string, string, string][],
-    wallMock2: { who: 'Reception', av: 'R', ago: 'пред 1 час', inT: 'Влез 06:25', month: '21. посета овој месец', weeks: '🔥 9 недели по ред', cap: 'Прва смена, прва слика', aria: 'Втора пример-слика на ѕидот на денот, со печат' },
+    wallMock3: { who: 'Мила К.', av: 'МК', ago: 'пред 20 мин', inT: 'Влез 19:05', month: '9. посета овој месец', weeks: '🔥 3 недели по ред', cap: 'Грб денес', aria: 'Трета пример-слика на ѕидот на денот, со печат' },
+    wallMock2: { who: 'Reception', av: 'R', ago: 'пред 1 час', inT: 'Влез 06:25', month: '21. посета овој месец', weeks: '🔥 9 недели по ред', cap: 'Тренинг пред смена', aria: 'Втора пример-слика на ѕидот на денот, со печат' },
     wallMock: { who: 'Тимот на noLMTS', av: 'NL', ago: 'пред 5 мин', inT: 'Влез 18:40', month: '14. посета овој месец', weeks: '🔥 6 недели по ред', cap: 'Тројцата пред тренинг', aria: 'Пример на слика на ѕидот на денот, со печат: време на влез, посети овој месец и недели по ред' },
     tee: { title: 'Member of the Quarter', month: 'Winner of Q4 2026', name: '@ime.na.clenot', logo1: 'Логото на', logo2: 'теретаната', aria: 'Маица: Member of the Quarter и Instagram името на членот на градите, логото на теретаната на средина, powered by Roster веднаш под него' },
     stepsT: 'Од тетратка до Roster за еден ден',
@@ -156,7 +157,8 @@ const T = {
       ['p-progress', 'Progress', 'Workouts, weeks in a row and badges.'],
       ['p-wall', 'Wall of the day', 'Photos from inside only, with a stamp.'],
     ] as [string, string, string][],
-    wallMock2: { who: 'Reception', av: 'R', ago: '1 h ago', inT: 'In 06:25', month: 'visit 21 this month', weeks: '🔥 9 weeks in a row', cap: 'First shift, first photo', aria: 'A second example photo on the wall of the day, with its stamp' },
+    wallMock3: { who: 'Mila K.', av: 'MK', ago: '20 min ago', inT: 'In 19:05', month: 'visit 9 this month', weeks: '🔥 3 weeks in a row', cap: 'Back day', aria: 'A third example photo on the wall of the day, with its stamp' },
+    wallMock2: { who: 'Reception', av: 'R', ago: '1 h ago', inT: 'In 06:25', month: 'visit 21 this month', weeks: '🔥 9 weeks in a row', cap: 'A workout before my shift', aria: 'A second example photo on the wall of the day, with its stamp' },
     wallMock: { who: 'The noLMTS team', av: 'NL', ago: '5 min ago', inT: 'In 18:40', month: 'visit 14 this month', weeks: '🔥 6 weeks in a row', cap: 'The three of us before training', aria: 'Example photo on the wall of the day, with its stamp: check-in time, visits this month and weeks in a row' },
     tee: { title: 'Member of the Quarter', month: 'Winner of Q4 2026', name: '@member.name', logo1: 'Your gym’s', logo2: 'logo', aria: 'T-shirt: Member of the Quarter and the member’s Instagram name on the chest, the gym’s logo in the middle, powered by Roster right under it' },
     stepsT: 'From notebook to Roster in one day',
@@ -536,15 +538,15 @@ function Gallery({ t }: { t: Dict }) {
 
 function WallMock({ t }: { t: Dict }) {
   // two posts in a fanned stack; a click brings the one behind to the front
-  const posts = [{ ...t.wallMock, img: '/shots/wall-team.webp', fire: 12, ar: '4 / 5', h: 1038 }, { ...t.wallMock2, img: '/shots/wall-recep.webp', fire: 9, ar: '415 / 739', h: 1478 }]
-  const [front, setFront] = useState(0)
+  const posts = [{ ...t.wallMock, img: '/shots/wall-team.webp', fire: 12, ar: '4 / 5', h: 1038 }, { ...t.wallMock2, img: '/shots/wall-recep.webp', fire: 9, ar: '335 / 597', h: 1194 }, { ...t.wallMock3, img: '/shots/wall-back.webp', fire: 18, ar: '415 / 739', h: 1478 }]
+  const [front, setFront] = useState(1)
   return (
     <div className="wall-stack">
       {posts.map((w, n) => (
         <figure key={n} className={'wall-mock ' + (n === front ? 'front' : 'back')} role="img" aria-label={w.aria}
           onClick={() => n !== front && setFront(n)}>
           <div className="wm-img" style={{ aspectRatio: w.ar }}>
-            <img src={w.img} alt="" width="830" height={w.h} loading="lazy" />
+            <img src={w.img} alt="" width={w.h === 1194 ? 670 : 830} height={w.h} loading="lazy" />
             <span className="wm-stamp"><b>{w.inT}</b><span>{w.month}</span><span>{w.weeks}</span></span>
           </div>
           <figcaption className="wm-meta">
