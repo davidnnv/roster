@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>noLMTS Zagreb</title>
+<meta name="description" content="noLMTS, teretana u Adamićevoj ulici 19 u Zagrebu: Rogue i ATX oprema, treneri uz vas i ulaz mobitelom preko aplikacije Roster.">
+<meta name="theme-color" content="#0d0a1a">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE  a night gym with a neon sign: loud, physical, a bit cocky, never cheesy
+   IDEA   their own purple neon "D" and the BREAK LIMITS wall: the page is that room after dark
+   PICTURE a 3D neon sign floating among slowly turning weight plates, glowing in the dark
+   COLOUR night #0d0a1a, neon violet #7b5cff with a white-hot core, wall purple #4b2bb8, white
+   TYPE   Archivo Black (the wall lettering) + Inter
+   LAYOUT laptop: full-bleed 3D hero with the name bottom-left, then photo bands; phone: stacked, 3D first */
+@font-face{font-family: 'Archivo Black'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/archivo-black-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Archivo Black'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/archivo-black-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/inter-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/inter-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/inter-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/inter-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/inter-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+:root{color-scheme:dark;--bg:#0d0a1a;--bg2:#15112a;--ink:#f4f2ff;--mute:#b3aecb;--line:#2a2447;--neon:#7b5cff;--wall:#4b2bb8;--lav:#c9b8ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:22px}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,110px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,1.8vw,21px);color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:999px;font:700 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.neon{background:var(--neon);color:#fff;box-shadow:0 0 0 1px #a991ff inset,0 0 28px -4px var(--neon)}
+.btn.neon:hover{background:#8d72ff}
+.btn.line{border-color:#ffffff66;color:#fff;background:#ffffff0d}
+.btn.line:hover{border-color:#fff}
+:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s}
+header.solid{background:#0d0a1ae6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto;padding:12px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand svg{width:46px;height:34px;filter:drop-shadow(0 0 6px #7b5cffaa)}
+.brand b{font:400 24px/1 "Archivo Black",sans-serif;letter-spacing:-.02em}
+.brand b i{font-style:normal;color:var(--lav)}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:15.5px;padding:10px 12px;border-radius:10px;color:#ddd8f5}
+nav a:hover{background:#ffffff14;color:#fff}
+.lang{display:flex;border:1px solid #ffffff33;border-radius:999px;padding:3px;flex:none}
+.lang button{border:0;background:none;color:#ddd8f5;font:700 14px Inter,sans-serif;min-width:44px;min-height:36px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--bg)}
+
+/* hero with the 3D neon sign */
+.hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;overflow:hidden;background:radial-gradient(120% 80% at 70% 35%,#2a1b6b 0%,#140f30 45%,var(--bg) 75%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .fallback{position:absolute;inset:0;background:center/cover url(img/neon-720.webp);opacity:.55}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%;padding:0 max(5vw,16px) clamp(40px,6vw,80px);pointer-events:none}
+.hero .wrap a,.hero .wrap button{pointer-events:auto}
+.hero h1{font-size:clamp(54px,10vw,132px);line-height:.92;text-shadow:0 0 34px #7b5cff88}
+.hero p{margin-top:18px;font-size:clamp(18px,1.9vw,22px);max-width:44ch;color:#e5e1fb}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* moving wall lettering */
+.marquee{background:#f3f1fa;color:var(--wall);overflow:hidden;border-block:4px solid var(--wall)}
+.track{display:flex;width:max-content;animation:slide 26s linear infinite}
+.track span{font:400 clamp(34px,5vw,64px)/1.25 "Archivo Black",sans-serif;padding-right:.6em;white-space:nowrap;letter-spacing:-.01em}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* equipment */
+.gear .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.shot{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -40px #000,0 0 0 1px var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at var(--gx,30%) var(--gy,20%),#ffffff22,transparent 60%);pointer-events:none}
+.gear h2{margin-bottom:18px}
+.list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.list li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;font-weight:600}
+.list svg{width:34px;height:34px}
+
+/* team */
+.team{background:linear-gradient(var(--bg),var(--bg2))}
+.team .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.team .shot{aspect-ratio:4/5}
+.team .shot img{object-position:50% 35%}
+.team h2{margin-bottom:18px}
+.team p+p{margin-top:14px}
+
+/* neon sign band */
+.sign{position:relative;min-height:clamp(380px,60vw,640px);display:grid;align-items:center;overflow:hidden}
+.sign img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%}
+.sign::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0a1af2 0%,#0d0a1ab3 40%,#0d0a1a1a 75%);z-index:1}
+.sign .wrap{position:relative;z-index:2;width:100%}
+.sign h2{max-width:12ch}
+.sign p{margin-top:16px;color:#e0dbf7;max-width:40ch}
+
+/* entry with Roster */
+.entry .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.steps li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:start}
+.steps i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--neon);color:#fff;font:400 20px "Archivo Black",sans-serif;font-style:normal;box-shadow:0 0 22px -6px var(--neon)}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--mute);font-size:16px}
+.note{margin-top:24px;color:var(--mute);font-size:15.5px}
+.stage{display:grid;place-items:center;perspective:1100px}
+.phone{width:min(290px,76vw);aspect-ratio:9/16.5;border-radius:42px;background:#08060f;border:10px solid #25203a;box-shadow:0 50px 90px -30px #000,0 0 60px -20px var(--neon),inset 0 0 0 1px #3a3356;padding:18px 14px;display:flex;flex-direction:column;gap:12px;transform:rotateY(-16deg) rotateX(6deg);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:rotateY(-10deg) rotateX(3deg) translateY(-10px)}}
+.phone .top{display:flex;justify-content:space-between;color:#8f89ab;font-size:12px;padding:0 6px}
+.phone .hello{padding:0 6px;font-size:13px;color:#e8e4fb}
+.phone .hello b{display:block;font:400 24px/1.1 "Archivo Black",sans-serif}
+.qrcard{background:#fff;color:#16121f;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.qrcard .row{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.qrcard .ok{background:#dff6e6;color:#127a3a;border-radius:999px;padding:2px 10px;font-size:12px}
+.qrcard svg{width:100%;aspect-ratio:1}
+.tick{height:5px;border-radius:9px;background:#eee;overflow:hidden}
+.tick i{display:block;height:100%;background:var(--neon);animation:tick 7s linear infinite}
+@keyframes tick{from{width:100%}to{width:0}}
+.qrcard small{color:#6b6680;font-size:12px;text-align:center}
+
+/* contact */
+.contact{background:var(--bg2)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contact h2{margin-bottom:18px}
+.info{display:grid;gap:18px;margin:30px 0 0}
+.info div{border-top:1px solid var(--line);padding-top:14px}
+.info dt{color:var(--mute);font-weight:600;font-size:15px}
+.info dd{margin:4px 0 0;font-weight:700;font-size:19px;overflow-wrap:anywhere}
+.info dd a{color:var(--lav)}
+form{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--mute)}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--neon)}
+.err{color:#ff8fa3;font-weight:600;font-size:15px;min-height:1em}
+.done{border:1.5px solid var(--neon);border-radius:16px;padding:16px;display:grid;gap:10px}
+.done pre{margin:0;white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;background:var(--bg2);border-radius:10px;padding:12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+
+footer{background:#07050e;color:var(--mute);font-size:15.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+
+@media(max-width:900px){nav{display:none}.lang{margin-left:auto}}
+@media(max-width:760px){.gear .wrap,.team .wrap,.entry .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.entry .stage{order:-1}.sign::before{background:linear-gradient(0deg,#0d0a1af2 10%,#0d0a1a80 60%,#0d0a1a33)}.sign{align-items:end}.sign .wrap{padding-bottom:8px}}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.hero{min-height:88svh}.phone{transform:none;animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track,.phone,.tick i{animation:none}.tilt{transition:none}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="noLMTS">
+      <svg viewBox="0 0 46 34" aria-hidden="true" fill="none" stroke="#e9e2ff" stroke-width="2.6" stroke-linecap="round"><path d="M2 3h28a14 14 0 0 1 0 28H14"/><path d="M9 9h21a8 8 0 0 1 0 16H18"/><path d="M22 15h8a2 2 0 0 1 0 4h-6"/></svg>
+      <b>no<i>LMTS</i></b>
+    </a>
+    <nav aria-label="Glavna navigacija">
+      <a href="#oprema" data-t="nGear">Oprema</a>
+      <a href="#tim" data-t="nTeam">Tim</a>
+      <a href="#ulaz" data-t="nEntry">Ulaz s aplikacijom</a>
+      <a href="#kontakt" data-t="nContact">Kontakt</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Jezik / Language">
+      <button type="button" id="l-hr" aria-pressed="true">HR</button>
+      <button type="button" id="l-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="noLMTS">
+  <div class="fallback" id="fallback" hidden></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Break<br>limits.</h1>
+    <p data-t="heroP">noLMTS je teretana u Adamićevoj ulici 19 u Zagrebu. Ozbiljna oprema za snagu, treneri uz vas i ulaz mobitelom.</p>
+    <div class="cta">
+      <a class="btn neon" href="#kontakt" data-t="ctaContact">Javite nam se</a>
+      <a class="btn line" href="#ulaz" data-t="ctaEntry">Kako ulazim</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>BREAK LIMITS · noLMTS · ZAGREB ·</span><span>BREAK LIMITS · noLMTS · ZAGREB ·</span><span>BREAK LIMITS · noLMTS · ZAGREB ·</span><span>BREAK LIMITS · noLMTS · ZAGREB ·</span></div></div>
+
+<section class="band gear" id="oprema">
+  <div class="wrap">
+    <div class="shot tilt" style="aspect-ratio:3/2"><img src="img/racks-720.webp" srcset="img/racks-720.webp 720w, img/racks.webp 1200w" sizes="(max-width:760px) 92vw, 58vw" alt="" data-alt="altRacks" loading="lazy" width="1200" height="800"></div>
+    <div>
+      <h2 data-t="gearT">Oprema za ozbiljan trening</h2>
+      <p class="lead" data-t="gearP">Prostor za dizanje i prostor za sve ostalo, pod istim krovom.</p>
+      <ul class="list">
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#7b5cff" stroke-width="3"/><circle cx="17" cy="17" r="5" fill="#7b5cff"/></svg><span data-t="g1">Rogue i ATX olimpijski utezi</span></li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M7 30V4M27 30V4M4 13h26" stroke="#7b5cff" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span data-t="g2">Polu-rack stalci i platforme za dizanje</span></li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3v10M10 31l7-18 7 18" stroke="#7b5cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span data-t="g3">Sprave sa sajlama i TRX trake</span></li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="12" width="6" height="10" rx="2" fill="#7b5cff"/><rect x="25" y="12" width="6" height="10" rx="2" fill="#7b5cff"/><path d="M9 17h16" stroke="#7b5cff" stroke-width="3"/></svg><span data-t="g4">Bučice, sprave i lopte za funkcionalni trening</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band team" id="tim">
+  <div class="wrap">
+    <div class="shot tilt"><img src="img/team-720.webp" srcset="img/team-720.webp 720w, img/team.webp 1200w" sizes="(max-width:760px) 92vw, 40vw" alt="" data-alt="altTeam" loading="lazy" width="1200" height="1800"></div>
+    <div>
+      <h2 data-t="teamT">Ekipa koja trenira s vama</h2>
+      <p class="lead" data-t="teamP1">Upoznajte tim noLMTS-a. Pitajte ih za tehniku, plan treninga ili kako započeti.</p>
+      <p class="lead" data-t="teamP2">Prvi trening je najteži. Zato vas na ulazu dočeka netko tko zna kako pomoći.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sign" aria-labelledby="signT">
+  <img src="img/neon-720.webp" srcset="img/neon-720.webp 720w, img/neon.webp 1200w" sizes="100vw" alt="" data-alt="altNeon" loading="lazy" width="1200" height="1500">
+  <div class="wrap band">
+    <h2 id="signT" data-t="signT">Svjetlo je upaljeno. Vaš red.</h2>
+    <p data-t="signP">Dođite, upoznajte prostor i ekipu, a mi ćemo vam pokazati gdje početi.</p>
+  </div>
+</section>
+
+<section class="band entry" id="ulaz">
+  <div class="wrap">
+    <div>
+      <h2 data-t="entryT">U teretanu ulazite mobitelom</h2>
+      <p class="lead" data-t="entryP">Bez kartica i papira: članarina i ulaz su u aplikaciji Roster.</p>
+      <ol class="steps">
+        <li><i>1</i><div><b data-t="s1T">Dobijete pozivnicu</b><span data-t="s1P">Nakon upisa na recepciji stiže vam poruka s poveznicom.</span></div></li>
+        <li><i>2</i><div><b data-t="s2T">Instalirate Roster</b><span data-t="s2P">Otvorite poveznicu i dodate aplikaciju na početni zaslon. Traje desetak sekundi.</span></div></li>
+        <li><i>3</i><div><b data-t="s3T">Na ulazu pokažete QR kod</b><span data-t="s3P">Recepcija ga skenira, a vi dobijete ključ ormarića koji vam pokaže Roster.</span></div></li>
+        <li><i>4</i><div><b data-t="s4T">Na izlazu opet skenirate</b><span data-t="s4P">Pokažete kod i vratite ključ. To je sve.</span></div></li>
+      </ol>
+      <p class="note" data-t="entryNote">Kod se mijenja svakih nekoliko sekundi, pa snimka zaslona ne vrijedi kod nekog drugog. U aplikaciji vidite i do kada vam vrijedi članarina, svoje dolaske i napredak.</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="phone">
+        <div class="top"><span>9:41</span><span>Roster</span></div>
+        <div class="hello"><span data-t="mHello">Bok,</span><b>Marko</b></div>
+        <div class="qrcard">
+          <div class="row"><span>noLMTS</span><span class="ok" data-t="mActive">Aktivna</span></div>
+          <svg id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg>
+          <div class="tick"><i></i></div>
+          <small data-t="mRenew">Kod se obnavlja</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="kontakt">
+  <div class="wrap">
+    <div>
+      <h2 data-t="cT">Javite nam se</h2>
+      <p class="lead" data-t="cP">Pitanje o treningu, upisu ili prvom dolasku? Pošaljite poruku i javit ćemo vam se.</p>
+      <dl class="info">
+        <div><dt data-t="addrL">Adresa</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Adami%C4%87eva%20ulica%2019%2C%20Zagreb" rel="noopener">Adamićeva ulica 19, Zagreb</a></dd></div>
+        <div><dt data-t="mailL">E-mail</dt><dd><a href="mailto:info@noLMTS.com">info@noLMTS.com</a></dd></div>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label for="f-name"><span data-t="fName">Ime i prezime</span><input id="f-name" autocomplete="name" required></label>
+        <label for="f-phone"><span data-t="fPhone">Telefon</span><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      </div>
+      <label for="f-msg"><span data-t="fMsg">Poruka</span><textarea id="f-msg" data-ph="fMsgPh" placeholder="Npr. želim krenuti s treningom snage, kada mogu doći?"></textarea></label>
+      <label class="check" for="f-ok"><input id="f-ok" type="checkbox" required><span data-t="fOk">Slažem se da me noLMTS kontaktira u vezi s ovim upitom.</span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn neon" type="submit" data-t="fSend">Pošalji upit</button>
+      <div class="done" id="done" hidden>
+        <b data-t="dT">Vaš upit je spreman</b>
+        <span data-t="dP">Pošaljite ga jednim klikom ili ga kopirajte:</span>
+        <pre id="out"></pre>
+        <div class="acts"><a class="btn neon" id="mail" href="#" data-t="mail">Pošalji e-mailom</a><button type="button" class="btn line" id="copy" data-t="copy">Kopiraj</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="noLMTS"><svg viewBox="0 0 46 34" aria-hidden="true" fill="none" stroke="#e9e2ff" stroke-width="2.6" stroke-linecap="round"><path d="M2 3h28a14 14 0 0 1 0 28H14"/><path d="M9 9h21a8 8 0 0 1 0 16H18"/><path d="M22 15h8a2 2 0 0 1 0 4h-6"/></svg><b style="color:#fff">no<i>LMTS</i></b></a>
+    <p>Adamićeva ulica 19, Zagreb · <a href="mailto:info@noLMTS.com">info@noLMTS.com</a></p>
+    <p><span data-t="powered">Ulaz i članarine:</span> <a href="https://roster-mk.onrender.com" rel="noopener">Roster</a></p>
+  </div>
+</footer>
+
+<script src="js/three.min.js"></script>
+<script>
+{
+  const EMAIL = 'info@noLMTS.com'
+  const T = { hr: {}, en: {
+    nGear: 'Equipment', nTeam: 'Team', nEntry: 'Entry by app', nContact: 'Contact',
+    heroP: 'noLMTS is a gym at Adamićeva ulica 19 in Zagreb. Serious strength equipment, trainers by your side and entry by phone.',
+    ctaContact: 'Get in touch', ctaEntry: 'How do I get in',
+    gearT: 'Equipment for serious training', gearP: 'Room to lift and room for everything else, under one roof.',
+    g1: 'Rogue and ATX Olympic plates', g2: 'Half racks and lifting platforms', g3: 'Cable machines and TRX straps', g4: 'Dumbbells, machines and balls for functional training',
+    teamT: 'The crew that trains with you', teamP1: 'Meet the noLMTS team. Ask them about technique, your plan or how to get started.', teamP2: 'The first workout is the hardest. That is why someone who knows how to help meets you at the door.',
+    signT: 'The lights are on. Your turn.', signP: 'Come and see the place and the crew, and we will show you where to start.',
+    entryT: 'You get in with your phone', entryP: 'No cards, no paper: your membership and your entry are in the Roster app.',
+    s1T: 'You get an invitation', s1P: 'After you sign up at the front desk, a message with a link arrives.',
+    s2T: 'You install Roster', s2P: 'Open the link and add the app to your home screen. It takes about ten seconds.',
+    s3T: 'Show your QR code at the door', s3P: 'The front desk scans it and you get the key to the locker Roster shows you.',
+    s4T: 'Scan again on the way out', s4P: 'Show the code and return the key. That’s it.',
+    entryNote: 'The code changes every few seconds, so a screenshot will not work for anyone else. In the app you also see until when your membership is valid, your visits and your progress.',
+    mHello: 'Hi,', mActive: 'Active', mRenew: 'The code renews',
+    cT: 'Get in touch', cP: 'A question about training, signing up or your first visit? Send a message and we will get back to you.',
+    addrL: 'Address', mailL: 'Email', fName: 'Full name', fPhone: 'Phone', fMsg: 'Message', fMsgPh: 'E.g. I want to start strength training, when can I come in?',
+    fOk: 'I agree that noLMTS may contact me about this enquiry.', fSend: 'Send enquiry', dT: 'Your enquiry is ready', dP: 'Send it in one click or copy it:',
+    mail: 'Send by email', copy: 'Copy', copied: 'Copied', powered: 'Entry and memberships:',
+    altRacks: 'Half racks with Rogue and ATX plates in front of the BREAK LIMITS wall', altTeam: 'Three noLMTS trainers in the gym', altNeon: 'The purple neon noLMTS sign in the gym',
+    eName: 'Please enter your name.', ePhone: 'Please enter a phone number we can call.', eOk: 'Please tick the box so we may contact you.',
+    msgHead: 'Enquiry from the website', lName: 'Name', lPhone: 'Phone', lMsg: 'Message'
+  } }
+  document.querySelectorAll('[data-t]').forEach(el => { T.hr[el.dataset.t] = el.textContent })
+  document.querySelectorAll('[data-ph]').forEach(el => { T.hr[el.dataset.ph] = el.placeholder })
+  Object.assign(T.hr, {
+    altRacks: 'Polu-rack stalci s Rogue i ATX utezima ispred zida BREAK LIMITS', altTeam: 'Tri trenera noLMTS-a u teretani', altNeon: 'Ljubičasti neonski znak noLMTS-a u teretani',
+    eName: 'Upišite ime i prezime.', ePhone: 'Upišite broj telefona na koji vas možemo nazvati.', eOk: 'Označite da vas smijemo kontaktirati.',
+    copied: 'Kopirano', msgHead: 'Upit s web stranice', lName: 'Ime', lPhone: 'Telefon', lMsg: 'Poruka'
+  })
+  let lang = 'hr'
+  const t = k => T[lang][k] ?? T.hr[k] ?? k
+  const setLang = l => {
+    lang = l; document.documentElement.lang = l
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t) })
+    document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t(el.dataset.ph) })
+    document.querySelectorAll('[data-alt]').forEach(el => { el.alt = t(el.dataset.alt) })
+    document.getElementById('l-hr').setAttribute('aria-pressed', l === 'hr')
+    document.getElementById('l-en').setAttribute('aria-pressed', l === 'en')
+    try { localStorage.setItem('nolmts.lang', l) } catch (e) {}
+  }
+  document.getElementById('l-hr').addEventListener('click', () => setLang('hr'))
+  document.getElementById('l-en').addEventListener('click', () => setLang('en'))
+
+  // header turns solid once you scroll past the hero's top
+  const hdr = document.getElementById('hdr')
+  const onScroll = () => hdr.classList.toggle('solid', scrollY > 60)
+  addEventListener('scroll', onScroll, { passive: true }); onScroll()
+
+  // decorative QR pattern for the phone picture (not a real code)
+  {
+    let s = 2019, cells = ''
+    const rnd = () => (s = s * 16807 % 2147483647) / 2147483647
+    const finder = (x, y) => `<path d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z" fill-rule="evenodd"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`
+    const inF = (x, y) => (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20)
+    for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) if (!inF(x, y) && rnd() > .52) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`
+    document.getElementById('qr').innerHTML = `<g fill="#16121f">${finder(0, 0)}${finder(22, 0)}${finder(0, 22)}${cells}</g>`
+  }
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  // photos tilt toward the pointer, with a moving glare
+  if (!reduce) document.querySelectorAll('.tilt').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
+      el.style.transform = `perspective(900px) rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 8}deg)`
+      el.style.setProperty('--gx', x * 100 + '%'); el.style.setProperty('--gy', y * 100 + '%')
+    })
+    el.addEventListener('pointerleave', () => { el.style.transform = '' })
+  })
+
+  // the 3D neon sign among turning weight plates
+  const canvas = document.getElementById('scene')
+  let renderer = null
+  try { if (window.THREE) renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }) } catch (e) { renderer = null }
+  if (!renderer) { document.getElementById('fallback').hidden = false; canvas.hidden = true }
+  else {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+    const scene = new THREE.Scene()
+    const camera = new THREE.PerspectiveCamera(40, 1, .1, 100)
+    camera.position.set(0, 0, 9)
+    scene.add(new THREE.AmbientLight(0x4a3a8a, .7))
+    const key = new THREE.PointLight(0x9d84ff, 2.2, 30); key.position.set(0, 0, 3); scene.add(key)
+    const rim = new THREE.PointLight(0xffffff, .8, 40); rim.position.set(-6, 5, 6); scene.add(rim)
+
+    // the sign: three nested D-shaped tubes, each a white-hot core inside soft violet glow
+    const sign = new THREE.Group()
+    const dPath = (r, left, low) => {
+      const p = new THREE.CurvePath()
+      p.add(new THREE.LineCurve3(new THREE.Vector3(left, r, 0), new THREE.Vector3(0, r, 0)))
+      const arc = new THREE.EllipseCurve(0, 0, r, r, Math.PI / 2, -Math.PI / 2, true)
+      const pts = arc.getPoints(40).map(v => new THREE.Vector3(v.x, v.y, 0))
+      p.add(new THREE.CatmullRomCurve3(pts))
+      p.add(new THREE.LineCurve3(new THREE.Vector3(0, -r, 0), new THREE.Vector3(low, -r, 0)))
+      return p
+    }
+    const tubes = [[1.35, -2.5, -1.4], [1.0, -1.7, -0.9], [0.62, -0.95, -0.55]]
+    const glowMats = []
+    tubes.forEach(([r, left, low], i) => {
+      const path = dPath(r, left, low)
+      const core = new THREE.Mesh(new THREE.TubeGeometry(path, 160, .055, 12, false), new THREE.MeshBasicMaterial({ color: 0xf1ecff }))
+      core.position.z = i * .02; sign.add(core)
+      ;[[.13, .35], [.26, .14], [.45, .06]].forEach(([w, o]) => {
+        const m = new THREE.MeshBasicMaterial({ color: 0x7b5cff, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false })
+        glowMats.push([m, o])
+        sign.add(new THREE.Mesh(new THREE.TubeGeometry(path, 120, w, 12, false), m))
+      })
+    })
+    sign.position.x = .55
+    scene.add(sign)
+
+    // weight plates: a disc with a rim and a hub, drawn once and repeated
+    const plateGeo = new THREE.CylinderGeometry(1, 1, .2, 64, 1, false)
+    const rimGeo = new THREE.TorusGeometry(.95, .07, 12, 64)
+    const hubGeo = new THREE.CylinderGeometry(.22, .22, .26, 32)
+    const holeGeo = new THREE.CylinderGeometry(.11, .11, .28, 24)
+    const plateMat = new THREE.MeshStandardMaterial({ color: 0x17141f, metalness: .35, roughness: .55 })
+    const rimMat = new THREE.MeshStandardMaterial({ color: 0x2a2440, metalness: .6, roughness: .35 })
+    const hubMat = new THREE.MeshStandardMaterial({ color: 0xc8c6d4, metalness: .9, roughness: .25 })
+    const holeMat = new THREE.MeshBasicMaterial({ color: 0x050308 })
+    const plates = []
+    let seed = 11
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647
+    const spots = [[-4.6, 2.3, -3, 1.1], [4.9, 2.6, -4, 1.3], [-5.4, -2.2, -2, .9], [5.6, -1.6, -2.5, 1.05], [-1.8, 3.4, -6, .8], [2.6, -3.4, -5, .95], [0, -4.3, -8, 1.2]]
+    spots.forEach(([x, y, z, s]) => {
+      const g = new THREE.Group()
+      const disc = new THREE.Mesh(plateGeo, plateMat); disc.rotation.x = Math.PI / 2; g.add(disc)
+      ;[.1, -.1].forEach(dz => { const ring = new THREE.Mesh(rimGeo, rimMat); ring.position.z = dz; g.add(ring) })
+      const hub = new THREE.Mesh(hubGeo, hubMat); hub.rotation.x = Math.PI / 2; g.add(hub)
+      const hole = new THREE.Mesh(holeGeo, holeMat); hole.rotation.x = Math.PI / 2; g.add(hole)
+      g.position.set(x, y, z); g.scale.setScalar(s)
+      g.rotation.set(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 3)
+      g.userData = { sx: (rnd() - .5) * .004, sy: (rnd() - .5) * .006, bob: rnd() * 6, y }
+      plates.push(g); scene.add(g)
+    })
+
+    // violet dust
+    const N = 380, pos = new Float32Array(N * 3)
+    for (let i = 0; i < N; i++) { pos[i * 3] = (rnd() - .5) * 18; pos[i * 3 + 1] = (rnd() - .5) * 11; pos[i * 3 + 2] = -rnd() * 10 }
+    const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+    const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xb9a8ff, size: .035, transparent: true, opacity: .6, depthWrite: false }))
+    scene.add(dust)
+
+    let px = 0, py = 0, tx = 0, ty = 0, visible = true, t0 = performance.now()
+    addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5 }, { passive: true })
+    const size = () => {
+      const w = canvas.clientWidth, h = canvas.clientHeight
+      renderer.setSize(w, h, false); camera.aspect = w / h
+      // on a narrow screen the sign moves up and back so the title has room
+      const narrow = w < 700
+      camera.position.z = narrow ? 12.5 : 9
+      sign.position.set(narrow ? .35 : 1.6, narrow ? 1.6 : .55, 0)
+      camera.updateProjectionMatrix()
+    }
+    const sizer = new ResizeObserver(size); sizer.observe(canvas); size()
+    const io = new IntersectionObserver(es => { visible = es[0].isIntersecting }); io.observe(canvas)
+    const frame = now => {
+      const t = (now - t0) / 1000
+      px += (tx - px) * .05; py += (ty - py) * .05
+      const sc = Math.min(scrollY / innerHeight, 1)
+      sign.rotation.y = -.35 + px * .6 + Math.sin(t * .4) * .08
+      sign.rotation.x = py * .3 + Math.sin(t * .3) * .04
+      sign.position.z = -sc * 2.5
+      const flick = Math.random() > .985 ? .55 : 1   // the occasional neon flicker
+      glowMats.forEach(([m, o]) => { m.opacity = o * (0.85 + Math.sin(t * 2) * .15) * flick })
+      plates.forEach(g => { g.rotation.x += g.userData.sx; g.rotation.y += g.userData.sy + sc * .01; g.position.y = g.userData.y + Math.sin(t * .5 + g.userData.bob) * .18 })
+      dust.rotation.y = t * .01; dust.position.y = Math.sin(t * .2) * .2
+      camera.position.x = px * .8; camera.position.y = -py * .5 - sc * 1.2; camera.lookAt(0, -sc * 1.2, 0)
+      renderer.render(scene, camera)
+    }
+    if (reduce) { frame(performance.now()); addEventListener('resize', () => frame(performance.now())) }
+    else { const loop = now => { if (visible) frame(now); requestAnimationFrame(loop) }; requestAnimationFrame(loop) }
+  }
+
+  // enquiry: written out for the visitor to send by email; nothing is sent from the page
+  const form = document.getElementById('form'), err = document.getElementById('err'), done = document.getElementById('done')
+  let text = ''
+  form.addEventListener('submit', e => {
+    e.preventDefault()
+    const v = id => document.getElementById(id).value.trim()
+    if (!v('f-name')) { err.textContent = t('eName'); document.getElementById('f-name').focus(); return }
+    if (v('f-phone').replace(/\D/g, '').length < 6) { err.textContent = t('ePhone'); document.getElementById('f-phone').focus(); return }
+    if (!document.getElementById('f-ok').checked) { err.textContent = t('eOk'); return }
+    err.textContent = ''
+    text = [t('msgHead'), `${t('lName')}: ${v('f-name')}`, `${t('lPhone')}: ${v('f-phone')}`, v('f-msg') && `${t('lMsg')}: ${v('f-msg')}`].filter(Boolean).join('\n')
+    document.getElementById('out').textContent = text
+    document.getElementById('mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent(t('msgHead'))}&body=${encodeURIComponent(text)}`
+    document.getElementById('copy').textContent = t('copy')
+    done.hidden = false
+    done.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  })
+  document.getElementById('copy').addEventListener('click', async ev => { try { await navigator.clipboard.writeText(text); ev.target.textContent = t('copied') } catch (x) {} })
+
+  let saved = 'hr'
+  try { saved = localStorage.getItem('nolmts.lang') || 'hr' } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'hr')
+}
+</script>
+</body>
+</html>
