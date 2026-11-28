@@ -16,7 +16,7 @@ const T = {
     kicker: 'Софтвер за теретани · Скопје', h1a: 'Теретаната', h1b: 'во вашиот џеб.',
     lead: 'Членови, влезови со QR код, наплата и каса на едно место. Направено од некого кој со години работел на рецепција и знае каде се губат парите. Работи на телефоните и компјутерите што веќе ги имате.',
     cta: 'Закажи бесплатна средба', copied: 'Копирано',
-    facts: [['3 месеци', 'бесплатно'], ['1 ден', 'до старт'], ['0 ден.', 'за опрема']],
+    facts: [['1 месец', 'бесплатно'], ['1 ден', 'до старт'], ['0 ден.', 'за опрема']],
     whyK: 'Зошто Roster',
     quote: '„Знам како изгледа рецепција во гужва, затоа што со години стоев зад неа: редица пред пултот, телефонот ѕвони, касата на крајот мора да се совпадне, а интернетот токму тогаш решава да падне. Roster е системот што тогаш ми требаше.“',
     founder: 'основач на Roster',
@@ -76,8 +76,11 @@ const T = {
     ],
     trustT: 'Вашите податоци се ваши',
     trust: [['Извоз во секое време', 'Сите податоци во еден Excel-фајл, со едно копче, без да прашувате никого.'], ['Писмена гаранција', 'Ако Roster некогаш престане: известување најмалку 3 месеци однапред, а платеното се враќа.'], ['Одвоено и заштитено', 'Секоја теретана ги гледа само своите податоци. Шифрите се чуваат шифрирани.']],
-    offerK: 'Пилот понуда', offerT: '3 месеци бесплатно, потоа основачка цена засекогаш', per: 'ден. месечно',
-    offerP: 'Само за првите 3 теретани. Во замена барам повратна информација и дозвола да ве спомнам како клиент, ако сте задоволни.',
+    clientsK: 'Веќе со Roster', clientsT: 'Првите теретани го избраа Roster',
+    clientsP: 'Двата сајта ги направивме ние, вклучени во цената. Кликнете и видете.',
+    clients: [['Pulse Fitness', 'Загреб', 'https://pulse-fitness-zg.onrender.com', 'Веќе со нас'], ['noLMTS', 'Загреб', 'https://nolmts-zg.onrender.com', 'Почнува во декември']] as [string, string, string, string][],
+    offerK: 'Бесплатен пробен период', offerT: 'Еден месец бесплатно, потоа основачка цена', per: 'ден. месечно',
+    offerP: 'Цел месец го користите Roster во вашата теретана, со вистински членови. Не ви треба картичка и немате обврска: ако не ви одговара, едноставно не продолжувате. Ако продолжите, основачката цена од 990 ден. месечно ви останува засекогаш. Важи само за првите теретани.',
     tiers: [['Старт', 'до 150 членови', '1.490 ден.'], ['Стандард', 'до 500 членови', '2.490 ден.'], ['Ланец', 'повеќе подружници', 'по договор']],
     offerS: 'Цени месечно. Без долг договор: прекинувате кога сакате. Годишно плаќате 10 месеци, добивате 12.',
     inclK: 'Во секој пакет:', incl: [['Бизнис-сајт за вашата теретана', ''], ['Маица за Member of the Quarter', ''], ['Обука и поддршка од мене', ''], ['Плаќање членарина во апликацијата', 'наскоро']],
@@ -93,7 +96,7 @@ const T = {
       ['Што ако Roster престане да работи?', 'Податоците ги симнувате во Excel кога сакате. Во условите пишува: најмалку 3 месеци писмено известување однапред, а платеното се враќа.'],
       ['Колку трае да почнеме?', 'Еден ден. Вечерта поставуваме и ги внесуваме членовите, утрото обука, и теретаната работи со Roster.'],
     ],
-    endT: 'Да почнеме?', endP: 'Еден час заедно и вашата теретана е во Roster. Првите 3 месеци не плаќате ништо.', city: 'iomys, Скопје',
+    endT: 'Да почнеме?', endP: 'Еден час заедно и вашата теретана е во Roster. Првиот месец не плаќате ништо.', city: 'iomys, Скопје',
     foot: '© 2026 iomys · Скопје · Направено во Македонија', theme: ['Светла тема', 'Темна тема'], lang: 'English',
     phone: { hello: 'Добредојде,', member: 'Ана Петровска', once: 'Важи за едно скенирање', active: 'Членарина активна', until: 'до 31.12 · серија 12 недели' },
     canvas: 'Телефон на член со QR код за влез во теретана',
@@ -103,7 +106,7 @@ const T = {
     kicker: 'Gym software · Skopje', h1a: 'Your gym,', h1b: 'in your pocket.',
     lead: 'Members, QR check-ins, payments and the till in one place. Built by someone who spent years at a front desk and knows where the money slips away. It runs on the phones and computers you already have.',
     cta: 'Book a free meeting', copied: 'Copied',
-    facts: [['3 months', 'free'], ['1 day', 'to go live'], ['0 MKD', 'on hardware']],
+    facts: [['1 month', 'free trial'], ['1 day', 'to go live'], ['0 MKD', 'on hardware']],
     whyK: 'Why Roster',
     quote: '“I know what a busy front desk looks like, because I stood behind one for years: a queue at the desk, the phone ringing, a till that has to balance at the end of the day, and the internet choosing that exact moment to drop. Roster is the system I wish I’d had.”',
     founder: 'founder of Roster',
@@ -163,8 +166,11 @@ const T = {
     ],
     trustT: 'Your data is yours',
     trust: [['Export any time', 'All your data in one Excel file, one click, without asking anyone.'], ['A written guarantee', 'If Roster ever stops: at least 3 months’ notice, and paid time is refunded.'], ['Separate and protected', 'Each gym sees only its own data. Passwords are stored encrypted.']],
-    offerK: 'Pilot offer', offerT: '3 months free, then a founding price for good', per: 'MKD a month',
-    offerP: 'Only for the first 3 gyms. In return I ask for feedback, and permission to name you as a client if you’re happy.',
+    clientsK: 'Already on Roster', clientsT: 'The first gyms chose Roster',
+    clientsP: 'We built both websites, included in the price. Click and have a look.',
+    clients: [['Pulse Fitness', 'Zagreb', 'https://pulse-fitness-zg.onrender.com', 'With us now'], ['noLMTS', 'Zagreb', 'https://nolmts-zg.onrender.com', 'Starts in December']] as [string, string, string, string][],
+    offerK: 'Free trial', offerT: 'One month free, then a founding price', per: 'MKD a month',
+    offerP: 'Use Roster in your gym for a whole month, with real members. No card needed and no commitment: if it is not for you, you simply don’t continue. If you stay, the founding price of 990 MKD a month is yours for good. Only for the first gyms.',
     tiers: [['Start', 'up to 150 members', '1,490 MKD'], ['Standard', 'up to 500 members', '2,490 MKD'], ['Chain', 'several branches', 'by agreement']],
     offerS: 'Monthly prices. No long contract: stop whenever you like. Pay yearly: 10 months for 12.',
     inclK: 'In every plan:', incl: [['A business website for your gym', ''], ['Member of the Quarter T-shirts', ''], ['Training and support from me', ''], ['Membership payments in the app', 'coming soon']],
@@ -180,7 +186,7 @@ const T = {
       ['What if Roster stops working?', 'You can download your data to Excel at any time. The terms promise at least 3 months’ written notice, and paid time is refunded.'],
       ['How long does it take to start?', 'One day. Setup and members in the evening, training in the morning, and the gym runs on Roster.'],
     ],
-    endT: 'Shall we start?', endP: 'One hour together and your gym is on Roster. You pay nothing for the first 3 months.', city: 'iomys, Skopje',
+    endT: 'Shall we start?', endP: 'One hour together and your gym is on Roster. You pay nothing for the first month.', city: 'iomys, Skopje',
     foot: '© 2026 iomys · Skopje · Made in North Macedonia', theme: ['Light theme', 'Dark theme'], lang: 'Македонски',
     phone: { hello: 'Welcome,', member: 'Ana Petrovska', once: 'Valid for one scan', active: 'Membership active', until: 'until 31.12 · 12-week streak' },
     canvas: 'A member’s phone with a QR code for the gym entrance',
@@ -389,6 +395,27 @@ export default function App() {
             <h2 className="title">{t.trustT}</h2>
             <div className="trust-grid">{t.trust.map(([h, d]) => <div key={h}><h3>{h}</h3><p>{d}</p></div>)}</div>
           </Reveal>
+        </section>
+
+        <section id="klienti" className="band clients">
+          <Reveal>
+            <p className="kicker">{t.clientsK}</p>
+            <h2 className="title">{t.clientsT}</h2>
+            <p className="muted cl-sub">{t.clientsP}</p>
+          </Reveal>
+          <div className="cl-grid">
+            {t.clients.map(([name, city, url, state], n) => (
+              <Reveal key={name} delay={n * 100}>
+                <a className={'cl-card ' + (n ? 'nl' : 'pf')} href={url} target="_blank" rel="noopener">
+                  <span className="cl-mark" aria-hidden="true">{n
+                    ? <svg viewBox="0 0 46 34" fill="none" stroke="#e9e2ff" strokeWidth="2.6" strokeLinecap="round"><path d="M2 3h28a14 14 0 0 1 0 28H14" /><path d="M9 9h21a8 8 0 0 1 0 16H18" /><path d="M22 15h8a2 2 0 0 1 0 4h-6" /></svg>
+                    : <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#ff2e4d" /><path d="M7 27h9l3-8 5 15 5-20 4 13h8" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinejoin="round" strokeLinecap="round" /></svg>}</span>
+                  <span className="cl-txt"><b>{name}</b><span>{city} · {state}</span></span>
+                  <span className="cl-go" aria-hidden="true">↗</span>
+                </a>
+              </Reveal>
+            ))}
+          </div>
         </section>
 
         <section id="ponuda" className="band offer">
