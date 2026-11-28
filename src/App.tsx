@@ -19,7 +19,7 @@ const T = {
     facts: [['1 месец', 'бесплатно'], ['1 ден', 'до старт'], ['0 ден.', 'за опрема']],
     whyK: 'Зошто Roster',
     quote: '„Знам како изгледа рецепција во гужва, затоа што со години стоев зад неа: редица пред пултот, телефонот ѕвони, касата на крајот мора да се совпадне, а интернетот токму тогаш решава да падне. Roster е системот што тогаш ми требаше.“',
-    founder: 'основач на Roster',
+    founder: 'од Roster',
     pillarsT: 'Три работи што тетратката не може',
     pillars: [
       ['Без интернет', 'Рецепцијата не застанува', 'Кога ќе падне интернетот, влезовите и наплатите се чуваат во таблетот и се испраќаат сами кога ќе се врати, со точното време. Без хартија, без двојно внесување.'],
@@ -109,7 +109,7 @@ const T = {
     facts: [['1 month', 'free trial'], ['1 day', 'to go live'], ['0 MKD', 'on hardware']],
     whyK: 'Why Roster',
     quote: '“I know what a busy front desk looks like, because I stood behind one for years: a queue at the desk, the phone ringing, a till that has to balance at the end of the day, and the internet choosing that exact moment to drop. Roster is the system I wish I’d had.”',
-    founder: 'founder of Roster',
+    founder: 'from Roster',
     pillarsT: 'Three things a notebook can’t do',
     pillars: [
       ['Offline', 'The front desk never stops', 'When the internet drops, check-ins and payments are kept on the tablet and sent on their own when it returns, with the exact time. No paper, no typing it twice.'],
@@ -325,7 +325,7 @@ export default function App() {
           <Reveal className="story-inner">
             <p className="kicker">{t.whyK}</p>
             <blockquote>{t.quote}</blockquote>
-            <p className="sign"><b>{t.name}</b>, {t.founder}</p>
+            <p className="sign"><b>{t.name}</b> {t.founder}</p>
           </Reveal>
         </section>
 
@@ -427,7 +427,7 @@ export default function App() {
               <p>{t.offerP}</p>
             </div>
             <div className="tiers">{t.tiers.map(([h, w, pr]) => <div key={h}><h3>{h}</h3><p>{w}</p><b>{pr}</b></div>)}</div>
-            <ul className="incl" aria-label={t.inclK}><li className="incl-k">{t.inclK}</li>{t.incl.map(([h, tag]) => <li key={h} className="incl-i"><span aria-hidden="true">✓</span>{h}{tag && <em>{tag}</em>}</li>)}</ul>
+            <ul className="incl" aria-label={t.inclK}><li className="incl-k">{t.inclK}</li>{t.incl.map(([h, tag]) => <li key={h} className="incl-i"><span aria-hidden="true">✓</span><span>{h}{tag && <> <em>{tag}</em></>}</span></li>)}</ul>
             <p className="small">{t.offerS}</p>
           </Reveal>
         </section>
