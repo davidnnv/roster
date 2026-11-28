@@ -253,3 +253,17 @@ a { color: inherit; }
 .cl-txt span { color: #c9ccd2; font-size: 15px; }
 .cl-go { font-size: 24px; color: #fff9; }
 @media (max-width: 760px) { .cl-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* the wall: two posts side by side, slightly overlapping; a click brings one to the front */
+.wall-stack { display: flex; justify-content: center; align-items: center; width: 100%; padding: 16px 0 24px; }
+.wall-stack .wall-mock { width: min(270px, 52%); flex: none; transition: transform .5s cubic-bezier(.2,.8,.2,1), filter .5s; }
+.wall-stack .wall-mock:first-child { transform: rotate(-4deg) translateY(10px); }
+.wall-stack .wall-mock:last-child { margin-left: -44px; transform: rotate(4deg) translateY(-6px); }
+.wall-stack .front { z-index: 2; }
+.wall-stack .back { z-index: 1; filter: brightness(.82); cursor: pointer; }
+.wall-stack .back:hover { filter: brightness(.95); }
+.wall-stack .wm-meta { padding: 10px 12px 2px; } .wall-stack .wm-cap { margin: 2px 12px 12px; font-size: 15px; }
+.wall-stack .wm-stamp { font-size: 12px; left: 8px; right: 8px; bottom: 8px; padding: 6px 10px; }
+.wall-stack .wm-who { line-height: 1.25; font-size: 15px; } .wall-stack .wm-who small { display: block; }
+@media (max-width: 560px) { .wall-stack .wall-mock { width: 54%; } .wall-stack .wall-mock:last-child { margin-left: -16%; } .wall-stack .wm-who small { display: none; } .wall-stack .wm-fire { padding: 4px 8px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .wall-stack .wall-mock { transition: none; } }
