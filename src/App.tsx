@@ -79,8 +79,8 @@ const T = {
     trustT: 'Вашите податоци се ваши',
     trust: [['Извоз во секое време', 'Сите податоци во еден Excel-фајл, со едно копче, без да прашувате никого.'], ['Писмена гаранција', 'Ако Roster некогаш престане: известување најмалку 3 месеци однапред, а платеното се враќа.'], ['Одвоено и заштитено', 'Секоја теретана ги гледа само своите податоци. Шифрите се чуваат шифрирани.']],
     clientsK: 'Веќе со Roster', clientsT: 'Првите теретани го избраа Roster',
-    clientsP: 'Двата сајта ги направивме ние, вклучени во цената. Кликнете и видете.',
-    clients: [['Pulse Fitness', 'Загреб', 'https://pulse-fitness-zg.onrender.com', 'Веќе со нас'], ['noLMTS', 'Загреб', 'https://nolmts-zg.onrender.com', 'Почнува во декември']] as [string, string, string, string][],
+    clientsP: 'Од Загреб до Сплит. Сајтовите на Pulse Fitness и noLMTS ги направивме ние, вклучени во цената. Кликнете и видете.',
+    clients: [['Pulse Fitness', 'Загреб', 'https://pulse-fitness-zg.onrender.com', 'Веќе со нас'], ['noLMTS', 'Загреб', 'https://nolmts-zg.onrender.com', 'Почнува во декември'], ['Auron Fitness', 'Сплит', 'https://auron-fitness.hr/', 'Наскоро со нас']] as [string, string, string, string][],
     offerK: 'Бесплатен пробен период', offerT: 'Еден месец бесплатно, потоа основачка цена', per: 'ден. месечно',
     offerP: 'Цел месец го користите Roster во вашата теретана, со вистински членови. Не ви треба картичка и немате обврска: ако не ви одговара, едноставно не продолжувате. Ако продолжите, основачката цена од 990 ден. месечно ви останува засекогаш. Важи само за првите теретани.',
     tiers: [['Старт', 'до 150 членови', '1.490 ден.'], ['Стандард', 'до 500 членови', '2.490 ден.'], ['Ланец', 'повеќе подружници', 'по договор']],
@@ -171,8 +171,8 @@ const T = {
     trustT: 'Your data is yours',
     trust: [['Export any time', 'All your data in one Excel file, one click, without asking anyone.'], ['A written guarantee', 'If Roster ever stops: at least 3 months’ notice, and paid time is refunded.'], ['Separate and protected', 'Each gym sees only its own data. Passwords are stored encrypted.']],
     clientsK: 'Already on Roster', clientsT: 'The first gyms chose Roster',
-    clientsP: 'We built both websites, included in the price. Click and have a look.',
-    clients: [['Pulse Fitness', 'Zagreb', 'https://pulse-fitness-zg.onrender.com', 'With us now'], ['noLMTS', 'Zagreb', 'https://nolmts-zg.onrender.com', 'Starts in December']] as [string, string, string, string][],
+    clientsP: 'From Zagreb to Split. We built the Pulse Fitness and noLMTS websites, included in the price. Click and have a look.',
+    clients: [['Pulse Fitness', 'Zagreb', 'https://pulse-fitness-zg.onrender.com', 'With us now'], ['noLMTS', 'Zagreb', 'https://nolmts-zg.onrender.com', 'Starts in December'], ['Auron Fitness', 'Split', 'https://auron-fitness.hr/', 'Joining soon']] as [string, string, string, string][],
     offerK: 'Free trial', offerT: 'One month free, then a founding price', per: 'MKD a month',
     offerP: 'Use Roster in your gym for a whole month, with real members. No card needed and no commitment: if it is not for you, you simply don’t continue. If you stay, the founding price of 990 MKD a month is yours for good. Only for the first gyms.',
     tiers: [['Start', 'up to 150 members', '1,490 MKD'], ['Standard', 'up to 500 members', '2,490 MKD'], ['Chain', 'several branches', 'by agreement']],
@@ -410,8 +410,10 @@ export default function App() {
           <div className="cl-grid">
             {t.clients.map(([name, city, url, state], n) => (
               <Reveal key={name} delay={n * 100}>
-                <a className={'cl-card ' + (n ? 'nl' : 'pf')} href={url} target="_blank" rel="noopener">
-                  <span className="cl-mark" aria-hidden="true">{n
+                <a className={'cl-card ' + ['pf', 'nl', 'au'][n]} href={url} target="_blank" rel="noopener">
+                  <span className="cl-mark" aria-hidden="true">{n === 2
+                    ? <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="24" fill="#1b1b1b" stroke="#ffffff55" /><path d="M14 35 24 12l10 23M18.5 26h11" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    : n
                     ? <svg viewBox="0 0 46 34" fill="none" stroke="#e9e2ff" strokeWidth="2.6" strokeLinecap="round"><path d="M2 3h28a14 14 0 0 1 0 28H14" /><path d="M9 9h21a8 8 0 0 1 0 16H18" /><path d="M22 15h8a2 2 0 0 1 0 4h-6" /></svg>
                     : <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#ff2e4d" /><path d="M7 27h9l3-8 5 15 5-20 4 13h8" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinejoin="round" strokeLinecap="round" /></svg>}</span>
                   <span className="cl-txt"><b>{name}</b><span>{city} · {state}</span></span>
