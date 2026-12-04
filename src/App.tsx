@@ -45,6 +45,7 @@ const T = {
     awardK: 'За членовите', awardT: 'Member of the Quarter добива маица, на подарок',
     awardP: ['Годината ја делиме на 4 поглавја. На крајот на секое, Roster сам го наоѓа најредовниот член. Вие го прогласувате и ни го кажувате неговото Instagram име и бројот на маицата. Ние ја изработуваме, со логото на вашата теретана и „powered by Roster“, ', 'бесплатно', ', како подарок и благодарност од тимот на Roster за секој член што е дел од приказната на теретаната.'],
     awardM: 'Членот и теретаната го споделуваат на Instagram. Мотивација за членовите, бесплатна реклама за вас.',
+    photosK: 'Во теретаната', photosT: 'Ти тренирај. Roster ја води теретаната.', photosP: 'Пријава со QR, членарини, шкафчиња и Ѕидот на денот работат сами, па на рецепцијата и во салата останува време за луѓето.', photosAlt: ['Вежбачка во Roster маица позира во теретана', 'Насмеана вежбачка во Roster маица', 'Вежбачка со слушалки во Roster маица'],
     wallK: 'Ново за членовите', wallT: 'Ѕидот на денот: слики само од теретаната',
     wallP: 'Членовите објавуваат слика само додека се внатре во вашата теретана. На секоја слика Roster сам става печат што не може да се смени: време на влез, посети овој месец и недели по ред. Не е обично story, туку доказ дека бил на тренинг.',
     wallM: 'Ѕидот почнува празен секој ден. Другите членови даваат 💪, а рецепцијата со еден клик ја гледа секоја слика и ја крие ако не е во ред.',
@@ -137,6 +138,7 @@ const T = {
     awardK: 'For members', awardT: 'Member of the Quarter gets a T-shirt, as a gift',
     awardP: ['We split the year into 4 chapters. At the end of each, Roster finds the most regular member on its own. You announce them and tell us their Instagram name and T-shirt size. We make it, with your gym’s logo and “powered by Roster”, ', 'free', ', as a gift and a thank-you from the Roster team to every member who is part of the gym’s story.'],
     awardM: 'The member and the gym share it on Instagram. Motivation for members, free advertising for you.',
+    photosK: 'In the gym', photosT: 'You train. Roster runs the gym.', photosP: 'QR check-in, memberships, lockers and the wall of the day run on their own, so the front desk and the floor have time for people.', photosAlt: ['A member in a Roster t-shirt posing in the gym', 'A smiling member in a Roster t-shirt', 'A member with headphones in a Roster t-shirt'],
     wallK: 'New for members', wallT: 'The wall of the day: photos from the gym only',
     wallP: 'Members post a photo only while they are inside your gym. Roster puts a stamp on every photo that cannot be changed: check-in time, visits this month and weeks in a row. Not just another story, but proof they trained.',
     wallM: 'The wall starts empty every day. Other members give a 💪, and the front desk sees every photo with one click and hides it if it is not right.',
@@ -384,6 +386,19 @@ export default function App() {
               <p>{t.wallP}</p>
               <p className="muted">{t.wallM}</p>
             </Reveal>
+          </div>
+        </section>
+
+        <section className="band photos">
+          <Reveal className="photos-head">
+            <p className="kicker">{t.photosK}</p>
+            <h2 className="title">{t.photosT}</h2>
+            <p className="muted">{t.photosP}</p>
+          </Reveal>
+          <div className="photos-row">
+            {['team-elena-1', 'team-elena-2', 'team-angela'].map((n, i) => (
+              <Reveal key={n} delay={i * 120}><img className="photo" src={`/shots/${n}.webp`} alt={t.photosAlt[i]} width={720} height={1075} loading="lazy" decoding="async" /></Reveal>
+            ))}
           </div>
         </section>
 

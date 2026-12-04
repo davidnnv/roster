@@ -271,3 +271,13 @@ a { color: inherit; }
 .wall-stack .wm-fire { padding: 4px 8px; font-size: 13px; }
 @media (max-width: 560px) { .wall-stack .wall-mock { width: 42%; } .wall-stack .wall-mock:nth-child(n+2) { margin-left: -12%; } .wall-stack .wm-who small, .wall-stack .wm-stamp span:last-child { display: none; } }
 @media (prefers-reduced-motion: reduce) { .wall-stack .wall-mock { transition: none; } }
+
+.photos-head { max-width: 720px; margin: 0 auto 28px; text-align: center; }
+.photos-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 24px); }
+.photos-row .photo { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1075; object-fit: cover; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 30px 60px -32px rgba(0,0,0,.5); }
+.photos-row > :nth-child(2) .photo { transform: translateY(-18px); }
+@media (max-width: 760px) {
+  .photos-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; margin: 0 calc(-1 * max(5vw, 20px)); padding-left: max(5vw, 20px); padding-right: max(5vw, 20px); }
+  .photos-row > * { flex: 0 0 72%; scroll-snap-align: center; }
+  .photos-row > :nth-child(2) .photo { transform: none; }
+}
