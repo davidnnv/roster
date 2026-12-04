@@ -3,8 +3,8 @@ import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'rea
 
 const Hero3D = lazy(() => import('./Hero3D'))
 
-const PHONE = '075 549 499'
-const PHONE_TEL = '+38975549499'
+const EMAIL = 'iomysagency@gmail.com'
+const FORM_URL = 'https://formsubmit.co/ajax/' + EMAIL
 
 export type Lang = 'mk' | 'en'
 type Theme = 'dark' | 'light'
@@ -16,6 +16,7 @@ const T = {
     kicker: 'Софтвер за теретани · Скопје', h1a: 'Теретаната', h1b: 'во вашиот џеб.',
     lead: 'Членови, влезови со QR код, наплата и каса на едно место. Направено од некого кој со години работел на рецепција и знае каде се губат парите. Работи на телефоните и компјутерите што веќе ги имате.',
     cta: 'Закажи бесплатна средба', copied: 'Копирано',
+    form: { name: 'Име и презиме', gym: 'Теретана и град', reply: 'Email или телефон за одговор', msg: 'Порака', msgPh: 'Пр. имаме околу 200 членови, сакаме да видиме како работи QR влезот.', send: 'Испрати', sending: 'Се праќа…', ok: 'Ви благодариме! Пораката стигна, ќе ви одговориме во рок од еден работен ден.', err: 'Пораката не се испрати. Пишете ни директно на', or: 'или пишете ни на', subject: 'Roster: нова порака од сајтот' },
     facts: [['1 месец', 'бесплатно'], ['1 ден', 'до старт'], ['0 ден.', 'за опрема']],
     whyK: 'Зошто Roster',
     quote: '„Знам како изгледа рецепција во гужва, затоа што со години стоев зад неа: редица пред пултот, телефонот ѕвони, касата на крајот мора да се совпадне, а интернетот токму тогаш решава да падне. Roster е системот што тогаш ми требаше.“',
@@ -109,6 +110,7 @@ const T = {
     kicker: 'Gym software · Skopje', h1a: 'Your gym,', h1b: 'in your pocket.',
     lead: 'Members, QR check-ins, payments and the till in one place. Built by someone who spent years at a front desk and knows where the money slips away. It runs on the phones and computers you already have.',
     cta: 'Book a free meeting', copied: 'Copied',
+    form: { name: 'Full name', gym: 'Gym and city', reply: 'Email or phone for our reply', msg: 'Message', msgPh: 'E.g. we have about 200 members and want to see how QR check-in works.', send: 'Send', sending: 'Sending…', ok: 'Thank you! Your message arrived, we will reply within one working day.', err: 'The message was not sent. Write to us directly at', or: 'or write to us at', subject: 'Roster: new message from the website' },
     facts: [['1 month', 'free trial'], ['1 day', 'to go live'], ['0 MKD', 'on hardware']],
     whyK: 'Why Roster',
     quote: '“I know what a busy front desk looks like, because I stood behind one for years: a queue at the desk, the phone ringing, a till that has to balance at the end of the day, and the internet choosing that exact moment to drop. Roster is the system I wish I’d had.”',
@@ -245,14 +247,42 @@ function Logo({ size = 34 }: { size?: number }) {
 }
 
 function CallButton({ t, big }: { t: Dict; big?: boolean }) {
-  const [copied, setCopied] = useState(false)
   return (
     <span className="call">
-      <a className={'btn primary' + (big ? ' big' : '')} href={'tel:' + PHONE_TEL}>{t.cta}</a>
-      <button className="btn ghost" onClick={async () => { try { await navigator.clipboard.writeText(PHONE); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch { /* the number is shown anyway */ } }}>
-        {copied ? t.copied : PHONE}
-      </button>
+      <a className={'btn primary' + (big ? ' big' : '')} href="#kontakt">{t.cta}</a>
+      <a className="btn ghost" href={'mailto:' + EMAIL}>{EMAIL}</a>
     </span>
+  )
+}
+
+function ContactForm({ t }: { t: Dict }) {
+  const f = t.form
+  const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle')
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    if (data.get('_honey')) return
+    setState('sending')
+    try {
+      const r = await fetch(FORM_URL, { method: 'POST', headers: { Accept: 'application/json' }, body: data })
+      const j = await r.json().catch(() => ({}))
+      if (!r.ok || j.success === false || j.success === 'false') throw new Error()
+      setState('ok'); e.currentTarget?.reset?.()
+    } catch { setState('err') }
+  }
+  if (state === 'ok') return <p className="form-ok" role="status">{f.ok}</p>
+  return (
+    <form className="cform" onSubmit={submit}>
+      <input type="hidden" name="_subject" value={f.subject} />
+      <input type="hidden" name="_template" value="table" />
+      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
+      <label>{f.name}<input name="name" required autoComplete="name" /></label>
+      <label>{f.gym}<input name="gym" autoComplete="organization" /></label>
+      <label className="wide">{f.reply}<input name="reply" required /></label>
+      <label className="wide">{f.msg}<textarea name="message" rows={4} placeholder={f.msgPh} /></label>
+      <button className="btn primary big wide" disabled={state === 'sending'}>{state === 'sending' ? f.sending : f.send}</button>
+      {state === 'err' && <p className="form-err wide" role="alert">{f.err} <a href={'mailto:' + EMAIL}>{EMAIL}</a></p>}
+    </form>
   )
 }
 
@@ -469,8 +499,8 @@ export default function App() {
           <Reveal className="contact-inner">
             <h2>{t.endT}</h2>
             <p className="lead">{t.endP}</p>
-            <CallButton t={t} big />
-            <p className="who">{t.name} · {PHONE} · {t.city}</p>
+            <ContactForm t={t} />
+            <p className="who">{t.form.or} <a href={'mailto:' + EMAIL}>{EMAIL}</a> · {t.city}</p>
           </Reveal>
         </section>
       </main>

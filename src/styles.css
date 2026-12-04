@@ -166,6 +166,20 @@ a { color: inherit; }
 .contact .lead { margin-inline: auto; }
 .contact .call { justify-content: center; }
 .contact .who { color: var(--mute); margin-top: 26px; }
+.contact .who a { color: var(--fg); }
+.cform { width: 100%; max-width: 640px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; text-align: left; }
+.cform label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--fg2); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform textarea { font: 16px Inter, sans-serif; color: var(--fg); background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; min-height: 48px; resize: vertical; }
+.cform input:focus, .cform textarea:focus { outline: 2px solid var(--or); outline-offset: 1px; border-color: transparent; }
+.cform textarea::placeholder { color: var(--mute); }
+.cform button { margin-top: 6px; }
+.cform button:disabled { opacity: .6; cursor: wait; }
+.cform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-err { color: var(--kick); margin: 0; font-size: 15px; }
+.form-err a { color: inherit; }
+.form-ok { max-width: 560px; padding: 22px 26px; border-radius: 18px; background: var(--bg2); border: 1px solid var(--or); font-weight: 600; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 28px max(5vw, 20px); border-top: 1px solid var(--line); color: var(--mute); font-size: 14px; }
 
 @media (max-width: 1000px) {
