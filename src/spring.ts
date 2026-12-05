@@ -61,3 +61,6 @@ export class Spring {
     this.raf = requestAnimationFrame(this.tick)
   }
 }
+
+/** A short tap of haptic feedback, only for meaningful moments (a snap, a commit). Ignored where unsupported. */
+export function haptic(ms = 8) { try { navigator.vibrate?.(ms) } catch { /* not supported */ } }

@@ -1,6 +1,6 @@
 // roster.mk: the site a gym owner opens after the meeting. Everything here is true today; no made-up clients or numbers.
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { project, reducedMotion, rubberband, Spring, Tracker } from './spring'
+import { haptic, project, reducedMotion, rubberband, Spring, Tracker } from './spring'
 
 const Hero3D = lazy(() => import('./Hero3D'))
 
@@ -48,7 +48,7 @@ const T = {
     awardK: 'За членовите', awardT: 'Member of the Quarter добива маица, на подарок',
     awardP: ['Годината ја делиме на 4 поглавја. На крајот на секое, Roster сам го наоѓа најредовниот член. Вие го прогласувате и ни го кажувате неговото Instagram име и бројот на маицата. Ние ја изработуваме, со логото на вашата теретана и „powered by Roster“, ', 'бесплатно', ', како подарок и благодарност од тимот на Roster за секој член што е дел од приказната на теретаната.'],
     awardM: 'Членот и теретаната го споделуваат на Instagram. Мотивација за членовите, бесплатна реклама за вас.',
-    photosK: 'Во теретаната', photosT: 'Ти тренирај. Roster ја води теретаната.', photosP: 'Пријава со QR, членарини, шкафчиња и Ѕидот на денот работат сами, па на рецепцијата и во салата останува време за луѓето.', photosAlt: ['Вежбачка во Roster маица позира во теретана', 'Насмеана вежбачка во Roster маица', 'Вежбачка со слушалки во Roster маица'],
+    photosK: 'Во теретаната', photosT: 'Ти тренирај. Roster ја води теретаната.', photosP: 'Пријава со QR, членарини, шкафчиња и Ѕидот на денот работат сами, па на рецепцијата ѝ останува време за луѓето.', photosAlt: ['Вежбачка во Roster маица позира во теретана', 'Насмеана вежбачка во Roster маица', 'Вежбачка со слушалки во Roster маица'],
     wallK: 'Ново за членовите', wallT: 'Ѕидот на денот: слики само од теретаната',
     wallP: 'Членовите објавуваат слика само додека се внатре во вашата теретана. На секоја слика Roster сам става печат што не може да се смени: време на влез, посети овој месец и недели по ред. Не е обично story, туку доказ дека бил на тренинг.',
     wallM: 'Ѕидот почнува празен секој ден. Другите членови даваат 💪, а рецепцијата со еден клик ја гледа секоја слика и ја крие ако не е во ред.',
@@ -143,7 +143,7 @@ const T = {
     awardK: 'For members', awardT: 'Member of the Quarter gets a T-shirt, as a gift',
     awardP: ['We split the year into 4 chapters. At the end of each, Roster finds the most regular member on its own. You announce them and tell us their Instagram name and T-shirt size. We make it, with your gym’s logo and “powered by Roster”, ', 'free', ', as a gift and a thank-you from the Roster team to every member who is part of the gym’s story.'],
     awardM: 'The member and the gym share it on Instagram. Motivation for members, free advertising for you.',
-    photosK: 'In the gym', photosT: 'You train. Roster runs the gym.', photosP: 'QR check-in, memberships, lockers and the wall of the day run on their own, so the front desk and the floor have time for people.', photosAlt: ['A member in a Roster t-shirt posing in the gym', 'A smiling member in a Roster t-shirt', 'A member with headphones in a Roster t-shirt'],
+    photosK: 'In the gym', photosT: 'You train. Roster runs the gym.', photosP: 'QR check-in, memberships, lockers and the wall of the day run on their own, so the front desk has time for people.', photosAlt: ['A member in a Roster t-shirt posing in the gym', 'A smiling member in a Roster t-shirt', 'A member with headphones in a Roster t-shirt'],
     wallK: 'New for members', wallT: 'The wall of the day: photos from the gym only',
     wallP: 'Members post a photo only while they are inside your gym. Roster puts a stamp on every photo that cannot be changed: check-in time, visits this month and weeks in a row. Not just another story, but proof they trained.',
     wallM: 'The wall starts empty every day. Other members give a 💪, and the front desk sees every photo with one click and hides it if it is not right.',
@@ -328,6 +328,7 @@ function Sheet({ t }: { t: Dict }) {
     return () => { document.body.style.overflow = ''; removeEventListener('keydown', esc) }
   }, [open])
   const go = (o: boolean, velocity?: number) => {
+    if (o !== openRef.current) haptic()
     setOpen(o)
     sp.to(o ? 0 : hide ? h.current + 40 : closed(), { velocity, damping: velocity && Math.abs(velocity) > 400 ? 0.8 : 1, response: 0.32 })
   }
@@ -403,8 +404,8 @@ function Toggles({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang; s
       <button className="tog" onClick={() => setLang(lang === 'mk' ? 'en' : 'mk')} aria-label={t.lang}>{lang === 'mk' ? 'EN' : 'MK'}</button>
       <button className="tog" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? t.theme[0] : t.theme[1]}>
         {theme === 'dark'
-          ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
-          : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>}
+          ? <svg key="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          : <svg key="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>}
       </button>
     </span>
   )
@@ -422,12 +423,35 @@ export default function App() {
   useEffect(() => { const f = () => setScrolled(scrollY > 20); addEventListener('scroll', f, { passive: true }); f(); return () => removeEventListener('scroll', f) }, [])
   const [open, setOpen] = useState<number | null>(0)
   const ids = ['prednosti', 'pocetok', 'ponuda', 'prasanja']
+  // wayfinding: the menu shows which part of the page you are in, with a pill that slides between items
+  const [here, setHere] = useState(-1)
+  const links = useRef<HTMLElement>(null)
+  const [navPill, setNavPill] = useState<React.CSSProperties>({ opacity: 0 })
+  useEffect(() => {
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
+    const f = () => {
+      const y = innerHeight * 0.35
+      let k = -1
+      els.forEach((el, i) => { if (el.getBoundingClientRect().top < y) k = i })
+      const last = els[els.length - 1]
+      if (k === els.length - 1 && last.getBoundingClientRect().bottom < y) k = -1
+      setHere(k)
+    }
+    addEventListener('scroll', f, { passive: true }); f(); return () => removeEventListener('scroll', f)
+  }, [])
+  useLayoutEffect(() => {
+    const a = here >= 0 ? links.current?.querySelectorAll('a')[here] as HTMLElement | undefined : undefined
+    setNavPill(a ? { opacity: 1, width: a.offsetWidth + 24, transform: `translateX(${a.offsetLeft - 12}px)` } : { opacity: 0, width: navPill.width, transform: navPill.transform })
+  }, [here, lang])
 
   return (
     <>
       <header className={'nav' + (scrolled ? ' solid' : '')}>
         <a href="#top" aria-label={t.home}><Logo /></a>
-        <nav className="links">{t.nav.map((n, i) => <a key={n} href={'#' + ids[i]}>{n}</a>)}</nav>
+        <nav className="links" ref={links}>
+          <span className="nav-pill" aria-hidden="true" style={navPill} />
+          {t.nav.map((n, i) => <a key={n} href={'#' + ids[i]} className={here === i ? 'here' : ''} aria-current={here === i ? 'location' : undefined}>{n}</a>)}
+        </nav>
         <span className="nav-right"><Toggles t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} /><a className="btn primary sm" href="#kontakt">{t.contact}</a></span>
       </header>
 
@@ -717,8 +741,8 @@ function WallMock({ t }: { t: Dict }) {
     g.current = null
     if (d.axis !== 'x') return
     const sp = springs.current[d.n], v = d.tr.velocity(), land = sp.value + project(v, 0.99)
-    if (land < -80) setFront((d.n + 1) % posts.length)
-    else if (land > 80) setFront((d.n + posts.length - 1) % posts.length)
+    if (land < -80) { setFront((d.n + 1) % posts.length); haptic() }
+    else if (land > 80) { setFront((d.n + posts.length - 1) % posts.length); haptic() }
     sp.to(0, { velocity: v, damping: Math.abs(v) > 300 ? 0.8 : 1, response: 0.4 })
     if (d.dragged) { suppress.current = true; setTimeout(() => { suppress.current = false }, 0) }
   }
