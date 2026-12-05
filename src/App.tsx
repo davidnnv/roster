@@ -7,7 +7,8 @@ const Hero3D = lazy(() => import('./Hero3D'))
 const EMAIL = 'iomysagency@gmail.com'
 const FORM_URL = 'https://formsubmit.co/ajax/' + EMAIL
 
-export type Lang = 'mk' | 'en'
+export type Lang = 'mk' | 'en' | 'hr'
+const LANGS: [Lang, string, string][] = [['mk', 'MK', 'Македонски'], ['en', 'EN', 'English'], ['hr', 'HR', 'Hrvatski']]
 type Theme = 'dark' | 'light'
 const store = { get: (k: string) => { try { return localStorage.getItem(k) } catch { return null } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* private mode */ } } }
 
@@ -32,7 +33,7 @@ const T = {
     ownerK: 'За сопственикот', ownerT: 'Знаете што се случува, и кога не сте таму',
     ownerP: 'Од дома, од одмор, од телефон: кој е внатре, колку е наплатено, која смена има разлика и кому му истекува членарината. Секоја вечер дневен извештај за цела рецепција, спореден со Z-извештајот од фискалната каса.',
     ticks: ['Смените се бројат слепо, секоја посебно', 'Чесниот рецепционер има доказ дека е чесен', 'Известување за секое сторно и разлика'],
-    scr: { live: 'во живо', inside: 'Во теретана сега', paid: 'Наплатено денес', diff: 'Смена со разлика', cur: 'ден.', locker: 'Ормар', manual: 'рачно', note: 'Примерен приказ со измислени имиња.', aria: 'Примерен приказ на екранот на сопственикот',
+    scr: { live: 'во живо', inside: 'Во теретана сега', paid: 'Наплатено денес', diff: 'Смена со разлика', paidN: '18.400', diffN: '−200', cur: 'ден.', locker: 'Ормар', manual: 'рачно', note: 'Примерен приказ со измислени имиња.', aria: 'Примерен приказ на екранот на сопственикот',
       rows: [['Ана Петровска', 'QR', '07:12', '14'], ['Марко Илиевски', 'QR', '07:18', '3'], ['Елена Стојанова', 'FitKit', '07:25', '22'], ['Игор Трајков', 'm', '07:31', '']] },
     featT: 'Сè што рецепцијата прави секој ден',
     features: [
@@ -85,7 +86,7 @@ const T = {
     clientsK: 'Веќе со Roster', clientsT: 'Првите теретани го избраа Roster',
     clientsP: 'Од Загреб до Сплит. Сајтовите на Pulse Fitness и noLMTS ги направивме ние, вклучени во цената. Кликнете и видете.',
     clients: [['Pulse Fitness', 'Загреб', 'https://pulse-fitness-zg.onrender.com', 'Веќе со нас'], ['noLMTS', 'Загреб', 'https://nolmts-zg.onrender.com', 'Почнува во декември'], ['Auron Fitness', 'Сплит', 'https://auron-fitness.hr/', 'Наскоро со нас']] as [string, string, string, string][],
-    offerK: 'Бесплатен пробен период', offerT: 'Еден месец бесплатно, потоа основачка цена', per: 'ден. месечно',
+    priceN: '990', offerK: 'Бесплатен пробен период', offerT: 'Еден месец бесплатно, потоа основачка цена', per: 'ден. месечно',
     offerP: 'Цел месец го користите Roster во вашата теретана, со вистински членови. Не ви треба картичка и немате обврска: ако не ви одговара, едноставно не продолжувате. Ако продолжите, основачката цена од 990 ден. месечно ви останува засекогаш. Важи само за првите теретани.',
     tiers: [['Старт', 'до 150 членови', '1.490 ден.'], ['Стандард', 'до 500 членови', '2.490 ден.'], ['Ланец', 'повеќе подружници', 'по договор']],
     offerS: 'Цени месечно. Без долг договор: прекинувате кога сакате. Годишно плаќате 10 месеци, добивате 12.',
@@ -127,7 +128,7 @@ const T = {
     ownerK: 'For the owner', ownerT: 'Know what happens, even when you’re not there',
     ownerP: 'From home, on holiday, on your phone: who is inside, what was taken, which shift is short and whose membership is ending. Every evening a daily report for the whole front desk, checked against the fiscal register’s Z report.',
     ticks: ['Shifts are counted blind, each on its own', 'An honest receptionist has proof of it', 'An alert for every storno and difference'],
-    scr: { live: 'live', inside: 'In the gym now', paid: 'Taken today', diff: 'Shift difference', cur: 'MKD', locker: 'Locker', manual: 'manual', note: 'Sample view with made-up names.', aria: 'Sample view of the owner’s screen',
+    scr: { live: 'live', inside: 'In the gym now', paid: 'Taken today', diff: 'Shift difference', paidN: '18,400', diffN: '−200', cur: 'MKD', locker: 'Locker', manual: 'manual', note: 'Sample view with made-up names.', aria: 'Sample view of the owner’s screen',
       rows: [['Ana Petrovska', 'QR', '07:12', '14'], ['Marko Ilievski', 'QR', '07:18', '3'], ['Elena Stojanova', 'FitKit', '07:25', '22'], ['Igor Trajkov', 'm', '07:31', '']] },
     featT: 'Everything the front desk does every day',
     features: [
@@ -180,7 +181,7 @@ const T = {
     clientsK: 'Already on Roster', clientsT: 'The first gyms chose Roster',
     clientsP: 'From Zagreb to Split. We built the Pulse Fitness and noLMTS websites, included in the price. Click and have a look.',
     clients: [['Pulse Fitness', 'Zagreb', 'https://pulse-fitness-zg.onrender.com', 'With us now'], ['noLMTS', 'Zagreb', 'https://nolmts-zg.onrender.com', 'Starts in December'], ['Auron Fitness', 'Split', 'https://auron-fitness.hr/', 'Joining soon']] as [string, string, string, string][],
-    offerK: 'Free trial', offerT: 'One month free, then a founding price', per: 'MKD a month',
+    priceN: '990', offerK: 'Free trial', offerT: 'One month free, then a founding price', per: 'MKD a month',
     offerP: 'Use Roster in your gym for a whole month, with real members. No card needed and no commitment: if it is not for you, you simply don’t continue. If you stay, the founding price of 990 MKD a month is yours for good. Only for the first gyms.',
     tiers: [['Start', 'up to 150 members', '1,490 MKD'], ['Standard', 'up to 500 members', '2,490 MKD'], ['Chain', 'several branches', 'by agreement']],
     offerS: 'Monthly prices. No long contract: stop whenever you like. Pay yearly: 10 months for 12.',
@@ -201,6 +202,101 @@ const T = {
     foot: '© 2026 iomys · Skopje · Made in North Macedonia', theme: ['Light theme', 'Dark theme'], lang: 'Македонски',
     phone: { hello: 'Welcome,', member: 'Ana Petrovska', once: 'Valid for one scan', active: 'Membership active', until: 'until 31.12 · 12-week streak' },
     canvas: 'A member’s phone with a QR code for the gym entrance',
+  },
+  hr: {
+    name: 'David', nav: ['Prednosti', 'Početak', 'Ponuda', 'Pitanja'], contact: 'Kontakt', home: 'Roster, početna',
+    kicker: 'Softver za teretane', h1a: 'Vaša teretana,', h1b: 'u vašem džepu.',
+    lead: 'Članovi, QR ulazi, uplate i blagajna na jednom mjestu. Izradio ga je netko tko je godinama radio na recepciji i zna gdje novac curi. Radi na mobitelima i računalima koje već imate.',
+    cta: 'Dogovorite besplatni sastanak', copied: 'Kopirano',
+    sheet: { t: 'Besplatni sastanak', p: 'Prvi mjesec je besplatan. Povucite gore.', pDown: 'Povucite dolje za zatvaranje.', open: 'Otvori kontakt', close: 'Zatvori kontakt' },
+    form: { name: 'Ime i prezime', gym: 'Teretana i grad', reply: 'Email ili telefon za odgovor', msg: 'Poruka', msgPh: 'Npr. imamo oko 200 članova i želimo vidjeti kako radi QR ulaz.', send: 'Pošalji', sending: 'Šaljem…', ok: 'Hvala! Poruka je stigla, javit ćemo vam se u roku od jednog radnog dana.', err: 'Poruka nije poslana. Pišite nam izravno na', or: 'ili nam pišite na', subject: 'Roster: nova poruka s web stranice' },
+    facts: [['1 mjesec', 'besplatno'], ['1 dan', 'do početka rada'], ['0 €', 'za opremu']],
+    whyK: 'Zašto Roster',
+    quote: '„Znam kako izgleda gužva na recepciji jer sam godinama stajao iza nje: red na pultu, telefon zvoni, blagajna se na kraju dana mora složiti, a internet baš tada odluči pasti. Roster je sustav koji sam tada želio imati.”',
+    founder: 'iz Rostera',
+    pillarsT: 'Tri stvari koje bilježnica ne može',
+    pillars: [
+      ['Bez interneta', 'Recepcija ne staje', 'Kad internet padne, ulazi i uplate čuvaju se na tabletu i šalju se sami kad se vrati, s točnim vremenom. Bez papira, bez dvostrukog upisivanja.'],
+      ['Blagajna', 'Blagajna se slaže, svaku večer', 'Svaka smjena broji se zasebno, a da recepcionar ne zna koliko bi trebalo biti. Greške se ispravljaju stornom, nikad brisanjem. Dnevni izvještaj uspoređuje Z izvještaj fiskalne blagajne s Rosterom.'],
+      ['QR', 'Nitko ne trenira besplatno', 'QR kod na mobitelu člana vrijedi za jedno skeniranje. Snimka zaslona poslana prijatelju ne radi. Istekla članarina vidi se odmah, a svaki ručni ulaz bilježi se s imenom i vremenom.'],
+    ],
+    ownerK: 'Za vlasnika', ownerT: 'Znajte što se događa, i kad niste tamo',
+    ownerP: 'Od kuće, s godišnjeg, s mobitela: tko je unutra, koliko je naplaćeno, kojoj smjeni fali i kome ističe članarina. Svaku večer dnevni izvještaj za cijelu recepciju, usporeden sa Z izvještajem fiskalne blagajne.',
+    ticks: ['Smjene se broje naslijepo, svaka zasebno', 'Pošten recepcionar ima dokaz za to', 'Upozorenje za svaki storno i razliku'],
+    scr: { live: 'uživo', inside: 'Sada u teretani', paid: 'Naplaćeno danas', diff: 'Razlika u smjeni', paidN: '300', diffN: '−3', cur: '€', locker: 'Ormarić', manual: 'ručno', note: 'Primjer prikaza s izmišljenim imenima.', aria: 'Primjer vlasnikova zaslona',
+      rows: [['Ana Petrovska', 'QR', '07:12', '14'], ['Marko Ilievski', 'QR', '07:18', '3'], ['Elena Stojanova', 'FitKit', '07:25', '22'], ['Igor Trajkov', 'r', '07:31', '']] },
+    featT: 'Sve što recepcija radi svaki dan',
+    features: [
+      ['FitKit i partneri', 'FitKit gosti ulaze jednim klikom. Mjesečni izvještaj po datumu i imenu, za usporedbu s njihovim obračunom.'],
+      ['Aplikacija za članove', 'Članarina, dolasci, niz treninga i podsjetnik prije isteka. Otvara se preko QR koda s plakata, bez trgovine aplikacija.'],
+      ['Ormarići i ključevi', 'Ormarić se dodjeljuje pri ulazu. Vidite koji ključ nije vraćen, a koji je izgubljen.'],
+      ['Računi za tvrtke', 'Članarine koje plaća tvrtka, s računom, rokom plaćanja i podsjetnikom za neplaćene.'],
+      ['Zamrzavanje', 'Članarina se može zamrznuti kad je član bolestan ili na putu, a plaćeni dani se ne gube.'],
+      ['Nadzor', 'Razlike u blagajni, storna, ručni ulazi, smjena ostavljena otvorena: sve stiže do vlasnika, s imenom.'],
+      ['Svi podaci u Excelu', 'Jednim klikom, kad god želite: članovi, uplate, dolasci, smjene. Podaci su vaši.'],
+      ['Makedonski i engleski', 'Za recepciju i za članove, svijetla i tamna tema, na računalu, tabletu i mobitelu.'],
+    ],
+    awardK: 'Za članove', awardT: 'Član tromjesečja dobiva majicu, na dar',
+    awardP: ['Godinu dijelimo na 4 poglavlja. Na kraju svakog Roster sam pronalazi najredovitijeg člana. Vi ga objavite i javite nam njegovo Instagram ime i veličinu majice. Mi je izrađujemo, s logom vaše teretane i „powered by Roster”, ', 'besplatno', ', kao dar i zahvalu Roster tima svakom članu koji je dio priče teretane.'],
+    awardM: 'Član i teretana dijele je na Instagramu. Motivacija za članove, besplatna reklama za vas.',
+    photosK: 'U teretani', photosT: 'Ti treniraj. Roster vodi teretanu.', photosP: 'Prijava QR kodom, članarine, ormarići i Zid dana rade sami, pa recepciji ostaje vremena za ljude.', photosAlt: ['Vježbačica u Roster majici pozira u teretani', 'Nasmijana vježbačica u Roster majici', 'Vježbačica sa slušalicama u Roster majici'],
+    wallK: 'Novo za članove', wallT: 'Zid dana: samo fotografije iz teretane',
+    wallP: 'Članovi objavljuju fotografiju samo dok su u vašoj teretani. Roster na svaku fotografiju stavlja pečat koji se ne može promijeniti: vrijeme ulaska, dolasci ovaj mjesec i tjedni zaredom. Ne još jedan story, nego dokaz da su trenirali.',
+    wallM: 'Zid svaki dan počinje prazan. Drugi članovi daju 💪, a recepcija jednim klikom vidi svaku fotografiju i sakrije je ako nije u redu.',
+    shotsK: 'Iz demoa', shotsT: 'Pogledajte aplikaciju',
+    shotsP: 'Pravi zasloni Rostera, iz demo teretane s izmišljenim članovima.',
+    shots: [
+      ['d-dashboard', 'Pregled', 'Sve na prvi pogled: tko je unutra, prihod ovaj mjesec, najprometniji sati i upozorenja.'],
+      ['d-checkin', 'Ulazi', 'QR kod člana skenira se kamerom laptopa ili mobitela. Ručni ulaz uvijek se bilježi s imenom.'],
+      ['d-lockers', 'Ormarići', 'Muški ormarići plavi, ženski rozi. Roster dodjeljuje slobodan ormarić i pamti tko je zadržao ključ.'],
+      ['d-member', 'Članovi', 'Kartica člana: dolasci, uplate, zamrzavanje i produženje jednim klikom.'],
+      ['d-audit', 'Nadzor', 'Gotovina po zaposleniku, otvorene smjene i svaki događaj s imenom i vremenom.'],
+      ['d-revenue', 'Prihodi', 'Prihod ovaj i prošli mjesec, po gotovini, kartici i računu, s partnerskim dolascima zasebno.'],
+    ] as [string, string, string][],
+    phonesT: 'Aplikacija za članove',
+    phones: [
+      ['p-member', 'Moj QR', 'Kod se mijenja i vrijedi za jedno skeniranje.'],
+      ['p-trainer', 'Digitalni trener', 'Odgovara o spravama, programima i prehrani.'],
+      ['p-progress', 'Napredak', 'Treninzi, tjedni zaredom i značke.'],
+      ['p-wall', 'Zid dana', 'Fotografije samo iznutra, s pečatom.'],
+    ] as [string, string, string][],
+    wallMock3: { who: 'Mila K.', av: 'MK', ago: 'prije 20 min', inT: 'Ulaz 19:05', month: '9. dolazak ovaj mjesec', weeks: '🔥 3 tjedna zaredom', cap: 'Dan za leđa', aria: 'Treći primjer fotografije na Zidu dana, s pečatom' },
+    wallMock2: { who: 'Recepcija', av: 'R', ago: 'prije 1 h', inT: 'Ulaz 06:25', month: '21. dolazak ovaj mjesec', weeks: '🔥 9 tjedana zaredom', cap: 'Trening prije smjene', aria: 'Drugi primjer fotografije na Zidu dana, s pečatom' },
+    wallMock: { who: 'Tim noLMTS', av: 'NL', ago: 'prije 5 min', inT: 'Ulaz 18:40', month: '14. dolazak ovaj mjesec', weeks: '🔥 6 tjedana zaredom', cap: 'Nas troje prije treninga', aria: 'Primjer fotografije na Zidu dana, s pečatom: vrijeme ulaska, dolasci ovaj mjesec i tjedni zaredom' },
+    tee: { title: 'Član tromjesečja', month: 'Pobjednik Q4 2026', name: '@ime.clana', logo1: 'Logo vaše', logo2: 'teretane', aria: 'Majica: Član tromjesečja i Instagram ime člana na prsima, logo teretane u sredini, powered by Roster odmah ispod' },
+    stepsT: 'Od bilježnice do Rostera u jednom danu',
+    steps: [
+      ['Sastanak', '15 minuta u vašoj teretani. Pokažem vam na vašem tabletu, bez obveze.'],
+      ['Postavljanje', 'Jedan sat zajedno: cijene, zaposlenici, ormarići. Članovi se prenose iz Excela odjednom.'],
+      ['Obuka', '15 minuta s vašim recepcionarima. Jednostavno, s velikim gumbima.'],
+      ['Prvi dani', 'Na recepciji sam u najprometnijim satima, rame uz rame s vašim timom.'],
+    ],
+    trustT: 'Vaši podaci su vaši',
+    trust: [['Izvoz bilo kada', 'Svi vaši podaci u jednoj Excel datoteci, jednim klikom, bez pitanja ikoga.'], ['Pisano jamstvo', 'Ako Roster ikad prestane s radom: najmanje 3 mjeseca unaprijed obavijest, a plaćeno vrijeme se vraća.'], ['Odvojeno i zaštićeno', 'Svaka teretana vidi samo svoje podatke. Lozinke se čuvaju šifrirane.']],
+    clientsK: 'Već na Rosteru', clientsT: 'Prve teretane odabrale su Roster',
+    clientsP: 'Od Zagreba do Splita. Izradili smo web stranice za Pulse Fitness i noLMTS, uključeno u cijenu. Kliknite i pogledajte.',
+    clients: [['Pulse Fitness', 'Zagreb', 'https://pulse-fitness-zg.onrender.com', 'Već s nama'], ['noLMTS', 'Zagreb', 'https://nolmts-zg.onrender.com', 'Počinje u prosincu'], ['Auron Fitness', 'Split', 'https://auron-fitness.hr/', 'Uskoro s nama']] as [string, string, string, string][],
+    priceN: '16', offerK: 'Besplatna proba', offerT: 'Mjesec dana besplatno, zatim osnivačka cijena', per: '€ mjesečno',
+    offerP: 'Koristite Roster u svojoj teretani cijeli mjesec, s pravim članovima. Bez kartice i bez obveze: ako vam ne odgovara, jednostavno ne nastavljate. Ako ostanete, osnivačka cijena od 16 € mjesečno ostaje vaša zauvijek. Samo za prve teretane.',
+    tiers: [['Start', 'do 150 članova', '24 €'], ['Standard', 'do 500 članova', '40 €'], ['Lanac', 'više poslovnica', 'po dogovoru']],
+    offerS: 'Mjesečne cijene. Bez dugog ugovora: prestanite kad god želite. Godišnje plaćanje: 10 mjeseci za 12.',
+    inclK: 'U svakom paketu:', incl: [['Poslovna web stranica za vašu teretanu', ''], ['Majice za člana tromjesečja', ''], ['Obuka i podrška od mene', ''], ['Plaćanje članarine u aplikaciji', 'uskoro']],
+    faqT: 'Pitanja koja vlasnici postavljaju',
+    faq: [
+      ['Trebam li kupiti skener ili posebnu opremu?', 'Ne. Roster radi na mobitelima i računalima koje već imate: recepcija skenira QR kod kamerom mobitela ili laptopa. Ako kasnije želite brže, USB čitač košta oko 70 €, a zaslon za članove na ulazu je običan tablet. Vaš izbor, ne obveza.'],
+      ['Kakvu poslovnu web stranicu dobivam?', 'Modernu web stranicu za vašu teretanu: cijene, radno vrijeme, lokacija i kontakt, prilagođena mobitelima. Mi je izrađujemo i uključena je u mjesečnu cijenu bez dodatnog troška.'],
+      ['Mogu li članovi platiti članarinu u aplikaciji?', 'Uskoro. Ako želite, član će moći produžiti članarinu karticom izravno u aplikaciji, a vi ćete uplatu vidjeti odmah. Vaš je izbor: tko želi, može i dalje plaćati na recepciji.'],
+      ['Što ako padne internet?', 'Recepcija radi dalje. Sve se čuva na tabletu i šalje samo kad se internet vrati.'],
+      ['Što s članovima bez pametnog telefona?', 'Recepcija ih upisuje po imenu za pet sekundi. Svaki ručni ulaz se bilježi: tko ga je napravio i kada.'],
+      ['Izdaje li Roster fiskalne račune?', 'Ne. I dalje koristite svoju fiskalnu blagajnu. Roster vodi evidenciju, a dnevni izvještaj uspoređuje Z izvještaj s uplatama.'],
+      ['Radi li s FitKitom?', 'Da. Dolazak se potvrđuje u FitKit aplikaciji kao i dosad, bilježi se u Rosteru jednim klikom i ulazi u mjesečni izvještaj.'],
+      ['Što ako Roster prestane s radom?', 'Svoje podatke možete preuzeti u Excel bilo kada. Uvjeti jamče najmanje 3 mjeseca pisane obavijesti, a plaćeno vrijeme se vraća.'],
+      ['Koliko traje početak?', 'Jedan dan. Postavljanje i članovi navečer, obuka ujutro, i teretana radi na Rosteru.'],
+    ],
+    endT: 'Krenemo?', endP: 'Jedan sat zajedno i vaša teretana je na Rosteru. Prvi mjesec ne plaćate ništa.', city: 'iomys, Skopje',
+    foot: '© 2026 iomys · Skopje · Izrađeno u Sjevernoj Makedoniji', theme: ['Svijetla tema', 'Tamna tema'], lang: 'Jezik',
+    phone: { hello: 'Dobro došli,', member: 'Ana Petrovska', once: 'Vrijedi za jedno skeniranje', active: 'Članarina aktivna', until: 'do 31.12 · niz od 12 tjedana' },
+    canvas: 'Mobitel člana s QR kodom za ulaz u teretanu',
   },
 }
 export type Dict = typeof T.mk
@@ -384,8 +480,8 @@ function OwnerScreen({ t }: { t: Dict }) {
       <div className="screen-top"><Logo size={22} /><span className="dot-live">{s.live}</span></div>
       <div className="kpis">
         <div><small>{s.inside}</small><b>23</b></div>
-        <div><small>{s.paid}</small><b>18.400 <i>{s.cur}</i></b></div>
-        <div className="warn"><small>{s.diff}</small><b>−200 <i>{s.cur}</i></b></div>
+        <div><small>{s.paid}</small><b>{s.paidN} <i>{s.cur}</i></b></div>
+        <div className="warn"><small>{s.diff}</small><b>{s.diffN} <i>{s.cur}</i></b></div>
       </div>
       <ul className="feed">
         {s.rows.map(([n, h, tm, l]) => (
@@ -398,10 +494,36 @@ function OwnerScreen({ t }: { t: Dict }) {
   )
 }
 
+/** Language picker: a small menu that grows out of its own button. */
+function LangMenu({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const out = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    addEventListener('pointerdown', out); addEventListener('keydown', esc)
+    return () => { removeEventListener('pointerdown', out); removeEventListener('keydown', esc) }
+  }, [open])
+  const cur = LANGS.find((l) => l[0] === lang)!
+  return (
+    <span className="lang" ref={box}>
+      <button className="tog" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open} aria-label={'Јазик · Language · Jezik: ' + cur[2]}>{cur[1]}</button>
+      <span className={'lang-menu' + (open ? ' on' : '')} role="menu" inert={!open}>
+        {LANGS.map(([k, code, name]) => (
+          <button key={k} role="menuitemradio" aria-checked={k === lang} className={k === lang ? 'here' : ''} onClick={() => { setLang(k); setOpen(false) }}>
+            <b>{code}</b>{name}
+          </button>
+        ))}
+      </span>
+    </span>
+  )
+}
+
 function Toggles({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang; setLang: (l: Lang) => void; theme: Theme; setTheme: (x: Theme) => void }) {
   return (
     <span className="toggles">
-      <button className="tog" onClick={() => setLang(lang === 'mk' ? 'en' : 'mk')} aria-label={t.lang}>{lang === 'mk' ? 'EN' : 'MK'}</button>
+      <LangMenu lang={lang} setLang={setLang} />
       <button className="tog" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? t.theme[0] : t.theme[1]}>
         {theme === 'dark'
           ? <svg key="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
@@ -412,11 +534,17 @@ function Toggles({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang; s
 }
 
 export default function App() {
-  const [lang, setLangS] = useState<Lang>(() => (store.get('roster.site.lang') as Lang) ?? 'mk')
+  const [lang, setLangS] = useState<Lang>(() => {
+    // ?lang=hr in a link wins, then the visitor's earlier choice, then a Croatian browser, then Macedonian
+    const ok = (v: string | null) => (LANGS.some((l) => l[0] === v) ? (v as Lang) : null)
+    const q = ok(new URLSearchParams(location.search).get('lang'))
+    if (q) { store.set('roster.site.lang', q); return q }
+    return ok(store.get('roster.site.lang')) ?? (/^(hr|bs)\b/i.test(navigator.language) ? 'hr' : 'mk')
+  })
   const [theme, setThemeS] = useState<Theme>(() => (store.get('roster.site.theme') as Theme) ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
   const setLang = (l: Lang) => { setLangS(l); store.set('roster.site.lang', l) }
   const setTheme = (x: Theme) => { setThemeS(x); store.set('roster.site.theme', x) }
-  useEffect(() => { document.documentElement.lang = lang; document.title = lang === 'mk' ? 'Roster: софтвер за теретани' : 'Roster: gym software' }, [lang])
+  useEffect(() => { document.documentElement.lang = lang; document.title = { mk: 'Roster: софтвер за теретани', en: 'Roster: gym software', hr: 'Roster: softver za teretane' }[lang] }, [lang])
   useEffect(() => { document.documentElement.dataset.theme = theme; document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#111315' : '#F3F4F1') }, [theme])
   const t = T[lang]
   const [scrolled, setScrolled] = useState(false)
@@ -587,7 +715,7 @@ export default function App() {
             <p className="kicker dark">{t.offerK}</p>
             <h2 className="title">{t.offerT}</h2>
             <div className="offer-row">
-              <p className="price">990 <span>{t.per}</span></p>
+              <p className="price">{t.priceN} <span>{t.per}</span></p>
               <p>{t.offerP}</p>
             </div>
             <div className="tiers">{t.tiers.map(([h, w, pr]) => <div key={h}><h3>{h}</h3><p>{w}</p><b>{pr}</b></div>)}</div>
