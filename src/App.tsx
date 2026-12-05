@@ -1,5 +1,6 @@
 // roster.mk: the site a gym owner opens after the meeting. Everything here is true today; no made-up clients or numbers.
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { project, reducedMotion, rubberband, Spring, Tracker } from './spring'
 
 const Hero3D = lazy(() => import('./Hero3D'))
 
@@ -16,6 +17,7 @@ const T = {
     kicker: 'Софтвер за теретани · Скопје', h1a: 'Теретаната', h1b: 'во вашиот џеб.',
     lead: 'Членови, влезови со QR код, наплата и каса на едно место. Направено од некого кој со години работел на рецепција и знае каде се губат парите. Работи на телефоните и компјутерите што веќе ги имате.',
     cta: 'Закажи бесплатна средба', copied: 'Копирано',
+    sheet: { t: 'Бесплатна средба', p: 'Првиот месец е гратис. Повлечи нагоре.', pDown: 'Повлечи надолу за да затвориш.', open: 'Отвори контакт', close: 'Затвори контакт' },
     form: { name: 'Име и презиме', gym: 'Теретана и град', reply: 'Email или телефон за одговор', msg: 'Порака', msgPh: 'Пр. имаме околу 200 членови, сакаме да видиме како работи QR влезот.', send: 'Испрати', sending: 'Се праќа…', ok: 'Ви благодариме! Пораката стигна, ќе ви одговориме во рок од еден работен ден.', err: 'Пораката не се испрати. Пишете ни директно на', or: 'или пишете ни на', subject: 'Roster: нова порака од сајтот' },
     facts: [['1 месец', 'бесплатно'], ['1 ден', 'до старт'], ['0 ден.', 'за опрема']],
     whyK: 'Зошто Roster',
@@ -110,6 +112,7 @@ const T = {
     kicker: 'Gym software · Skopje', h1a: 'Your gym,', h1b: 'in your pocket.',
     lead: 'Members, QR check-ins, payments and the till in one place. Built by someone who spent years at a front desk and knows where the money slips away. It runs on the phones and computers you already have.',
     cta: 'Book a free meeting', copied: 'Copied',
+    sheet: { t: 'Free meeting', p: 'The first month is free. Swipe up.', pDown: 'Swipe down to close.', open: 'Open contact', close: 'Close contact' },
     form: { name: 'Full name', gym: 'Gym and city', reply: 'Email or phone for our reply', msg: 'Message', msgPh: 'E.g. we have about 200 members and want to see how QR check-in works.', send: 'Send', sending: 'Sending…', ok: 'Thank you! Your message arrived, we will reply within one working day.', err: 'The message was not sent. Write to us directly at', or: 'or write to us at', subject: 'Roster: new message from the website' },
     facts: [['1 month', 'free trial'], ['1 day', 'to go live'], ['0 MKD', 'on hardware']],
     whyK: 'Why Roster',
@@ -223,10 +226,11 @@ function Tilt({ children, className = '' }: { children: ReactNode; className?: s
     const el = ref.current; if (!el || e.pointerType !== 'mouse') return
     const r = el.getBoundingClientRect()
     const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5
+    el.classList.add('live')
     el.style.transform = `perspective(900px) rotateX(${-y * 8}deg) rotateY(${x * 10}deg) translateZ(0)`
     el.style.setProperty('--gx', (x + 0.5) * 100 + '%'); el.style.setProperty('--gy', (y + 0.5) * 100 + '%')
   }
-  const leave = () => { if (ref.current) ref.current.style.transform = '' }
+  const leave = () => { const el = ref.current; if (el) { el.classList.remove('live'); el.style.transform = '' } }
   return <div ref={ref} className={'tilt ' + className} onPointerMove={move} onPointerLeave={leave}>{children}</div>
 }
 
@@ -283,6 +287,91 @@ function ContactForm({ t }: { t: Dict }) {
       <button className="btn primary big wide" disabled={state === 'sending'}>{state === 'sending' ? f.sending : f.send}</button>
       {state === 'err' && <p className="form-err wide" role="alert">{f.err} <a href={'mailto:' + EMAIL}>{EMAIL}</a></p>}
     </form>
+  )
+}
+
+/** A peek bar at the bottom of the screen: drag or tap it up for the contact form. Built as an interruptible spring. */
+function Sheet({ t }: { t: Dict }) {
+  const PEEK = 84
+  const el = useRef<HTMLDivElement>(null)
+  const back = useRef<HTMLDivElement>(null)
+  const [open, setOpenS] = useState(false)
+  const [hide, setHide] = useState(true)
+  const h = useRef(600)
+  const closed = () => h.current - PEEK
+  const spring = useRef<Spring | null>(null)
+  if (!spring.current) spring.current = new Spring(2000, (y) => {
+    if (el.current) el.current.style.transform = `translate3d(0, ${y}px, 0)`
+    if (back.current) back.current.style.opacity = String(Math.max(0, Math.min(1, 1 - y / Math.max(1, closed()))))
+  })
+  const sp = spring.current
+  const openRef = useRef(false)
+  const setOpen = (o: boolean) => { openRef.current = o; setOpenS(o) }
+  const rest = (hidden = hide) => openRef.current ? 0 : hidden ? h.current + 40 : closed()
+  useLayoutEffect(() => {
+    const node = el.current; if (!node) return
+    const ro = new ResizeObserver(() => { h.current = node.offsetHeight; if (!drag.current) sp.to(rest(), { damping: 1 }) })
+    ro.observe(node); h.current = node.offsetHeight; sp.set(h.current + 40)
+    return () => ro.disconnect()
+  }, [])
+  useEffect(() => {
+    const k = document.getElementById('kontakt')
+    const f = () => setHide(scrollY < 400 || (!!k && k.getBoundingClientRect().top < innerHeight * 0.9))
+    addEventListener('scroll', f, { passive: true }); f(); return () => removeEventListener('scroll', f)
+  }, [])
+  useEffect(() => { if (!drag.current) sp.to(rest(hide), { damping: 1, response: 0.45 }) }, [hide])
+  useEffect(() => {
+    if (!open) return
+    document.body.style.overflow = 'hidden'
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') go(false) }
+    addEventListener('keydown', esc)
+    return () => { document.body.style.overflow = ''; removeEventListener('keydown', esc) }
+  }, [open])
+  const go = (o: boolean, velocity?: number) => {
+    setOpen(o)
+    sp.to(o ? 0 : hide ? h.current + 40 : closed(), { velocity, damping: velocity && Math.abs(velocity) > 400 ? 0.8 : 1, response: 0.32 })
+  }
+  // dragging: 1:1 from where it was grabbed, soft past both ends, then thrown to the nearer rest point of where the flick is heading
+  const drag = useRef<{ y0: number; p0: number; moved: boolean; tr: Tracker } | null>(null)
+  const down = (e: React.PointerEvent) => {
+    sp.stop(); (e.currentTarget as Element).setPointerCapture(e.pointerId)
+    drag.current = { y0: sp.value, p0: e.clientY, moved: false, tr: new Tracker() }
+  }
+  const move = (e: React.PointerEvent) => {
+    const d = drag.current; if (!d) return
+    const dy = e.clientY - d.p0
+    if (!d.moved && Math.abs(dy) < 8) return
+    d.moved = true
+    const raw = d.y0 + dy, c = closed()
+    const y = raw < 0 ? -rubberband(-raw, h.current) : raw > c ? c + rubberband(raw - c, h.current) : raw
+    sp.set(y); d.tr.push(y)
+  }
+  const up = () => {
+    const d = drag.current; if (!d) return
+    drag.current = null
+    if (!d.moved) { go(!openRef.current); return }
+    const v = d.tr.velocity(), land = sp.value + project(v, 0.995)
+    go(Math.abs(land) < Math.abs(land - closed()), v)
+  }
+  const press = { onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up }
+  return (
+    <>
+      <div ref={back} className={'sheet-back' + (open ? ' on' : '')} style={{ opacity: 0 }} onClick={() => go(false)} aria-hidden="true" />
+      <div ref={el} className={'sheet' + (open ? ' open' : '') + (reducedMotion() ? ' rm' : '')} role="dialog" aria-modal={open} aria-label={t.sheet.t}>
+        <button className="sheet-peek" {...press} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(!openRef.current) } }}
+          aria-expanded={open} aria-label={open ? t.sheet.close : t.sheet.open}>
+          <span className="grab" aria-hidden="true" />
+          <span className="sheet-row">
+            <span className="sheet-txt"><b>{t.sheet.t}</b><small>{open ? t.sheet.pDown : t.sheet.p}</small></span>
+            <span className={'sheet-arrow' + (open ? ' up' : '')} aria-hidden="true">↑</span>
+          </span>
+        </button>
+        <div className="sheet-body" inert={!open}>
+          <ContactForm t={t} />
+          <p className="who">{t.form.or} <a href={'mailto:' + EMAIL}>{EMAIL}</a></p>
+        </div>
+      </div>
+    </>
   )
 }
 
@@ -505,6 +594,7 @@ export default function App() {
         </section>
       </main>
 
+      <Sheet t={t} />
       <footer className="foot"><Logo size={26} /><span>{t.foot}</span></footer>
     </>
   )
@@ -550,6 +640,16 @@ function Tee({ t }: { t: Dict }) {
 /** A post on the wall of the day, drawn (no real person): a sunrise over the rowing machine, with Roster's stamp. */
 function Gallery({ t }: { t: Dict }) {
   const [i, setI] = useState(0)
+  // the orange pill slides from the old tab to the new one, so the eye follows the change
+  const tabs = useRef<HTMLDivElement>(null)
+  const [pill, setPill] = useState<React.CSSProperties>({ opacity: 0 })
+  useLayoutEffect(() => {
+    const place = () => {
+      const b = tabs.current?.querySelectorAll('button')[i] as HTMLElement | undefined
+      if (b) setPill({ width: b.offsetWidth, height: b.offsetHeight, transform: `translate(${b.offsetLeft}px, ${b.offsetTop}px)` })
+    }
+    place(); addEventListener('resize', place); return () => removeEventListener('resize', place)
+  }, [i, t])
   const [id, label, cap] = t.shots[i]
   return (
     <section id="aplikacija" className="band gallery">
@@ -558,8 +658,9 @@ function Gallery({ t }: { t: Dict }) {
         <h2 className="title">{t.shotsT}</h2>
         <p className="muted gal-sub">{t.shotsP}</p>
       </Reveal>
-      <div className="gal-tabs" role="tablist" aria-label={t.shotsT}>
-        {t.shots.map(([k, l], n) => <button key={k} role="tab" aria-selected={n === i} className={n === i ? 'on' : ''} onClick={() => setI(n)}>{l}</button>)}
+      <div className="gal-tabs" role="tablist" aria-label={t.shotsT} ref={tabs}>
+        <span className="gal-pill" aria-hidden="true" style={pill} />
+        {t.shots.map(([k, l], n) => <button key={k} role="tab" aria-selected={n === i} className={n === i ? 'on' : ''} onPointerDown={() => setI(n)} onClick={() => setI(n)}>{l}</button>)}
       </div>
       <figure className="browser">
         <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>roster.iomys.workers.dev</span></div>
@@ -587,11 +688,46 @@ function WallMock({ t }: { t: Dict }) {
   // two posts in a fanned stack; a click brings the one behind to the front
   const posts = [{ ...t.wallMock, img: '/shots/wall-team.webp', fire: 12, ar: '4 / 5', h: 1038 }, { ...t.wallMock2, img: '/shots/wall-recep.webp', fire: 9, ar: '335 / 597', h: 1194 }, { ...t.wallMock3, img: '/shots/wall-back.webp', fire: 18, ar: '415 / 739', h: 1478 }]
   const [front, setFront] = useState(1)
+  // the front post follows the finger sideways; a flick sends it behind and brings the next one forward
+  const els = useRef<(HTMLElement | null)[]>([])
+  const springs = useRef<Spring[]>([])
+  if (!springs.current.length) springs.current = posts.map((_, n) => new Spring(0, (v) => {
+    const el = els.current[n]; if (el) { el.style.setProperty('--dx', v + 'px'); el.style.setProperty('--dr', v / 22 + 'deg') }
+  }))
+  const g = useRef<{ n: number; x: number; y: number; axis: '' | 'x' | 'y'; tr: Tracker; dragged: boolean } | null>(null)
+  const down = (e: React.PointerEvent, n: number) => {
+    if (n !== front) return
+    springs.current[n].stop()
+    g.current = { n, x: e.clientX - springs.current[n].value, y: e.clientY, axis: '', tr: new Tracker(), dragged: false }
+  }
+  const move = (e: React.PointerEvent) => {
+    const d = g.current; if (!d) return
+    const dx = e.clientX - d.x, dy = e.clientY - d.y
+    if (!d.axis) {
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { d.axis = 'x'; (e.currentTarget as Element).setPointerCapture(e.pointerId) }
+      else if (Math.abs(dy) > 10) { d.axis = 'y'; g.current = null; return }
+      else return
+    }
+    d.dragged = true
+    const lim = 140, x = Math.abs(dx) > lim ? Math.sign(dx) * (lim + rubberband(Math.abs(dx) - lim, 300)) : dx
+    springs.current[d.n].set(x); d.tr.push(x)
+  }
+  const up = () => {
+    const d = g.current; if (!d) return
+    g.current = null
+    if (d.axis !== 'x') return
+    const sp = springs.current[d.n], v = d.tr.velocity(), land = sp.value + project(v, 0.99)
+    if (land < -80) setFront((d.n + 1) % posts.length)
+    else if (land > 80) setFront((d.n + posts.length - 1) % posts.length)
+    sp.to(0, { velocity: v, damping: Math.abs(v) > 300 ? 0.8 : 1, response: 0.4 })
+    if (d.dragged) { suppress.current = true; setTimeout(() => { suppress.current = false }, 0) }
+  }
+  const suppress = useRef(false)
   return (
-    <div className="wall-stack">
+    <div className="wall-stack" onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
       {posts.map((w, n) => (
-        <figure key={n} className={'wall-mock ' + (n === front ? 'front' : 'back')} role="img" aria-label={w.aria}
-          onClick={() => n !== front && setFront(n)}>
+        <figure key={n} ref={(el) => { els.current[n] = el }} className={'wall-mock ' + (n === front ? 'front' : 'back')} role="img" aria-label={w.aria}
+          onPointerDown={(e) => down(e, n)} onClick={() => { if (!suppress.current && n !== front) setFront(n) }}>
           <div className="wm-img" style={{ aspectRatio: w.ar }}>
             <img src={w.img} alt="" width={w.h === 1194 ? 670 : 830} height={w.h} loading="lazy" />
             <span className="wm-stamp"><b>{w.inT}</b><span>{w.month}</span><span>{w.weeks}</span></span>
