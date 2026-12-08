@@ -88,8 +88,8 @@ const T = {
     clientsK: 'Веќе со Roster', clientsT: 'Првите теретани го избраа Roster',
     clientsP: 'Од Загреб до Сплит. Сајтовите на Pulse Fitness и noLMTS ги направивме ние, вклучени во цената. Кликнете и видете.',
     clients: [['Pulse Fitness', 'Загреб', 'https://pulse-fitness-zg.onrender.com', 'Веќе со нас'], ['noLMTS', 'Загреб', 'https://nolmts-zg.onrender.com', 'Почнува во декември'], ['Auron Fitness', 'Сплит', 'https://auron-fitness.hr/', 'Наскоро со нас']] as [string, string, string, string][],
-    priceN: '990', offerK: 'Бесплатен пробен период', offerT: 'Еден месец бесплатно, потоа основачка цена', per: 'ден. месечно',
-    offerP: 'Цел месец го користите Roster во вашата теретана, со вистински членови. Не ви треба картичка и немате обврска: ако не ви одговара, едноставно не продолжувате. Ако продолжите, основачката цена од 990 ден. месечно ви останува засекогаш. Важи само за првите теретани.',
+    priceN: '1', offerK: 'Бесплатен пробен период', offerT: 'Еден месец бесплатно, без обврска', per: 'месец бесплатно',
+    offerP: 'Цел месец го користите Roster во вашата теретана, со вистински членови. Не ви треба картичка и немате обврска: ако не ви одговара, едноставно не продолжувате. Ако продолжите, плаќате според бројот на членови, од 1.490 ден. месечно.',
     tiers: [['Старт', 'до 150 членови', '1.490 ден.'], ['Стандард', 'до 500 членови', '2.490 ден.'], ['Ланец', 'повеќе подружници', 'по договор']],
     newK: 'Ново во Roster', newT: 'Три нови работи за вашата теретана',
     nf: [
@@ -201,8 +201,8 @@ const T = {
     clientsK: 'Already on Roster', clientsT: 'The first gyms chose Roster',
     clientsP: 'From Zagreb to Split. We built the Pulse Fitness and noLMTS websites, included in the price. Click and have a look.',
     clients: [['Pulse Fitness', 'Zagreb', 'https://pulse-fitness-zg.onrender.com', 'With us now'], ['noLMTS', 'Zagreb', 'https://nolmts-zg.onrender.com', 'Starts in December'], ['Auron Fitness', 'Split', 'https://auron-fitness.hr/', 'Joining soon']] as [string, string, string, string][],
-    priceN: '990', offerK: 'Free trial', offerT: 'One month free, then a founding price', per: 'MKD a month',
-    offerP: 'Use Roster in your gym for a whole month, with real members. No card needed and no commitment: if it is not for you, you simply don’t continue. If you stay, the founding price of 990 MKD a month is yours for good. Only for the first gyms.',
+    priceN: '1', offerK: 'Free trial', offerT: 'One month free, no commitment', per: 'month free',
+    offerP: 'Use Roster in your gym for a whole month, with real members. No card needed and no commitment: if it is not for you, you simply don’t continue. If you stay, you pay by the size of your gym, from 1,490 MKD a month.',
     tiers: [['Start', 'up to 150 members', '1,490 MKD'], ['Standard', 'up to 500 members', '2,490 MKD'], ['Chain', 'several branches', 'by agreement']],
     newK: 'New in Roster', newT: 'Three new things for your gym',
     nf: [
@@ -314,8 +314,8 @@ const T = {
     clientsK: 'Već na Rosteru', clientsT: 'Prve teretane odabrale su Roster',
     clientsP: 'Od Zagreba do Splita. Izradili smo web stranice za Pulse Fitness i noLMTS, uključeno u cijenu. Kliknite i pogledajte.',
     clients: [['Pulse Fitness', 'Zagreb', 'https://pulse-fitness-zg.onrender.com', 'Već s nama'], ['noLMTS', 'Zagreb', 'https://nolmts-zg.onrender.com', 'Počinje u prosincu'], ['Auron Fitness', 'Split', 'https://auron-fitness.hr/', 'Uskoro s nama']] as [string, string, string, string][],
-    priceN: '16', offerK: 'Besplatna proba', offerT: 'Mjesec dana besplatno, zatim osnivačka cijena', per: '€ mjesečno',
-    offerP: 'Koristite Roster u svojoj teretani cijeli mjesec, s pravim članovima. Bez kartice i bez obveze: ako vam ne odgovara, jednostavno ne nastavljate. Ako ostanete, osnivačka cijena od 16 € mjesečno ostaje vaša zauvijek. Samo za prve teretane.',
+    priceN: '1', offerK: 'Besplatna proba', offerT: 'Mjesec dana besplatno, bez obveze', per: 'mjesec besplatno',
+    offerP: 'Koristite Roster u svojoj teretani cijeli mjesec, s pravim članovima. Bez kartice i bez obveze: ako vam ne odgovara, jednostavno ne nastavljate. Ako ostanete, plaćate prema broju članova, od 24 € mjesečno.',
     tiers: [['Start', 'do 150 članova', '24 €'], ['Standard', 'do 500 članova', '40 €'], ['Lanac', 'više poslovnica', 'po dogovoru']],
     newK: 'Novo u Rosteru', newT: 'Tri nove stvari za vašu teretanu',
     nf: [
