@@ -388,3 +388,25 @@ a { color: inherit; }
 .lang-menu button.here { font-weight: 650; } .lang-menu button.here b { color: var(--kick); }
 @media (prefers-reduced-motion: reduce) { .lang-menu { transform: none; transition: opacity .2s; } }
 @media (prefers-reduced-transparency: reduce) { .lang-menu { background: var(--bg2); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* ---------- new in Roster: classes, sales, your logo ---------- */
+.newf .title { margin-bottom: 24px; }
+.nf-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); grid-template-areas: 'copy visual' 'desk desk'; gap: 28px clamp(28px, 5vw, 72px); align-items: center; padding: clamp(28px, 4vw, 56px) 0; border-top: 1px solid var(--line); }
+.nf-row.flip { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); grid-template-areas: 'visual copy' 'desk desk'; }
+.nf-copy { grid-area: copy; }
+.nf-copy > p { color: var(--fg2); font-size: 18px; line-height: 1.55; margin: 0; max-width: 60ch; }
+.nf-title { font-size: clamp(26px, 3vw, 36px); line-height: 1.1; margin: 0 0 16px; font-weight: 800; text-wrap: balance; }
+.nf-badge { display: inline-block; margin: 0 0 14px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--kick); background: color-mix(in srgb, var(--or) 14%, transparent); border: 1px solid color-mix(in srgb, var(--or) 35%, transparent); }
+.nf-visual { grid-area: visual; position: relative; padding: 0 0 40px 0; max-width: 520px; width: 100%; justify-self: center; }
+.nf-photo { display: block; width: 78%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 26px; box-shadow: 0 40px 80px -40px var(--shadow); }
+.nf-phone { position: absolute; right: 0; bottom: 0; width: 42%; height: auto; border-radius: 26px; border: 6px solid #22262b; background: #111315; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .45); }
+.nf-row.flip .nf-photo { margin-left: auto; }
+.nf-row.flip .nf-phone { right: auto; left: 0; }
+.nf-desk { grid-area: desk; width: 100%; max-width: 980px; justify-self: center; }
+.addon { margin: 18px 0 0; font-weight: 700; display: flex; gap: 10px; align-items: baseline; }
+.addon span { color: var(--ink); background: var(--chalk); border-radius: 8px; padding: 0 8px; font-weight: 800; }
+@media (max-width: 900px) {
+  .nf-row, .nf-row.flip { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'visual' 'desk'; }
+  .nf-visual { max-width: 440px; }
+}
+@media (max-width: 560px) { .nf-phone { border-width: 4px; border-radius: 20px; } .nf-copy > p { font-size: 16.5px; } .nf-photo { border-radius: 20px; } }

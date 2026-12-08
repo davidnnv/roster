@@ -12,9 +12,11 @@ const LANGS: [Lang, string, string][] = [['mk', 'MK', 'Македонски'], [
 type Theme = 'dark' | 'light'
 const store = { get: (k: string) => { try { return localStorage.getItem(k) } catch { return null } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* private mode */ } } }
 
+type NF = { id: string; badge?: string; title: string; p: string; ticks: string[]; photo: string; photoAlt: string; phone: string; phoneAlt: string; desk?: string; deskL?: string; deskC?: string }
+
 const T = {
   mk: {
-    name: 'Давид', nav: ['Предности', 'Почеток', 'Понуда', 'Прашања'], contact: 'Контакт', home: 'Roster, почеток',
+    name: 'Давид', nav: ['Предности', 'Ново', 'Почеток', 'Понуда', 'Прашања'], contact: 'Контакт', home: 'Roster, почеток',
     kicker: 'Софтвер за теретани · Скопје', h1a: 'Теретаната', h1b: 'во вашиот џеб.',
     lead: 'Членови, влезови со QR код, наплата и каса на едно место. Направено од некого кој со години работел на рецепција и знае каде се губат парите. Работи на телефоните и компјутерите што веќе ги имате.',
     cta: 'Закажи бесплатна средба', copied: 'Копирано',
@@ -89,6 +91,24 @@ const T = {
     priceN: '990', offerK: 'Бесплатен пробен период', offerT: 'Еден месец бесплатно, потоа основачка цена', per: 'ден. месечно',
     offerP: 'Цел месец го користите Roster во вашата теретана, со вистински членови. Не ви треба картичка и немате обврска: ако не ви одговара, едноставно не продолжувате. Ако продолжите, основачката цена од 990 ден. месечно ви останува засекогаш. Важи само за првите теретани.',
     tiers: [['Старт', 'до 150 членови', '1.490 ден.'], ['Стандард', 'до 500 членови', '2.490 ден.'], ['Ланец', 'повеќе подружници', 'по договор']],
+    newK: 'Ново во Roster', newT: 'Три нови работи за вашата теретана',
+    nf: [
+      { id: 'classes', badge: 'Дополнителна услуга · цена по договор', title: 'Групни тренинзи, со резервација во апликацијата',
+        p: 'Членовите го гледаат распоредот, резервираат место со еден клик и гледаат колку места останале. Кога терминот е полн, нема повеќе резервации. Откажувањето важи до времето што вие ќе го одредите.',
+        ticks: ['Присуството се бележи само: скенирањето на влез го означува членот како дојден', 'Рецепцијата гледа кој е резервиран за секој термин и може да резервира за член', 'Се вклучува само за теретаните што држат групни тренинзи'],
+        photo: 'elena-train', photoAlt: 'Вежбачка во маица Roster тренира со дамбели', phone: 'p-classes', phoneAlt: 'Групни часови во апликацијата за членови: термини, слободни места и копче Резервирај',
+        desk: 'd-classes', deskL: 'Групни часови', deskC: 'Термините за неделата, колку се резервирани и колку дошле.' },
+      { id: 'shop', title: 'Продажба на рецепција: вода, суплементи, опрема',
+        p: 'Рецепционерот ги избира производите, а Roster ја пресметува сметката, ја печати фискалната сметка со секој производ и ја намалува залихата. Сопственикот гледа што се продало, во која смена и што е при крај.',
+        ticks: ['Залиха, со предупредување кога нешто е при крај', 'Кеш или картичка, во истиот дневен извештај со членарините', 'Враќање на производ со сторно, никогаш со бришење'],
+        photo: 'elena-mic', photoAlt: 'Девојка во маица Roster снима видео во теретана', phone: 'p-shop', phoneAlt: 'Продажба на телефон: производи со цена и залиха',
+        desk: 'd-shop', deskL: 'Продажба', deskC: 'Производите и сметката на еден екран, со залихата под секој производ.' },
+      { id: 'brand', title: 'Вашето лого, вашата апликација',
+        p: 'Сопственикот го качува логото на теретаната и тоа се појавува насекаде: во апликацијата за членовите, кај рецепцијата и на екранот на влезот. За членовите, Roster изгледа како апликација на вашата теретана.',
+        ticks: ['Името и логото на вашата теретана на секој екран', 'Секоја теретана ги гледа само своите членови и податоци', 'Без продавница за апликации: се отвора од QR-кодот на постерот'],
+        photo: 'elena-logo', photoAlt: 'Девојка во маица Roster во теретана', phone: 'p-brand', phoneAlt: 'Апликацијата за членови со логото и името на теретаната горе и QR-код за влез' },
+    ] as NF[],
+    addon: 'Групни тренинзи со резервации: дополнителна услуга, цена по договор.',
     offerS: 'Цени месечно. Без долг договор: прекинувате кога сакате. Годишно плаќате 10 месеци, добивате 12.',
     inclK: 'Во секој пакет:', incl: [['Бизнис-сајт за вашата теретана', ''], ['Маица за Member of the Quarter', ''], ['Обука и поддршка од мене', ''], ['Плаќање членарина во апликацијата', 'наскоро']],
     faqT: 'Прашања што ги поставуваат сопствениците',
@@ -109,7 +129,7 @@ const T = {
     canvas: 'Телефон на член со QR код за влез во теретана',
   },
   en: {
-    name: 'David', nav: ['Benefits', 'Getting started', 'Offer', 'FAQ'], contact: 'Contact', home: 'Roster, home',
+    name: 'David', nav: ['Benefits', 'New', 'Getting started', 'Offer', 'FAQ'], contact: 'Contact', home: 'Roster, home',
     kicker: 'Gym software · Skopje', h1a: 'Your gym,', h1b: 'in your pocket.',
     lead: 'Members, QR check-ins, payments and the till in one place. Built by someone who spent years at a front desk and knows where the money slips away. It runs on the phones and computers you already have.',
     cta: 'Book a free meeting', copied: 'Copied',
@@ -184,6 +204,24 @@ const T = {
     priceN: '990', offerK: 'Free trial', offerT: 'One month free, then a founding price', per: 'MKD a month',
     offerP: 'Use Roster in your gym for a whole month, with real members. No card needed and no commitment: if it is not for you, you simply don’t continue. If you stay, the founding price of 990 MKD a month is yours for good. Only for the first gyms.',
     tiers: [['Start', 'up to 150 members', '1,490 MKD'], ['Standard', 'up to 500 members', '2,490 MKD'], ['Chain', 'several branches', 'by agreement']],
+    newK: 'New in Roster', newT: 'Three new things for your gym',
+    nf: [
+      { id: 'classes', badge: 'Add-on service · priced by agreement', title: 'Group classes, booked in the app',
+        p: 'Members see the timetable, book a place with one tap and see how many places are left. When a class is full, nobody else can book. Cancelling is allowed up to the time you choose.',
+        ticks: ['Attendance marks itself: scanning in at the door marks the member as present', 'The front desk sees who booked each class and can book for a member', 'Switched on only for gyms that run group classes'],
+        photo: 'elena-train', photoAlt: 'A woman in a Roster T-shirt training with dumbbells', phone: 'p-classes', phoneAlt: 'Group classes in the member app: times, free places and a Book button',
+        desk: 'd-classes', deskL: 'Group classes', deskC: 'The week’s classes, how many booked and how many came.' },
+      { id: 'shop', title: 'Front-desk sales: water, supplements, gear',
+        p: 'The receptionist picks the products; Roster adds up the bill, prints the fiscal receipt with every item and lowers the stock. The owner sees what sold, in which shift, and what is running low.',
+        ticks: ['Stock, with a warning when something runs low', 'Cash or card, in the same daily report as memberships', 'Returns by reversal, never by deleting'],
+        photo: 'elena-mic', photoAlt: 'A woman in a Roster T-shirt filming a video in a gym', phone: 'p-shop', phoneAlt: 'Sales on a phone: products with price and stock',
+        desk: 'd-shop', deskL: 'Sales', deskC: 'Products and the bill on one screen, with the stock under each product.' },
+      { id: 'brand', title: 'Your logo, your app',
+        p: 'The owner uploads the gym’s logo and it shows everywhere: in the member app, at the front desk and on the screen at the door. To members, Roster looks like your gym’s own app.',
+        ticks: ['Your gym’s name and logo on every screen', 'Each gym sees only its own members and data', 'No app store: it opens from the QR code on the poster'],
+        photo: 'elena-logo', photoAlt: 'A woman in a Roster T-shirt in a gym', phone: 'p-brand', phoneAlt: 'The member app with the gym’s logo and name at the top and a QR code for entry' },
+    ] as NF[],
+    addon: 'Group classes with booking: an add-on service, priced by agreement.',
     offerS: 'Monthly prices. No long contract: stop whenever you like. Pay yearly: 10 months for 12.',
     inclK: 'In every plan:', incl: [['A business website for your gym', ''], ['Member of the Quarter T-shirts', ''], ['Training and support from me', ''], ['Membership payments in the app', 'coming soon']],
     faqT: 'Questions owners ask',
@@ -204,7 +242,7 @@ const T = {
     canvas: 'A member’s phone with a QR code for the gym entrance',
   },
   hr: {
-    name: 'David', nav: ['Prednosti', 'Početak', 'Ponuda', 'Pitanja'], contact: 'Kontakt', home: 'Roster, početna',
+    name: 'David', nav: ['Prednosti', 'Novo', 'Početak', 'Ponuda', 'Pitanja'], contact: 'Kontakt', home: 'Roster, početna',
     kicker: 'Softver za teretane', h1a: 'Vaša teretana,', h1b: 'u vašem džepu.',
     lead: 'Članovi, QR ulazi, uplate i blagajna na jednom mjestu. Izradio ga je netko tko je godinama radio na recepciji i zna gdje novac curi. Radi na mobitelima i računalima koje već imate.',
     cta: 'Dogovorite besplatni sastanak', copied: 'Kopirano',
@@ -279,6 +317,24 @@ const T = {
     priceN: '16', offerK: 'Besplatna proba', offerT: 'Mjesec dana besplatno, zatim osnivačka cijena', per: '€ mjesečno',
     offerP: 'Koristite Roster u svojoj teretani cijeli mjesec, s pravim članovima. Bez kartice i bez obveze: ako vam ne odgovara, jednostavno ne nastavljate. Ako ostanete, osnivačka cijena od 16 € mjesečno ostaje vaša zauvijek. Samo za prve teretane.',
     tiers: [['Start', 'do 150 članova', '24 €'], ['Standard', 'do 500 članova', '40 €'], ['Lanac', 'više poslovnica', 'po dogovoru']],
+    newK: 'Novo u Rosteru', newT: 'Tri nove stvari za vašu teretanu',
+    nf: [
+      { id: 'classes', badge: 'Dodatna usluga · cijena po dogovoru', title: 'Grupni treninzi, s rezervacijom u aplikaciji',
+        p: 'Članovi vide raspored, rezerviraju mjesto jednim dodirom i vide koliko je mjesta ostalo. Kad je termin pun, nema više rezervacija. Otkazivanje vrijedi do vremena koje vi odredite.',
+        ticks: ['Dolazak se bilježi sam: skeniranje na ulazu označava člana kao prisutnog', 'Recepcija vidi tko je rezervirao svaki termin i može rezervirati za člana', 'Uključuje se samo za teretane koje drže grupne treninge'],
+        photo: 'elena-train', photoAlt: 'Vježbačica u Roster majici trenira s bučicama', phone: 'p-classes', phoneAlt: 'Grupni treninzi u aplikaciji za članove: termini, slobodna mjesta i gumb za rezervaciju',
+        desk: 'd-classes', deskL: 'Grupni treninzi', deskC: 'Termini za tjedan, koliko je rezervirano i koliko ih je došlo.' },
+      { id: 'shop', title: 'Prodaja na recepciji: voda, suplementi, oprema',
+        p: 'Recepcionar odabere proizvode, a Roster zbroji račun i smanji zalihu. Vlasnik vidi što se prodalo, u kojoj smjeni i čega je pri kraju.',
+        ticks: ['Zaliha, s upozorenjem kad nečega ponestaje', 'Gotovina ili kartica, u istom dnevnom izvještaju kao članarine', 'Povrat proizvoda stornom, nikad brisanjem'],
+        photo: 'elena-mic', photoAlt: 'Djevojka u Roster majici snima video u teretani', phone: 'p-shop', phoneAlt: 'Prodaja na mobitelu: proizvodi s cijenom i zalihom',
+        desk: 'd-shop', deskL: 'Prodaja', deskC: 'Proizvodi i račun na jednom ekranu, sa zalihom ispod svakog proizvoda.' },
+      { id: 'brand', title: 'Vaš logo, vaša aplikacija',
+        p: 'Vlasnik učita logo teretane i on se pojavljuje svugdje: u aplikaciji za članove, na recepciji i na ekranu na ulazu. Članovima Roster izgleda kao aplikacija vaše teretane.',
+        ticks: ['Ime i logo vaše teretane na svakom ekranu', 'Svaka teretana vidi samo svoje članove i podatke', 'Bez trgovine aplikacijama: otvara se s QR koda na posteru'],
+        photo: 'elena-logo', photoAlt: 'Djevojka u Roster majici u teretani', phone: 'p-brand', phoneAlt: 'Aplikacija za članove s logom i imenom teretane na vrhu i QR kodom za ulaz' },
+    ] as NF[],
+    addon: 'Grupni treninzi s rezervacijom: dodatna usluga, cijena po dogovoru.',
     offerS: 'Mjesečne cijene. Bez dugog ugovora: prestanite kad god želite. Godišnje plaćanje: 10 mjeseci za 12.',
     inclK: 'U svakom paketu:', incl: [['Poslovna web stranica za vašu teretanu', ''], ['Majice za člana tromjesečja', ''], ['Obuka i podrška od mene', ''], ['Plaćanje članarine u aplikaciji', 'uskoro']],
     faqT: 'Pitanja koja vlasnici postavljaju',
@@ -550,7 +606,7 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => { const f = () => setScrolled(scrollY > 20); addEventListener('scroll', f, { passive: true }); f(); return () => removeEventListener('scroll', f) }, [])
   const [open, setOpen] = useState<number | null>(0)
-  const ids = ['prednosti', 'pocetok', 'ponuda', 'prasanja']
+  const ids = ['prednosti', 'novo', 'pocetok', 'ponuda', 'prasanja']
   // wayfinding: the menu shows which part of the page you are in, with a pill that slides between items
   const [here, setHere] = useState(-1)
   const links = useRef<HTMLElement>(null)
@@ -636,6 +692,8 @@ export default function App() {
 
         <Gallery t={t} />
 
+        <NewFeatures t={t} />
+
         <section className="band award">
           <div className="award-grid">
             <Reveal className="award-copy">
@@ -719,6 +777,7 @@ export default function App() {
               <p>{t.offerP}</p>
             </div>
             <div className="tiers">{t.tiers.map(([h, w, pr]) => <div key={h}><h3>{h}</h3><p>{w}</p><b>{pr}</b></div>)}</div>
+            <p className="addon"><span aria-hidden="true">+</span> {t.addon}</p>
             <ul className="incl" aria-label={t.inclK}><li className="incl-k">{t.inclK}</li>{t.incl.map(([h, tag]) => <li key={h} className="incl-i"><span aria-hidden="true">✓</span><span>{h}{tag && <> <em>{tag}</em></>}</span></li>)}</ul>
             <p className="small">{t.offerS}</p>
           </Reveal>
@@ -832,6 +891,42 @@ function Gallery({ t }: { t: Dict }) {
           </Reveal>
         ))}
       </div>
+    </section>
+  )
+}
+
+/** What is new: group classes (an add-on), front-desk sales and the gym's own logo. Each row: the words,
+ *  a photo with the phone screen over it and, for the first two, the screen at the front desk. */
+function NewFeatures({ t }: { t: Dict }) {
+  return (
+    <section id="novo" className="band newf">
+      <Reveal>
+        <p className="kicker">{t.newK}</p>
+        <h2 className="title">{t.newT}</h2>
+      </Reveal>
+      {t.nf.map((f, i) => (
+        <div key={f.id} className={'nf-row' + (i % 2 ? ' flip' : '')}>
+          <Reveal className="nf-copy">
+            {f.badge && <p className="nf-badge">{f.badge}</p>}
+            <h3 className="nf-title">{f.title}</h3>
+            <p>{f.p}</p>
+            <ul className="ticks">{f.ticks.map((x) => <li key={x}>{x}</li>)}</ul>
+          </Reveal>
+          <Reveal delay={150} className="nf-visual">
+            <img className="nf-photo" src={`/photos/${f.photo}.webp`} alt={f.photoAlt} width={900} height={1613} loading="lazy" />
+            <img className="nf-phone" src={`/shots/${f.phone}.webp`} alt={f.phoneAlt} width={540} height={1169} loading="lazy" />
+          </Reveal>
+          {f.desk && (
+            <Reveal className="nf-desk">
+              <figure className="browser">
+                <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>roster.iomys.workers.dev</span></div>
+                <a href={`/shots/${f.desk}.webp`} target="_blank" rel="noopener"><img src={`/shots/${f.desk}.webp`} alt={`${f.deskL}: ${f.deskC}`} width={1600} height={1000} loading="lazy" /></a>
+                <figcaption><b>{f.deskL}</b> {f.deskC}</figcaption>
+              </figure>
+            </Reveal>
+          )}
+        </div>
+      ))}
     </section>
   )
 }
