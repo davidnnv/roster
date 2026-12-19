@@ -1,5 +1,5 @@
 /*
-VOICE: confident, plain Macedonian from someone who worked the front desk.
+VOICE: confident, plain Macedonian, always "we" (iomys), never "I".
 IDEA: the gym at night through the member's phone: dark room, one orange light.
 PICTURE: a 3D phone with a single-use QR code, a dumbbell orbiting it.
 COLOUR and TYPE: ink #111315, chalk #F3F4F1, Roster orange #FF4D2E; Manrope 800 for titles, Inter for text.
@@ -410,3 +410,37 @@ a { color: inherit; }
   .nf-visual { max-width: 440px; }
 }
 @media (max-width: 560px) { .nf-phone { border-width: 4px; border-radius: 20px; } .nf-copy > p { font-size: 16.5px; } .nf-photo { border-radius: 20px; } }
+
+/* two apps: one card each, the picture on top */
+.apps-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.app-card { height: 100%; padding: 28px; border-radius: 28px; background: var(--bg2); border: 1px solid var(--line); }
+.app-shot { height: 300px; margin: 0 0 24px; border-radius: 20px; background: var(--bg3); border: 1px solid var(--line); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.app-shot img { display: block; height: auto; }
+.app-shot.phone img { width: 46%; max-width: 220px; margin-bottom: -40%; border-radius: 22px 22px 0 0; box-shadow: 0 20px 50px -20px var(--shadow); }
+.app-shot.desk { align-items: center; padding: 18px; }
+.app-shot.desk img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+.app-card h3 { font-size: 24px; line-height: 1.2; margin: 0 0 8px; }
+.app-card > p { margin: 0; color: var(--fg2); }
+.app-card .ticks { margin-top: 18px; font-size: 15px; }
+
+/* fiscal: copy on the left, three steps from the phone to the printer on the right */
+.fis-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.fis-copy > p:not(.kicker) { color: var(--fg2); margin: 0; }
+.fis-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; position: relative; }
+.fis-flow::before { content: ''; position: absolute; left: 39px; top: 40px; bottom: 40px; width: 2px; background: linear-gradient(var(--or), rgba(255, 77, 46, .15)); }
+.fis-flow li { position: relative; display: flex; gap: 18px; align-items: center; padding: 20px 22px; border-radius: 22px; background: var(--bg2); border: 1px solid var(--line); }
+.fis-flow .fnum { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--or); color: var(--ink); font-weight: 700; font-size: 15px; position: relative; }
+.fis-flow b { display: block; font-size: 18px; }
+.fis-flow li span span { color: var(--mute); font-size: 15px; }
+
+/* the call to action between sections */
+.midcta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-top: 0; padding-bottom: 0; }
+.midcta p { margin: 0; font: 700 clamp(20px, 2.2vw, 26px)/1.25 Manrope, Inter, sans-serif; letter-spacing: -0.015em; }
+.midcta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 28px; max-width: calc(1320px - 2 * max(5vw, 20px)); margin-inline: auto; }
+
+@media (max-width: 860px) {
+  .apps-grid, .fis-grid { grid-template-columns: 1fr; }
+  .app-shot { height: 240px; }
+}
+
+.hero h1 .h1-sub { display: block; margin-top: .18em; font-size: .52em; line-height: 1.12; color: var(--or); letter-spacing: -0.025em; }
