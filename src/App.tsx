@@ -91,6 +91,7 @@ const T = {
     priceN: '1', offerK: 'Бесплатен пробен период', offerT: 'Еден месец бесплатно, без обврска', per: 'месец бесплатно',
     offerP: 'Цел месец го користите Roster во вашата теретана, со вистински членови. Не ви треба картичка и немате обврска: ако не ви одговара, едноставно не продолжувате. Ако продолжите, плаќате според бројот на членови, од 1.490 ден. месечно.',
     tiers: [['Старт', 'до 150 членови', '1.490 ден.'], ['Стандард', 'до 500 членови', '2.490 ден.'], ['Ланец', 'повеќе подружници', 'по договор']],
+    lk: {"k": "Ормари и клучеви", "t": "Клучот на рецепција или на ормарот: вие избирате", "p": "Roster сам доделува слободен ормар при влез, во машката или женската гардероба, и памети кој член кога кој ормар го имал. Како ќе одат клучевите, избирате во поставки.", "ticks": ["На рецепција: рецепцијата го дава и прима клучот, а Roster покажува кој клуч не е вратен", "На ормарите: клучот стои на ормарот, членот го зема и го остава таму кога заминува", "Се менува во поставки, кога ќе посакате"], "alt": "Ормари со клучеви во бравите"},
     kio: {"k": "Режим киоск", "t": "Членовите сами се пријавуваат", "p": "Ставете таблет на влезот, а членот го скенира QR-кодот од телефонот. Roster проверува дали членарината важи, го запишува влезот и му дава ормар. Рецепцијата е слободна за друго.", "ticks": ["Работи на секој таблет или телефон со камера", "Јасна порака: добредојде, истечена или замрзната членарина", "Излез од киоскот само со шифра"], "alt": "Член го скенира QR-кодот од телефон на таблет со Roster во режим киоск"},
     cls: {"k": "Групни тренинзи", "t": "Распоред и резервации во апликацијата", "p": "Членовите го гледаат распоредот, резервираат место и откажуваат од телефон. Вие гледате кој доаѓа и колку места останале. Без доплата: кажете ни и ги вклучуваме кога ќе ви требаат.", "ticks": ["Ограничен број места по термин", "Откажување до одредено време пред тренингот", "Рецепцијата го гледа списокот на пријавени"], "alt": ["Групен тренинг со медицинка", "Групен тренинг со пудовки"]},
     addon: 'Групните тренинзи со резервации се вклучени во цената. Кажете ни и ги вклучуваме кога ќе ви требаат.',
@@ -189,6 +190,7 @@ const T = {
     priceN: '1', offerK: 'Free trial', offerT: 'One month free, no commitment', per: 'month free',
     offerP: 'Use Roster in your gym for a whole month, with real members. No card needed and no commitment: if it is not for you, you simply don’t continue. If you stay, you pay by the size of your gym, from 1,490 MKD a month.',
     tiers: [['Start', 'up to 150 members', '1,490 MKD'], ['Standard', 'up to 500 members', '2,490 MKD'], ['Chain', 'several branches', 'by agreement']],
+    lk: {"k": "Lockers and keys", "t": "Keys at the front desk or on the lockers: your choice", "p": "Roster assigns a free locker on entry, in the men’s or women’s changing room, and remembers which member had which locker when. You choose in Settings how keys work.", "ticks": ["At the front desk: staff hand out the key and take it back, and Roster shows which keys were not returned", "On the lockers: the key stays on the locker, the member takes it and leaves it there when going", "Change it in Settings whenever you like"], "alt": "Lockers with keys in the locks"},
     kio: {"k": "Kiosk mode", "t": "Members check themselves in", "p": "Put a tablet at the entrance and members scan the QR code from their phone. Roster checks the membership, records the visit and gives a locker. The front desk is free for other things.", "ticks": ["Works on any tablet or phone with a camera", "A clear message: welcome, expired or frozen membership", "Leaving kiosk mode needs a password"], "alt": "A member scans the QR code from a phone on a tablet running Roster in kiosk mode"},
     cls: {"k": "Group classes", "t": "Timetable and booking in the app", "p": "Members see the timetable, book a place and cancel from their phone. You see who is coming and how many places are left. At no extra cost: tell us and we switch them on when you need them.", "ticks": ["A set number of places per session", "Cancel up to a set time before the class", "The front desk sees who has booked"], "alt": ["A group workout with a sandbag", "A group kettlebell workout"]},
     addon: 'Group classes with booking are included in the price. Tell us and we switch them on when you need them.',
@@ -287,6 +289,7 @@ const T = {
     priceN: '1', offerK: 'Besplatna proba', offerT: 'Mjesec dana besplatno, bez obveze', per: 'mjesec besplatno',
     offerP: 'Koristite Roster u svojoj teretani cijeli mjesec, s pravim članovima. Bez kartice i bez obveze: ako vam ne odgovara, jednostavno ne nastavljate. Ako ostanete, plaćate prema broju članova, od 24 € mjesečno.',
     tiers: [['Start', 'do 150 članova', '24 €'], ['Standard', 'do 500 članova', '40 €'], ['Lanac', 'više poslovnica', 'po dogovoru']],
+    lk: {"k": "Ormarići i ključevi", "t": "Ključ na recepciji ili na ormariću: vi birate", "p": "Roster sam dodjeljuje slobodan ormarić pri ulazu, u muškoj ili ženskoj svlačionici, i pamti koji je član kada imao koji ormarić. Kako rade ključevi, birate u postavkama.", "ticks": ["Na recepciji: recepcija daje i prima ključ, a Roster pokazuje koji ključ nije vraćen", "Na ormarićima: ključ stoji na ormariću, član ga uzme i ostavi ondje kad odlazi", "Mijenja se u postavkama, kad god želite"], "alt": "Ormarići s ključevima u bravama"},
     kio: {"k": "Način kiosk", "t": "Članovi se sami prijavljuju", "p": "Stavite tablet na ulaz, a član skenira QR kod s mobitela. Roster provjerava vrijedi li članarina, bilježi ulaz i dodjeljuje ormarić. Recepcija je slobodna za druge poslove.", "ticks": ["Radi na svakom tabletu ili mobitelu s kamerom", "Jasna poruka: dobrodošli, istekla ili zamrznuta članarina", "Izlaz iz kioska samo lozinkom"], "alt": "Član skenira QR kod s mobitela na tabletu s Rosterom u načinu kiosk"},
     cls: {"k": "Grupni treninzi", "t": "Raspored i rezervacije u aplikaciji", "p": "Članovi vide raspored, rezerviraju mjesto i otkazuju s mobitela. Vi vidite tko dolazi i koliko je mjesta ostalo. Bez doplate: javite nam i uključujemo ih kad vam zatrebaju.", "ticks": ["Ograničen broj mjesta po terminu", "Otkazivanje do određenog vremena prije treninga", "Recepcija vidi popis prijavljenih"], "alt": ["Grupni trening s vrećom", "Grupni trening s girjama"]},
     addon: 'Grupni treninzi s rezervacijom uključeni su u cijenu. Javite nam i uključujemo ih kad vam zatrebaju.',
@@ -641,6 +644,18 @@ export default function App() {
               <p>{t.kio.p}</p>
               <ul className="ticks">{t.kio.ticks.map((y) => <li key={y}>{y}</li>)}</ul>
             </Reveal>
+          </div>
+        </section>
+
+        <section className="band lk">
+          <div className="lk-grid">
+            <Reveal className="kio-copy">
+              <p className="kicker">{t.lk.k}</p>
+              <h2 className="title">{t.lk.t}</h2>
+              <p>{t.lk.p}</p>
+              <ul className="ticks">{t.lk.ticks.map((y) => <li key={y}>{y}</li>)}</ul>
+            </Reveal>
+            <Reveal delay={150} className="kio-photo"><img src="/photos/lockers.webp" alt={t.lk.alt} width={1400} height={935} loading="lazy" decoding="async" /></Reveal>
           </div>
         </section>
 

@@ -470,3 +470,6 @@ a { color: inherit; }
 .kio-photo img { display: block; width: 100%; height: auto; border-radius: 28px; }
 .kio-copy > p:not(.kicker) { color: var(--fg2); margin: 0; }
 @media (max-width: 860px) { .kio-grid { grid-template-columns: 1fr; } }
+
+.lk-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+@media (max-width: 860px) { .lk-grid { grid-template-columns: 1fr; } .lk-grid .kio-photo { order: -1; } }
