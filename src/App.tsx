@@ -18,7 +18,7 @@ type Fis = { k: string; t: string; p: string; flow: string[][]; ticks: string[] 
 const T = {
   mk: {
     nav: [["Апликации", "aplikacii"], ["Фискална каса", "fiskalna"], ["Почеток", "pocetok"], ["Понуда", "ponuda"], ["Прашања", "prasanja"]] as [string, string][], contact: 'Контакт', home: 'Roster, почеток',
-    kicker: "iomys · Скопје", h1a: "Софтвер за теретани", h1b: "со македонска фискална каса.",
+    kicker: "iomys · Скопје", h1a: "Софтвер за теретани", h1b: "со фискална каса.",
     lead: "Членови, QR влез, ормари, наплата и фискални сметки на едно место. Работи на компјутерите и телефоните што веќе ги имате.",
     cta: 'Закажи бесплатна средба', copied: 'Копирано',
     sheet: { t: 'Бесплатна средба', p: 'Првиот месец е гратис. Повлечи нагоре.', pDown: 'Повлечи надолу за да затвориш.', open: 'Отвори контакт', close: 'Затвори контакт' },
@@ -114,7 +114,7 @@ const T = {
   },
   en: {
     nav: [["Apps", "aplikacii"], ["Fiscal printer", "fiskalna"], ["Getting started", "pocetok"], ["Offer", "ponuda"], ["FAQ", "prasanja"]] as [string, string][], contact: 'Contact', home: 'Roster, home',
-    kicker: "iomys · Skopje", h1a: "Gym software", h1b: "with Macedonian fiscal printing.",
+    kicker: "iomys · Skopje", h1a: "Gym software", h1b: "with fiscal printing.",
     lead: "Members, QR check-ins, lockers, payments and fiscal receipts in one place. It runs on the computers and phones you already have.",
     cta: 'Book a free meeting', copied: 'Copied',
     sheet: { t: 'Free meeting', p: 'The first month is free. Swipe up.', pDown: 'Swipe down to close.', open: 'Open contact', close: 'Close contact' },
