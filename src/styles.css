@@ -464,3 +464,9 @@ a { color: inherit; }
   .cls-photos img { height: 260px; }
   .cls-photos img:first-child { margin-top: 24px; }
 }
+
+/* kiosk: the photo on the left, copy on the right */
+.kio-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.kio-photo img { display: block; width: 100%; height: auto; border-radius: 28px; }
+.kio-copy > p:not(.kicker) { color: var(--fg2); margin: 0; }
+@media (max-width: 860px) { .kio-grid { grid-template-columns: 1fr; } }
