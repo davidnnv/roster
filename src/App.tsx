@@ -91,6 +91,7 @@ const T = {
     priceN: '1', offerK: 'Бесплатен пробен период', offerT: 'Еден месец бесплатно, без обврска', per: 'месец бесплатно',
     offerP: 'Цел месец го користите Roster во вашата теретана, со вистински членови. Не ви треба картичка и немате обврска: ако не ви одговара, едноставно не продолжувате. Ако продолжите, плаќате според бројот на членови, од 1.490 ден. месечно.',
     tiers: [['Старт', 'до 150 членови', '1.490 ден.'], ['Стандард', 'до 500 членови', '2.490 ден.'], ['Ланец', 'повеќе подружници', 'по договор']],
+    cls: {"k": "Групни тренинзи", "t": "Распоред и резервации во апликацијата", "p": "Членовите го гледаат распоредот, резервираат место и откажуваат од телефон. Вие гледате кој доаѓа и колку места останале. Без доплата: кажете ни и ги вклучуваме кога ќе ви требаат.", "ticks": ["Ограничен број места по термин", "Откажување до одредено време пред тренингот", "Рецепцијата го гледа списокот на пријавени"], "alt": ["Групен тренинг со медицинка", "Групен тренинг со пудовки"]},
     addon: 'Групните тренинзи со резервации се вклучени во цената. Кажете ни и ги вклучуваме кога ќе ви требаат.',
     offerS: 'Цени месечно. Без долг договор: прекинувате кога сакате. Годишно плаќате 10 месеци, добивате 12.',
     inclK: 'Во секој пакет:', incl: [['Бизнис-сајт за вашата теретана', ''], ['Маица за Member of the Quarter', ''], ['Обука и поддршка од нас', ''], ['Плаќање членарина во апликацијата', 'наскоро']],
@@ -187,6 +188,7 @@ const T = {
     priceN: '1', offerK: 'Free trial', offerT: 'One month free, no commitment', per: 'month free',
     offerP: 'Use Roster in your gym for a whole month, with real members. No card needed and no commitment: if it is not for you, you simply don’t continue. If you stay, you pay by the size of your gym, from 1,490 MKD a month.',
     tiers: [['Start', 'up to 150 members', '1,490 MKD'], ['Standard', 'up to 500 members', '2,490 MKD'], ['Chain', 'several branches', 'by agreement']],
+    cls: {"k": "Group classes", "t": "Timetable and booking in the app", "p": "Members see the timetable, book a place and cancel from their phone. You see who is coming and how many places are left. At no extra cost: tell us and we switch them on when you need them.", "ticks": ["A set number of places per session", "Cancel up to a set time before the class", "The front desk sees who has booked"], "alt": ["A group workout with a sandbag", "A group kettlebell workout"]},
     addon: 'Group classes with booking are included in the price. Tell us and we switch them on when you need them.',
     offerS: 'Monthly prices. No long contract: stop whenever you like. Pay yearly: 10 months for 12.',
     inclK: 'In every plan:', incl: [['A business website for your gym', ''], ['Member of the Quarter T-shirts', ''], ['Training and support from us', ''], ['Membership payments in the app', 'coming soon']],
@@ -283,6 +285,7 @@ const T = {
     priceN: '1', offerK: 'Besplatna proba', offerT: 'Mjesec dana besplatno, bez obveze', per: 'mjesec besplatno',
     offerP: 'Koristite Roster u svojoj teretani cijeli mjesec, s pravim članovima. Bez kartice i bez obveze: ako vam ne odgovara, jednostavno ne nastavljate. Ako ostanete, plaćate prema broju članova, od 24 € mjesečno.',
     tiers: [['Start', 'do 150 članova', '24 €'], ['Standard', 'do 500 članova', '40 €'], ['Lanac', 'više poslovnica', 'po dogovoru']],
+    cls: {"k": "Grupni treninzi", "t": "Raspored i rezervacije u aplikaciji", "p": "Članovi vide raspored, rezerviraju mjesto i otkazuju s mobitela. Vi vidite tko dolazi i koliko je mjesta ostalo. Bez doplate: javite nam i uključujemo ih kad vam zatrebaju.", "ticks": ["Ograničen broj mjesta po terminu", "Otkazivanje do određenog vremena prije treninga", "Recepcija vidi popis prijavljenih"], "alt": ["Grupni trening s vrećom", "Grupni trening s girjama"]},
     addon: 'Grupni treninzi s rezervacijom uključeni su u cijenu. Javite nam i uključujemo ih kad vam zatrebaju.',
     offerS: 'Mjesečne cijene. Bez dugog ugovora: prestanite kad god želite. Godišnje plaćanje: 10 mjeseci za 12.',
     inclK: 'U svakom paketu:', incl: [['Poslovna web stranica za vašu teretanu', ''], ['Majice za člana tromjesečja', ''], ['Obuka i podrška od nas', ''], ['Plaćanje članarine u aplikaciji', 'uskoro']],
@@ -660,6 +663,21 @@ export default function App() {
           <Reveal><h2 className="title">{t.featT}</h2></Reveal>
           <div className="fgrid">
             {t.features.map(([h, d], i) => <Reveal key={h} delay={(i % 4) * 80}><div className="feat"><h3>{h}</h3><p>{d}</p></div></Reveal>)}
+          </div>
+        </section>
+
+        <section className="band cls">
+          <div className="cls-grid">
+            <Reveal className="cls-copy">
+              <p className="kicker">{t.cls.k}</p>
+              <h2 className="title">{t.cls.t}</h2>
+              <p>{t.cls.p}</p>
+              <ul className="ticks">{t.cls.ticks.map((y) => <li key={y}>{y}</li>)}</ul>
+            </Reveal>
+            <Reveal delay={150} className="cls-photos">
+              <img src="/photos/cls1.webp" alt={t.cls.alt[0]} width={1100} height={866} loading="lazy" decoding="async" />
+              <img src="/photos/cls2.webp" alt={t.cls.alt[1]} width={900} height={1493} loading="lazy" decoding="async" />
+            </Reveal>
           </div>
         </section>
 
