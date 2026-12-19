@@ -27,7 +27,7 @@ const T = {
     midT: "Сакате да го видите во вашата теретана?",
     appsK: "Две апликации", appsT: "Една за членовите, една за вашиот тим",
     apps: [{"h": "За членовите", "p": "Се отвара од QR-кодот на постерот, без продавница за апликации.", "img": "p-member", "alt": "Апликацијата за членови со QR-код за влез", "ticks": ["Влез со QR-код што се менува и важи за едно скенирање", "Членарина, ормар, посети и колку е полна теретаната", "Потсетник пред да истече членарината"]}, {"h": "За вработените и менаџментот", "p": "На компјутерот на рецепција, а по желба и на телефон, како апликација.", "img": "d-dashboard", "alt": "Прегледот за рецепцијата и сопственикот", "ticks": ["Секој со своја шифра и свои дозволи: сопственик, менаџер, рецепција", "Скенирање, членарини, ормари, продажба и смени", "Сопственикот гледа сè од својот телефон, од каде било"]}] as AppCard[],
-    fis: {"k": "Фискална каса", "t": "Наплатувате од телефон, сметката се печати на рецепција", "p": "Roster работи со фискалните печатачи Synergy PF500, PF550 и PF700. Печатачот се поврзува преку USB со еден компјутер на рецепција. Кога ќе наплатите членарина или производ од кој било телефон или компјутер, фискалната сметка сама се печати таму, без двојно внесување на касата.", "flow": [["Телефон или компјутер", "Наплата на членарина или производ"], ["Roster", "Сметката чека на ред"], ["Рецепција", "Печатачот ја печати"]], "ticks": ["Ако компјутерот е исклучен, сметките чекаат и се печатат штом ќе се отвори Roster", "Работи во Chrome или Edge на компјутерот на рецепција", "Секоја вечер дневниот извештај го споредува Z-извештајот со наплатата", "Имате друг печатач? Кажете ни кој е, па ќе провериме"]} as Fis | null,
+    fis: {"k": "Фискална каса", "t": "Наплаќате од телефон, сметката се печати на рецепција", "p": "Roster работи со фискалните печатачи Synergy PF500, PF550 и PF700. Печатачот се поврзува преку USB со еден компјутер на рецепција. Кога ќе наплатите членарина или производ од кој било телефон или компјутер, фискалната сметка сама се печати таму, без двојно внесување на касата.", "flow": [["Телефон или компјутер", "Наплата на членарина или производ"], ["Roster", "Сметката чека на ред"], ["Рецепција", "Печатачот ја печати"]], "ticks": ["Ако компјутерот е исклучен, сметките чекаат и се печатат штом ќе се отвори Roster", "Работи во Chrome или Edge на компјутерот на рецепција", "Секоја вечер дневниот извештај го споредува Z-извештајот со наплатата", "Имате друг печатач? Кажете ни кој е, па ќе провериме"]} as Fis | null,
     ownerK: 'За сопственикот', ownerT: 'Знаете што се случува, и кога не сте таму',
     ownerP: 'Од дома, од одмор, од телефон: кој е внатре, колку е наплатено, која смена има разлика и кому му истекува членарината. Секоја вечер дневен извештај за цела рецепција, спореден со Z-извештајот од фискалната каса.',
     ticks: ['Смените се бројат слепо, секоја посебно', 'Чесниот рецепционер има доказ дека е чесен', 'Известување за секое сторно и разлика'],
@@ -635,10 +635,9 @@ export default function App() {
                 <p>{t.fis.p}</p>
                 <ul className="ticks">{t.fis.ticks.map((y) => <li key={y}>{y}</li>)}</ul>
               </Reveal>
-              <Reveal delay={150}>
-                <ol className="fis-flow">{t.fis.flow.map(([h, d], i) => <li key={h}><span className="fnum">{i + 1}</span><span><b>{h}</b><span>{d}</span></span></li>)}</ol>
-              </Reveal>
+              <Reveal delay={150} className="fis-visual"><FisVisual /></Reveal>
             </div>
+            <Reveal><ol className="fis-flow">{t.fis.flow.map(([h, d], i) => <li key={h}><span className="fnum">{i + 1}</span><span><b>{h}</b><span>{d}</span></span></li>)}</ol></Reveal>
           </section>
         )}
 
@@ -870,6 +869,31 @@ function Gallery({ t }: { t: Dict }) {
 
 /** What is new: group classes (an add-on), front-desk sales and the gym's own logo. Each row: the words,
  *  a photo with the phone screen over it and, for the first two, the screen at the front desk. */
+// A real sale screen from Roster and the receipt it would print: the same items (2 waters, a protein bar, a pre-workout).
+function FisVisual() {
+  const rows: [string, string][] = [['Вода 0,5 л  2 × 40', '80,00'], ['Протеинско чоколатце', '120,00'], ['Pre-workout 300 г', '1.690,00']]
+  return (
+    <div className="fis-stage">
+      <img className="fis-phone" src="/shots/p-shop.webp" alt="" width={540} height={1169} loading="lazy" decoding="async" />
+      <svg className="fis-receipt" viewBox="0 0 220 300" aria-hidden="true">
+        <path d="M0 0h220v288l-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12L0 288z" fill="#fff" />
+        <g fontFamily="ui-monospace, Menlo, Consolas, monospace" fill="#222" fontSize="10.5">
+          <text x="110" y="30" textAnchor="middle" fontWeight="700" fontSize="12">ТЕРЕТАНА ЦЕНТАР</text>
+          <text x="110" y="46" textAnchor="middle" fill="#666">Скопје</text>
+          <text x="110" y="70" textAnchor="middle" fontWeight="700">ФИСКАЛНА СМЕТКА</text>
+          <path d="M16 82h188" stroke="#bbb" strokeDasharray="3 3" />
+          {rows.map(([a, b], i) => <g key={a}><text x="16" y={104 + i * 22}>{a}</text><text x="204" y={104 + i * 22} textAnchor="end">{b}</text></g>)}
+          <path d="M16 162h188" stroke="#bbb" strokeDasharray="3 3" />
+          <text x="16" y="186" fontWeight="700" fontSize="12.5">ВКУПНО</text><text x="204" y="186" textAnchor="end" fontWeight="700" fontSize="12.5">1.890,00</text>
+          <text x="16" y="208" fill="#666">Готовина</text><text x="204" y="208" textAnchor="end" fill="#666">1.890,00</text>
+          <text x="110" y="240" textAnchor="middle" fill="#666">ДДВ вклучен</text>
+          <text x="110" y="262" textAnchor="middle" fontWeight="700" letterSpacing="2">ФИСКАЛНА СМЕТКА</text>
+        </g>
+      </svg>
+    </div>
+  )
+}
+
 function WallMock({ t }: { t: Dict }) {
   // two posts in a fanned stack; a click brings the one behind to the front
   const posts = [{ ...t.wallMock, img: '/shots/wall-team.webp', fire: 12, ar: '4 / 5', h: 1038 }, { ...t.wallMock2, img: '/shots/wall-recep.webp', fire: 9, ar: '335 / 597', h: 1194 }, { ...t.wallMock3, img: '/shots/wall-back.webp', fire: 18, ar: '415 / 739', h: 1478 }]
