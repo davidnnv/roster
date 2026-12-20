@@ -20,6 +20,12 @@ type Rc = { img: string; name: string; city: string; head: string; rows: [string
 const T = {
   mk: {
     sx: '', perMo: 'месечно',
+    ctry: { k: 'Каде работи Roster', t: 'Една апликација, прилагодена за секоја земја', p: 'Јазикот, валутата и сметките се по правилата на земјата каде е вашата теретана.',
+      list: [
+        { id: 'mk', name: 'Македонија', st: 'Теретани веќе работат', p: 'На македонски, во денари. Фискалната сметка се печати на печатачот Synergy на рецепција, и кога наплаќате од телефон.', alt: 'Тренерка во теретана со маица Roster' },
+        { id: 'hr', name: 'Хрватска', st: 'Загреб, наскоро и Сплит', p: 'На хрватски, во евра. Секоја сметка оди до Даночната управа и добива ЈИР, без фискална каса.', alt: 'Вежбачка со маица Roster прави искорак со дамбели' },
+        { id: 'us', name: 'САД', st: 'Достапно за нови теретани', p: 'На англиски, во долари. Автоматско плаќање на членарината со картичка преку Stripe и данок на промет што го поставувате вие.', alt: 'Тренерка во теретана со микрофон во рака' },
+      ] },
     nav: [["Апликации", "aplikacii"], ["Фискална каса", "fiskalna"], ["Почеток", "pocetok"], ["Понуда", "ponuda"], ["Прашања", "prasanja"]] as [string, string][], contact: 'Контакт', home: 'Roster, почеток',
     kicker: "iomys · Скопје", h1a: "Софтвер за теретани", h1b: "со фискална каса.",
     lead: "Членови, QR влез, ормари, наплата и фискални сметки на едно место. Работи на компјутерите и телефоните што веќе ги имате.",
@@ -123,6 +129,12 @@ const T = {
   },
   en: {
     sx: '-en', perMo: '/ month',
+    ctry: { k: 'Where Roster works', t: 'One app, made for each country', p: 'Language, currency and receipts follow the rules of the country your gym is in.',
+      list: [
+        { id: 'mk', name: 'North Macedonia', st: 'Gyms already on it', p: 'In Macedonian, in denars. The fiscal receipt prints on the Synergy printer at the front desk, also when you charge from a phone.', alt: 'A trainer in a gym wearing a Roster T-shirt' },
+        { id: 'hr', name: 'Croatia', st: 'Zagreb, soon Split', p: 'In Croatian, in euros. Every receipt goes to the Tax Administration and gets a JIR, with no fiscal register.', alt: 'A woman in a Roster T-shirt doing lunges with dumbbells' },
+        { id: 'us', name: 'United States', st: 'Open to new gyms', p: 'In English, in dollars. Members pay automatically by card through Stripe, and Roster adds the sales tax you set.', alt: 'A trainer in a gym holding a microphone' },
+      ] },
     nav: [["Apps", "aplikacii"], ["Payments", "fiskalna"], ["Getting started", "pocetok"], ["Offer", "ponuda"], ["FAQ", "prasanja"]] as [string, string][], contact: 'Contact', home: 'Roster, home',
     kicker: "iomys", h1a: "Gym software", h1b: "with autopay built in.",
     lead: "Members, QR check-ins, lockers, autopay and sales tax in one place. It runs on the computers and phones you already have.",
@@ -226,6 +238,12 @@ const T = {
   },
   hr: {
     sx: '-hr', perMo: 'mjesečno',
+    ctry: { k: 'Gdje radi Roster', t: 'Jedna aplikacija, prilagođena svakoj zemlji', p: 'Jezik, valuta i računi prate pravila zemlje u kojoj je vaša teretana.',
+      list: [
+        { id: 'mk', name: 'Sjeverna Makedonija', st: 'Teretane već rade', p: 'Na makedonskom, u denarima. Fiskalni račun ispisuje se na Synergy pisaču na recepciji, i kad naplaćujete s mobitela.', alt: 'Trenerica u teretani u majici Roster' },
+        { id: 'hr', name: 'Hrvatska', st: 'Zagreb, uskoro i Split', p: 'Na hrvatskom, u eurima. Svaki račun ide Poreznoj upravi i dobiva JIR, bez fiskalne blagajne.', alt: 'Vježbačica u majici Roster radi iskorak s bučicama' },
+        { id: 'us', name: 'SAD', st: 'Dostupno za nove teretane', p: 'Na engleskom, u dolarima. Članovi plaćaju automatski karticom preko Stripea, a Roster dodaje porez na promet koji postavite.', alt: 'Trenerica u teretani s mikrofonom u ruci' },
+      ] },
     nav: [["Aplikacije", "aplikacii"], ["Fiskalizacija", "fiskalna"], ["Početak", "pocetok"], ["Ponuda", "ponuda"], ["Pitanja", "prasanja"]] as [string, string][], contact: 'Kontakt', home: 'Roster, početna',
     kicker: "iomys", h1a: "Softver za teretane", h1b: "s fiskalizacijom.",
     lead: "Članovi, QR ulazi, ormarići, uplate, smjene i fiskalni računi na jednom mjestu. Radi na računalima i mobitelima koje već imate.",
@@ -788,6 +806,27 @@ export default function App() {
                   <span className="cl-txt"><b>{name}</b><span>{city} · {state}</span></span>
                   <span className="cl-go" aria-hidden="true">↗</span>
                 </a>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        <section id="drzave" className="band ctry">
+          <Reveal>
+            <p className="kicker">{t.ctry.k}</p>
+            <h2 className="title">{t.ctry.t}</h2>
+            <p className="muted cl-sub">{t.ctry.p}</p>
+          </Reveal>
+          <div className="ctry-grid">
+            {t.ctry.list.map((c, n) => (
+              <Reveal key={c.id} delay={n * 120}>
+                <figure className={'ctry-card' + (c.id === (lang === 'en' ? 'us' : lang) ? ' here' : '')}>
+                  <img src={`/photos/country-${c.id}.webp`} alt={c.alt} width={720} height={960} loading="lazy" decoding="async" />
+                  <figcaption className="ctry-glass">
+                    <span className="ctry-head"><b>{c.name}</b><em>{c.st}</em></span>
+                    <span className="ctry-p">{c.p}</span>
+                  </figcaption>
+                </figure>
               </Reveal>
             ))}
           </div>
