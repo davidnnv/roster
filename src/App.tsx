@@ -31,7 +31,7 @@ const T = {
     ownerK: 'За сопственикот', ownerT: 'Знаете што се случува, и кога не сте таму',
     ownerP: 'Од дома, од одмор, од телефон: кој е внатре, колку е наплатено, која смена има разлика и кому му истекува членарината. Секоја вечер дневен извештај за цела рецепција, спореден со Z-извештајот од фискалната каса.',
     ticks: ['Смените се бројат слепо, секоја посебно', 'Чесниот рецепционер има доказ дека е чесен', 'Известување за секое сторно и разлика'],
-    scr: { live: 'во живо', inside: 'Во теретана сега', paid: 'Наплатено денес', diff: 'Смена со разлика', paidN: '18.400', diffN: '−200', cur: 'ден.', locker: 'Ормар', manual: 'рачно', note: 'Примерен приказ со измислени имиња.', aria: 'Примерен приказ на екранот на сопственикот',
+    scr: { inside: 'Во теретана сега', paid: 'Наплатено денес', diff: 'Смена со разлика', paidN: '18.400', diffN: '−200', cur: 'ден.', locker: 'Ормар', manual: 'рачно', note: 'Примерен приказ со измислени имиња.', aria: 'Примерен приказ на екранот на сопственикот',
       rows: [['Ана Петровска', 'QR', '07:12', '14'], ['Марко Илиевски', 'QR', '07:18', '3'], ['Елена Стојанова', 'FitKit', '07:25', '22'], ['Игор Трајков', 'm', '07:31', '']] },
     featT: 'Сè што рецепцијата прави секој ден',
     features: [
@@ -130,7 +130,7 @@ const T = {
     ownerK: 'For the owner', ownerT: 'Know what happens, even when you’re not there',
     ownerP: 'From home, on holiday, on your phone: who is inside, what was taken, which shift is short and whose membership is ending. Every evening a daily report for the whole front desk, checked against the fiscal register’s Z report.',
     ticks: ['Shifts are counted blind, each on its own', 'An honest receptionist has proof of it', 'An alert for every storno and difference'],
-    scr: { live: 'live', inside: 'In the gym now', paid: 'Taken today', diff: 'Shift difference', paidN: '18,400', diffN: '−200', cur: 'MKD', locker: 'Locker', manual: 'manual', note: 'Sample view with made-up names.', aria: 'Sample view of the owner’s screen',
+    scr: { inside: 'In the gym now', paid: 'Taken today', diff: 'Shift difference', paidN: '18,400', diffN: '−200', cur: 'MKD', locker: 'Locker', manual: 'manual', note: 'Sample view with made-up names.', aria: 'Sample view of the owner’s screen',
       rows: [['Ana Petrovska', 'QR', '07:12', '14'], ['Marko Ilievski', 'QR', '07:18', '3'], ['Elena Stojanova', 'FitKit', '07:25', '22'], ['Igor Trajkov', 'm', '07:31', '']] },
     featT: 'Everything the front desk does every day',
     features: [
@@ -229,7 +229,7 @@ const T = {
     ownerK: 'Za vlasnika', ownerT: 'Znajte što se događa, i kad niste tamo',
     ownerP: 'Od kuće, s godišnjeg, s mobitela: tko je unutra, koliko je naplaćeno, kojoj smjeni fali i kome ističe članarina. Svaku večer dnevni izvještaj za cijelu recepciju.',
     ticks: ['Smjene se broje naslijepo, svaka zasebno', 'Pošten recepcionar ima dokaz za to', 'Upozorenje za svaki storno i razliku'],
-    scr: { live: 'uživo', inside: 'Sada u teretani', paid: 'Naplaćeno danas', diff: 'Razlika u smjeni', paidN: '300', diffN: '−3', cur: '€', locker: 'Ormarić', manual: 'ručno', note: 'Primjer prikaza s izmišljenim imenima.', aria: 'Primjer vlasnikova zaslona',
+    scr: { inside: 'Sada u teretani', paid: 'Naplaćeno danas', diff: 'Razlika u smjeni', paidN: '300', diffN: '−3', cur: '€', locker: 'Ormarić', manual: 'ručno', note: 'Primjer prikaza s izmišljenim imenima.', aria: 'Primjer vlasnikova zaslona',
       rows: [['Ana Petrovska', 'QR', '07:12', '14'], ['Marko Ilievski', 'QR', '07:18', '3'], ['Elena Stojanova', 'FitKit', '07:25', '22'], ['Igor Trajkov', 'r', '07:31', '']] },
     featT: 'Sve što recepcija radi svaki dan',
     features: [
@@ -498,7 +498,7 @@ function OwnerScreen({ t }: { t: Dict }) {
   const s = t.scr
   return (
     <div className="screen" aria-label={s.aria}>
-      <div className="screen-top"><Logo size={22} /><span className="dot-live">{s.live}</span></div>
+      <div className="screen-top"><Logo size={22} /></div>
       <div className="kpis">
         <div><small>{s.inside}</small><b>23</b></div>
         <div><small>{s.paid}</small><b>{s.paidN} <i>{s.cur}</i></b></div>
