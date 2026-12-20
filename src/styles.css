@@ -475,3 +475,13 @@ a { color: inherit; }
 .cls-photos { position: relative; padding-bottom: 40px; }
 .cls-photos img.cls-phone { position: absolute; left: 50%; bottom: 0; width: min(34%, 200px); height: auto; transform: translateX(-50%); border-radius: 26px; border: 7px solid #16181b; object-fit: initial; margin: 0; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .45); }
 @media (max-width: 860px) { .cls-photos img.cls-phone { width: 40%; } }
+
+/* five posts in the fan: smaller cards, the middle one in front */
+.wall-stack .wall-mock { width: min(190px, 30%); }
+.wall-stack .wall-mock:nth-child(1) { --r: -10deg; --ty: 26px; }
+.wall-stack .wall-mock:nth-child(2) { margin-left: -95px; --r: -5deg; --ty: 8px; }
+.wall-stack .wall-mock:nth-child(3) { margin-left: -95px; --r: 0deg; --ty: -6px; }
+.wall-stack .wall-mock:nth-child(4) { margin-left: -95px; --r: 5deg; --ty: 8px; }
+.wall-stack .wall-mock:nth-child(5) { margin-left: -95px; --r: 10deg; --ty: 26px; }
+@media (max-width: 560px) { .wall-stack .wall-mock { width: 36%; } .wall-stack .wall-mock:nth-child(n+2) { margin-left: -24%; } }
+.wall-stack .wm-who b { white-space: nowrap; }

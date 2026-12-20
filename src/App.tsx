@@ -72,6 +72,8 @@ const T = {
       ['p-progress', 'Напредок', 'Тренинзи, недели по ред и значки.'],
       ['p-wall', 'Ѕидот на денот', 'Слики само од внатре, со печат.'],
     ] as [string, string, string][],
+    wallMock4: {"who": "Martin Z.", "av": "MZ", "ago": "пред 35 мин", "inT": "Влез 20:10", "month": "6. посета овој месец", "weeks": "🔥 2 недели по ред", "cap": "", "aria": "Пример фотографија на Ѕидот на денот: салата навечер, со печат за влезот"},
+    wallMock5: {"who": "Alex J.", "av": "AJ", "ago": "пред 2 часа", "inT": "Влез 17:30", "month": "12. посета овој месец", "weeks": "🔥 4 недели по ред", "cap": "KONECNO", "aria": "Пример фотографија на Ѕидот на денот: селфи во огледало, со печат за влезот"},
     wallMock3: { who: 'Mila K.', av: 'MK', ago: 'пред 20 мин', inT: 'Влез 19:05', month: '9. посета овој месец', weeks: '🔥 3 недели по ред', cap: 'Back day', aria: 'Трета пример-слика на ѕидот на денот, со печат' },
     wallMock2: { who: 'Reception', av: 'R', ago: 'пред 1 час', inT: 'Влез 06:25', month: '21. посета овој месец', weeks: '🔥 9 недели по ред', cap: 'Тренинг пред смена', aria: 'Втора пример-слика на ѕидот на денот, со печат' },
     wallMock: { who: 'Тимот на noLMTS', av: 'NL', ago: 'пред 5 мин', inT: 'Влез 18:40', month: '14. посета овој месец', weeks: '🔥 6 недели по ред', cap: 'Тројцата пред тренинг', aria: 'Пример на слика на ѕидот на денот, со печат: време на влез, посети овој месец и недели по ред' },
@@ -171,6 +173,8 @@ const T = {
       ['p-progress', 'Progress', 'Workouts, weeks in a row and badges.'],
       ['p-wall', 'Wall of the day', 'Photos from inside only, with a stamp.'],
     ] as [string, string, string][],
+    wallMock4: {"who": "Martin Z.", "av": "MZ", "ago": "35 min ago", "inT": "In 20:10", "month": "visit 6 this month", "weeks": "🔥 2 weeks in a row", "cap": "", "aria": "Example photo on the wall of the day: the gym floor at night, with the check-in stamp"},
+    wallMock5: {"who": "Alex J.", "av": "AJ", "ago": "2 h ago", "inT": "In 17:30", "month": "visit 12 this month", "weeks": "🔥 4 weeks in a row", "cap": "KONECNO", "aria": "Example photo on the wall of the day: a mirror selfie, with the check-in stamp"},
     wallMock3: { who: 'Mila K.', av: 'MK', ago: '20 min ago', inT: 'In 19:05', month: 'visit 9 this month', weeks: '🔥 3 weeks in a row', cap: 'Back day', aria: 'A third example photo on the wall of the day, with its stamp' },
     wallMock2: { who: 'Reception', av: 'R', ago: '1 h ago', inT: 'In 06:25', month: 'visit 21 this month', weeks: '🔥 9 weeks in a row', cap: 'A workout before my shift', aria: 'A second example photo on the wall of the day, with its stamp' },
     wallMock: { who: 'The noLMTS team', av: 'NL', ago: '5 min ago', inT: 'In 18:40', month: 'visit 14 this month', weeks: '🔥 6 weeks in a row', cap: 'The three of us before training', aria: 'Example photo on the wall of the day, with its stamp: check-in time, visits this month and weeks in a row' },
@@ -270,6 +274,8 @@ const T = {
       ['p-progress', 'Napredak', 'Treninzi, tjedni zaredom i značke.'],
       ['p-wall', 'Zid dana', 'Fotografije samo iznutra, s pečatom.'],
     ] as [string, string, string][],
+    wallMock4: {"who": "Martin Z.", "av": "MZ", "ago": "prije 35 min", "inT": "Ulaz 20:10", "month": "6. dolazak ovaj mjesec", "weeks": "🔥 2 tjedna zaredom", "cap": "", "aria": "Primjer fotografije na Zidu dana: teretana navečer, s pečatom ulaza"},
+    wallMock5: {"who": "Alex J.", "av": "AJ", "ago": "prije 2 sata", "inT": "Ulaz 17:30", "month": "12. dolazak ovaj mjesec", "weeks": "🔥 4 tjedna zaredom", "cap": "KONECNO", "aria": "Primjer fotografije na Zidu dana: selfie u ogledalu, s pečatom ulaza"},
     wallMock3: { who: 'Mila K.', av: 'MK', ago: 'prije 20 min', inT: 'Ulaz 19:05', month: '9. dolazak ovaj mjesec', weeks: '🔥 3 tjedna zaredom', cap: 'Dan za leđa', aria: 'Treći primjer fotografije na Zidu dana, s pečatom' },
     wallMock2: { who: 'Recepcija', av: 'R', ago: 'prije 1 h', inT: 'Ulaz 06:25', month: '21. dolazak ovaj mjesec', weeks: '🔥 9 tjedana zaredom', cap: 'Trening prije smjene', aria: 'Drugi primjer fotografije na Zidu dana, s pečatom' },
     wallMock: { who: 'Tim noLMTS', av: 'NL', ago: 'prije 5 min', inT: 'Ulaz 18:40', month: '14. dolazak ovaj mjesec', weeks: '🔥 6 tjedana zaredom', cap: 'Nas troje prije treninga', aria: 'Primjer fotografije na Zidu dana, s pečatom: vrijeme ulaska, dolasci ovaj mjesec i tjedni zaredom' },
@@ -946,8 +952,14 @@ function FisVisual() {
 
 function WallMock({ t }: { t: Dict }) {
   // two posts in a fanned stack; a click brings the one behind to the front
-  const posts = [{ ...t.wallMock, img: '/shots/wall-team.webp', fire: 12, ar: '4 / 5', h: 1038 }, { ...t.wallMock2, img: '/shots/wall-recep.webp', fire: 9, ar: '335 / 597', h: 1194 }, { ...t.wallMock3, img: '/shots/wall-back.webp', fire: 18, ar: '415 / 739', h: 1478 }]
-  const [front, setFront] = useState(1)
+  const posts = [
+    { ...t.wallMock, img: '/shots/wall-team.webp', fire: 12, ar: '4 / 5', w: 830, h: 1038 },
+    { ...t.wallMock4, img: '/shots/wall-martin.webp', fire: 7, ar: '415 / 739', w: 415, h: 739 },
+    { ...t.wallMock2, img: '/shots/wall-recep.webp', fire: 9, ar: '335 / 597', w: 670, h: 1194 },
+    { ...t.wallMock5, img: '/shots/wall-alex.webp', fire: 23, ar: '463 / 662', w: 463, h: 662 },
+    { ...t.wallMock3, img: '/shots/wall-back.webp', fire: 18, ar: '415 / 739', w: 830, h: 1478 },
+  ]
+  const [front, setFront] = useState(2)
   // the front post follows the finger sideways; a flick sends it behind and brings the next one forward
   const els = useRef<(HTMLElement | null)[]>([])
   const springs = useRef<Spring[]>([])
@@ -987,9 +999,10 @@ function WallMock({ t }: { t: Dict }) {
     <div className="wall-stack" onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
       {posts.map((w, n) => (
         <figure key={n} ref={(el) => { els.current[n] = el }} className={'wall-mock ' + (n === front ? 'front' : 'back')} role="img" aria-label={w.aria}
+          style={{ zIndex: 10 - Math.abs(n - front) }}
           onPointerDown={(e) => down(e, n)} onClick={() => { if (!suppress.current && n !== front) setFront(n) }}>
           <div className="wm-img" style={{ aspectRatio: w.ar }}>
-            <img src={w.img} alt="" width={w.h === 1194 ? 670 : 830} height={w.h} loading="lazy" />
+            <img src={w.img} alt="" width={w.w} height={w.h} loading="lazy" />
             <span className="wm-stamp"><b>{w.inT}</b><span>{w.month}</span><span>{w.weeks}</span></span>
           </div>
           <figcaption className="wm-meta">
@@ -997,7 +1010,7 @@ function WallMock({ t }: { t: Dict }) {
             <span className="wm-who"><b>{w.who}</b> <small>· {w.ago}</small></span>
             <span className="wm-fire">💪 {w.fire}</span>
           </figcaption>
-          <p className="wm-cap">{w.cap}</p>
+          {w.cap && <p className="wm-cap">{w.cap}</p>}
         </figure>
       ))}
     </div>
