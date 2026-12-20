@@ -13,7 +13,9 @@ type Theme = 'dark' | 'light'
 const store = { get: (k: string) => { try { return localStorage.getItem(k) } catch { return null } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* private mode */ } } }
 
 type AppCard = { h: string; p: string; img: string; alt: string; ticks: string[] }
-type Fis = { k: string; alt: string; t: string; p: string; flow: string[][]; ticks: string[] }
+type Fis = { k: string; alt: string; t: string; p: string; flow: string[][]; ticks: string[]; note?: string }
+/** The receipt drawn next to the phone in the payments section, in each market's own form. */
+type Rc = { img: string; name: string; city: string; head: string; rows: [string, string][]; total: string; totalN: string; pay: string; payN: string; foot: string; foot2: string }
 
 const T = {
   mk: {
@@ -28,6 +30,7 @@ const T = {
     appsK: "Две апликации", appsT: "Една за членовите, една за вашиот тим",
     apps: [{"h": "За членовите", "p": "Се отвара од QR-кодот на постерот, без продавница за апликации.", "img": "p-member", "alt": "Апликацијата за членови со QR-код за влез", "ticks": ["Влез со QR-код што се менува и важи за едно скенирање", "Членарина, ормар, посети и колку е полна теретаната", "Потсетник пред да истече членарината"]}, {"h": "За вработените и менаџментот", "p": "На компјутерот на рецепција, а по желба и на телефон, како апликација.", "img": "d-dashboard", "alt": "Прегледот за рецепцијата и сопственикот", "ticks": ["Секој со своја шифра и свои дозволи: сопственик, менаџер, рецепција", "Скенирање, членарини, ормари, продажба и смени", "Сопственикот гледа сè од својот телефон, од каде било"]}] as AppCard[],
     fis: {"k": "Фискална каса", "alt": "Плаќање со телефон на ПОС-терминал на рецепција", "t": "Наплаќате од телефон, сметката се печати на рецепција", "p": "Roster работи со фискалните печатачи Synergy PF500, PF550 и PF700. Печатачот се поврзува преку USB со еден компјутер на рецепција. Кога ќе наплатите членарина или производ од кој било телефон или компјутер, фискалната сметка сама се печати таму, без двојно внесување на касата.", "flow": [["Телефон или компјутер", "Наплата на членарина или производ"], ["Roster", "Сметката чека на ред"], ["Рецепција", "Печатачот ја печати"]], "ticks": ["Ако компјутерот е исклучен, сметките чекаат и се печатат штом ќе се отвори Roster", "Работи во Chrome или Edge на компјутерот на рецепција", "Секоја вечер дневниот извештај го споредува Z-извештајот со наплатата", "Имате друг печатач? Кажете ни кој е, па ќе провериме"]} as Fis | null,
+    rc: { img: 'p-shop', name: 'ТЕРЕТАНА ЦЕНТАР', city: 'Скопје', head: 'ФИСКАЛНА СМЕТКА', rows: [['Вода 0,5 л  2 × 40', '80,00'], ['Протеинско чоколатце', '120,00'], ['Pre-workout 300 г', '1.690,00']], total: 'ВКУПНО', totalN: '1.890,00', pay: 'Готовина', payN: '1.890,00', foot: 'ДДВ вклучен', foot2: 'ФИСКАЛНА СМЕТКА' } as Rc,
     ownerK: 'За сопственикот', ownerT: 'Знаете што се случува, и кога не сте таму',
     ownerP: 'Од дома, од одмор, од телефон: кој е внатре, колку е наплатено, која смена има разлика и кому му истекува членарината. Секоја вечер дневен извештај за цела рецепција, спореден со Z-извештајот од фискалната каса.',
     ticks: ['Смените се бројат слепо, секоја посебно', 'Чесниот рецепционер има доказ дека е чесен', 'Известување за секое сторно и разлика'],
@@ -118,9 +121,9 @@ const T = {
     canvas: 'Телефон на член со QR код за влез во теретана',
   },
   en: {
-    nav: [["Apps", "aplikacii"], ["Fiscal printer", "fiskalna"], ["Getting started", "pocetok"], ["Offer", "ponuda"], ["FAQ", "prasanja"]] as [string, string][], contact: 'Contact', home: 'Roster, home',
-    kicker: "iomys · Skopje", h1a: "Gym software", h1b: "with fiscal printing.",
-    lead: "Members, QR check-ins, lockers, payments and fiscal receipts in one place. It runs on the computers and phones you already have.",
+    nav: [["Apps", "aplikacii"], ["Payments", "fiskalna"], ["Getting started", "pocetok"], ["Offer", "ponuda"], ["FAQ", "prasanja"]] as [string, string][], contact: 'Contact', home: 'Roster, home',
+    kicker: "iomys", h1a: "Gym software", h1b: "with autopay built in.",
+    lead: "Members, QR check-ins, lockers, autopay and sales tax in one place. It runs on the computers and phones you already have.",
     cta: 'Book a free meeting', copied: 'Copied',
     sheet: { t: 'Free meeting', p: 'The first month is free. Swipe up.', pDown: 'Swipe down to close.', open: 'Open contact', close: 'Close contact' },
     form: { name: 'Full name', gym: 'Gym and city', reply: 'Email or phone for our reply', msg: 'Message', msgPh: 'E.g. we have about 200 members and want to see how QR check-in works.', send: 'Send', sending: 'Sending…', ok: 'Thank you! Your message arrived, we will reply within one working day.', err: 'The message was not sent. Write to us directly at', or: 'or write to us at', subject: 'Roster: new message from the website' },
@@ -128,11 +131,12 @@ const T = {
     midT: "Want to see it in your gym?",
     appsK: "Two apps", appsT: "One for your members, one for your team",
     apps: [{"h": "For members", "p": "Opened from the QR code on the poster, no app store needed.", "img": "p-member", "alt": "The member app with a QR code for check-in", "ticks": ["Check-in with a QR code that changes and works for one scan", "Membership, locker, visits and how busy the gym is", "A reminder before the membership runs out"]}, {"h": "For staff and management", "p": "On the front-desk computer and, if you like, on a phone as an app.", "img": "d-dashboard", "alt": "The overview for the front desk and the owner", "ticks": ["Everyone signs in with their own password and permissions: owner, manager, front desk", "Scanning, memberships, lockers, sales and shifts", "The owner sees everything from their phone, from anywhere"]}] as AppCard[],
-    fis: {"k": "Fiscal printer", "alt": "Paying with a phone on a card terminal at the front desk", "t": "Take payment on a phone, the receipt prints at the front desk", "p": "Roster works with the Synergy PF500, PF550 and PF700 fiscal printers. The printer connects by USB to one computer at the front desk. When you take payment for a membership or a product on any phone or computer, the fiscal receipt prints there on its own, with no typing it into the register twice.", "flow": [["Phone or computer", "Payment for a membership or product"], ["Roster", "The receipt waits its turn"], ["Front desk", "The printer prints it"]], "ticks": ["If that computer is off, receipts wait and print as soon as Roster is opened", "Works in Chrome or Edge on the front-desk computer", "Every evening the daily report checks the Z report against the payments", "Another printer? Tell us which one and we’ll check"]} as Fis | null,
+    fis: {"k": "Payments", "alt": "Paying by card on a terminal at the front desk", "t": "Autopay, sales tax and receipts", "p": "Members can pay their membership automatically by card, through your own Stripe account: the money goes straight to you and Roster takes no fee. At the front desk Roster adds the sales tax you set, separately for goods and memberships, and prints a clear receipt. A sales tax report shows what to file.", "flow": [["Member app", "Starts autopay with a card on Stripe’s page"], ["Stripe", "Charges the card on schedule"], ["Roster", "Extends the membership and records the payment"]], "ticks": ["Members update their card or cancel autopay in one tap", "A declined card shows up at the front desk when the member checks in", "Sales tax set separately for goods and for memberships", "Refunds instead of storno, each one logged with a name and time"], "note": "No fiscal printer in the US: receipts print on any ordinary receipt printer."} as Fis | null,
+    rc: { img: 'p-shop-en', name: 'CENTRAL GYM', city: 'Austin, TX', head: 'RECEIPT', rows: [['Water 16.9 oz  2 × 1.50', '3.00'], ['Protein bar', '2.50'], ['Pre-workout 10.6 oz', '29.90'], ['Sales tax 8.25%', '2.92']], total: 'TOTAL', totalN: '$38.32', pay: 'Card', payN: '38.32', foot: 'Thank you!', foot2: 'RECEIPT' } as Rc,
     ownerK: 'For the owner', ownerT: 'Know what happens, even when you’re not there',
-    ownerP: 'From home, on holiday, on your phone: who is inside, what was taken, which shift is short and whose membership is ending. Every evening a daily report for the whole front desk, checked against the fiscal register’s Z report.',
+    ownerP: 'From home, on holiday, on your phone: who is inside, what was taken, which shift is short and whose membership is ending. Every evening a daily report for the whole front desk.',
     ticks: ['Shifts are counted blind, each on its own', 'An honest receptionist has proof of it', 'An alert for every storno and difference'],
-    scr: { inside: 'In the gym now', paid: 'Taken today', diff: 'Shift difference', paidN: '18,400', diffN: '−200', cur: 'MKD', locker: 'Locker', manual: 'manual', note: 'Sample view with made-up names.', aria: 'Sample view of the owner’s screen',
+    scr: { inside: 'In the gym now', paid: 'Taken today', diff: 'Shift difference', paidN: '1,840', diffN: '−20', cur: 'USD', locker: 'Locker', manual: 'manual', note: 'Sample view with made-up names.', aria: 'Sample view of the owner’s screen',
       rows: [['Ana Petrovska', 'QR', '07:12', '14'], ['Marko Ilievski', 'QR', '07:18', '3'], ['Elena Stojanova', 'FitKit', '07:25', '22'], ['Igor Trajkov', 'm', '07:31', '']] },
     featT: 'Everything the front desk does every day',
     features: [
@@ -140,11 +144,11 @@ const T = {
       ["Nobody trains for free", "The QR code works for one scan, and a screenshot doesn’t work. Every manual check-in is logged with name and time."],
       ["The till adds up", "Each shift is counted on its own, without the receptionist knowing what should be there. Mistakes are fixed with a storno, never deleted."],
       ["Lockers and keys", "A locker is assigned at check-in, in the men’s or women’s changing room. You see which key wasn’t returned."],
-      ["Sales and stock", "Water, supplements, gear: the bill, the fiscal receipt and the stock in one go, with a warning when something runs low."],
+      ["Sales and stock", "Water, supplements, gear: the bill, the sales tax, the receipt and the stock in one go, with a warning when something runs low."],
       ["Group classes", "Timetable and booking in the member app. At no extra cost: tell us and we switch them on when you need them."],
       ["Your logo", "Your gym’s name and logo on every screen, for members and at the front desk."],
-      ['FitKit and partners', 'FitKit guests are checked in with one click. A monthly report by date and name, to check against their statement.'],
-      ['Company invoices', 'Memberships paid by a company, with an invoice, due date and a reminder for unpaid ones.'],
+      ['Partner platforms', 'Guests from pass platforms are checked in with one click. A monthly report by date and name, to check against their statement.'],
+      ['Autopay', 'Memberships renew by card on their own, through your Stripe account. Declined cards show up at the front desk.'],
       ['Freezing', 'A membership can be frozen when a member is ill or travelling, and the paid days are not lost.'],
       ['All your data in Excel', 'One click, whenever you like: members, payments, visits, shifts. The data is yours.'],
       ['Macedonian and English', 'For the front desk and for members, light and dark, on computer, tablet and phone.'],
@@ -192,23 +196,23 @@ const T = {
     clientsP: 'From Zagreb to Split. We built the Pulse Fitness and noLMTS websites, included in the price. Click and have a look.',
     clients: [['Pulse Fitness', 'Zagreb', 'https://pulse-fitness-zg.onrender.com', 'With us now'], ['noLMTS', 'Zagreb', 'https://nolmts-zg.onrender.com', 'Starts in December'], ['Auron Fitness', 'Split', 'https://auron-fitness.hr/', 'Joining soon']] as [string, string, string, string][],
     priceN: '1', offerK: 'Free trial', offerT: 'One month free, no commitment', per: 'month free',
-    offerP: 'Use Roster in your gym for a whole month, with real members. No card needed and no commitment: if it is not for you, you simply don’t continue. If you stay, you pay by the size of your gym, from 1,490 MKD a month.',
-    tiers: [['Start', 'up to 150 members', '1,490 MKD'], ['Standard', 'up to 500 members', '2,490 MKD'], ['Chain', 'several branches', 'by agreement']],
+    offerP: 'Use Roster in your gym for a whole month, with real members. No card needed and no commitment: if it is not for you, you simply don’t continue. If you stay, you pay by the size of your gym, from $49 a month.',
+    tiers: [['Start', 'up to 150 members', '$49'], ['Standard', 'up to 500 members', '$89'], ['Chain', 'several branches', 'by agreement']],
     lk: {"k": "Lockers and keys", "t": "Keys at the front desk or on the lockers: your choice", "p": "Roster assigns a free locker on entry, in the men’s or women’s changing room, and remembers which member had which locker when. You choose in Settings how keys work.", "ticks": ["At the front desk: staff hand out the key and take it back, and Roster shows which keys were not returned", "On the lockers: the key stays on the locker, the member takes it and leaves it there when going", "Change it in Settings whenever you like"], "alt": "Lockers with keys in the locks"},
     kio: {"k": "Kiosk mode", "t": "Members check themselves in", "p": "Put a tablet at the entrance and members scan the QR code from their phone. Roster checks the membership, records the visit and gives a locker. The front desk is free for other things.", "ticks": ["Works on any tablet or phone with a camera", "A clear message: welcome, expired or frozen membership", "Leaving kiosk mode needs a password"], "alt": "A member scans the QR code from a phone on a tablet running Roster in kiosk mode"},
     cls: {"k": "Group classes", "t": "Timetable and booking in the app", "p": "Members see the timetable, book a place and cancel from their phone. You see who is coming and how many places are left. At no extra cost: tell us and we switch them on when you need them.", "ticks": ["A set number of places per session", "Cancel up to a set time before the class", "The front desk sees who has booked"], "alt": ["A group workout with a sandbag", "A group kettlebell workout"]},
     addon: 'Group classes with booking are included in the price. Tell us and we switch them on when you need them.',
     offerS: 'Monthly prices. No long contract: stop whenever you like. Pay yearly: 10 months for 12.',
-    inclK: 'In every plan:', incl: [['A business website for your gym', ''], ['Member of the Quarter T-shirts', ''], ['Training and support from us', ''], ['Membership payments in the app', 'coming soon']],
+    inclK: 'In every plan:', incl: [['A business website for your gym', ''], ['Member of the Quarter T-shirts', ''], ['Training and support from us', ''], ['Autopay by card in the app, through your Stripe', '']],
     faqT: 'Questions owners ask',
     faq: [
-      ['Do I need to buy a scanner or special hardware?', 'No. Roster runs on the phones and computers you already have: the front desk scans the QR code with the phone or laptop camera. If you want it faster later, a USB reader costs about 4,500 MKD, and a screen for members at the entrance is an ordinary tablet. Your choice, not a requirement.'],
+      ['Do I need to buy a scanner or special hardware?', 'No. Roster runs on the phones and computers you already have: the front desk scans the QR code with the phone or laptop camera. If you want it faster later, a USB reader costs about $70, and a screen for members at the entrance is an ordinary tablet. Your choice, not a requirement.'],
       ['What is the business website I get?', 'A modern website for your gym: prices, opening hours, location and contact, in Macedonian and English, made for phones. We build it, and it is included in the monthly price at no extra cost.'],
-      ['Can members pay their membership in the app?', 'Coming soon. If you want it, a member will be able to renew with a card right in the app, and you will see the payment at once. It is your choice: anyone who prefers can keep paying at the front desk.'],
+      ['Can members pay their membership in the app?', 'Yes. With your own Stripe account connected, a member starts autopay by card in the app and the membership renews on its own. The money goes straight to your Stripe account; Roster takes no fee. Anyone who prefers can keep paying at the front desk.'],
       ['What if the internet goes down?', 'The front desk keeps working. Everything is kept on the tablet and sent on its own when the internet is back.'],
       ['What about members without a smartphone?', 'The front desk checks them in by name in five seconds. Every manual check-in is logged: who did it and when.'],
-      ['Does Roster issue fiscal receipts?', 'Yes. Connect your fiscal printer and the receipt prints straight from Roster, from a computer or a phone. The daily report then checks the Z report against the payments.'],
-      ['Does it work with FitKit?', 'Yes. The visit is confirmed in the FitKit app as before, recorded in Roster with one click, and counted in the monthly report.'],
+      ['Do I need a fiscal printer or a POS system?', 'No. The US has no fiscal receipts: Roster adds the sales tax you set and prints an ordinary receipt on any receipt printer, from a computer or a phone. A sales tax report by period shows what to file. Your accountant confirms the rates.'],
+      ['Does it work with pass platforms?', 'Yes. A guest from a pass platform is confirmed in their app as before, recorded in Roster with one click, and counted in the monthly report.'],
       ['How safe are the data and the app?', 'We build security in from day one, not as an afterthought. Everything travels over an encrypted connection (HTTPS), and the database runs at a professional provider, encrypted. Each gym sees only its own members: the server checks this on every request, not the app on the phone. The front desk sees only what it needs for the job; revenue and settings are for the owner and manager. Passwords are stored encrypted, so nobody can read them, not even us. A member’s QR code changes every 30 seconds and works for one scan, and signing in from a new phone has to be approved by the front desk. Every storno, manual check-in and written-off debt is logged with a name and time. Before every new version we run more than 400 automated security checks.'],
       ['What if Roster stops working?', 'You can download your data to Excel at any time. The terms promise at least 3 months’ written notice, and paid time is refunded.'],
       ['How long does it take to start?', 'One day. Setup and members in the evening, training in the morning, and the gym runs on Roster.'],
@@ -219,9 +223,9 @@ const T = {
     canvas: 'A member’s phone with a QR code for the gym entrance',
   },
   hr: {
-    nav: [["Aplikacije", "aplikacii"], ["Početak", "pocetok"], ["Ponuda", "ponuda"], ["Pitanja", "prasanja"]] as [string, string][], contact: 'Kontakt', home: 'Roster, početna',
-    kicker: "iomys", h1a: "Softver za teretane", h1b: "jednostavan za recepciju.",
-    lead: "Članovi, QR ulazi, ormarići, uplate i smjene na jednom mjestu. Radi na računalima i mobitelima koje već imate.",
+    nav: [["Aplikacije", "aplikacii"], ["Fiskalizacija", "fiskalna"], ["Početak", "pocetok"], ["Ponuda", "ponuda"], ["Pitanja", "prasanja"]] as [string, string][], contact: 'Kontakt', home: 'Roster, početna',
+    kicker: "iomys", h1a: "Softver za teretane", h1b: "s fiskalizacijom.",
+    lead: "Članovi, QR ulazi, ormarići, uplate, smjene i fiskalni računi na jednom mjestu. Radi na računalima i mobitelima koje već imate.",
     cta: 'Dogovorite besplatni sastanak', copied: 'Kopirano',
     sheet: { t: 'Besplatni sastanak', p: 'Prvi mjesec je besplatan. Povucite gore.', pDown: 'Povucite dolje za zatvaranje.', open: 'Otvori kontakt', close: 'Zatvori kontakt' },
     form: { name: 'Ime i prezime', gym: 'Teretana i grad', reply: 'Email ili telefon za odgovor', msg: 'Poruka', msgPh: 'Npr. imamo oko 200 članova i želimo vidjeti kako radi QR ulaz.', send: 'Pošalji', sending: 'Šaljem…', ok: 'Hvala! Poruka je stigla, javit ćemo vam se u roku od jednog radnog dana.', err: 'Poruka nije poslana. Pišite nam izravno na', or: 'ili nam pišite na', subject: 'Roster: nova poruka s web stranice' },
@@ -229,7 +233,8 @@ const T = {
     midT: "Želite li ga vidjeti u svojoj teretani?",
     appsK: "Dvije aplikacije", appsT: "Jedna za članove, jedna za vaš tim",
     apps: [{"h": "Za članove", "p": "Otvara se preko QR koda s plakata, bez trgovine aplikacija.", "img": "p-member", "alt": "Aplikacija za članove s QR kodom za ulaz", "ticks": ["Ulaz QR kodom koji se mijenja i vrijedi za jedno skeniranje", "Članarina, ormarić, dolasci i koliko je teretana puna", "Podsjetnik prije isteka članarine"]}, {"h": "Za zaposlenike i upravu", "p": "Na računalu na recepciji, a po želji i na mobitelu, kao aplikacija.", "img": "d-dashboard", "alt": "Pregled za recepciju i vlasnika", "ticks": ["Svatko se prijavljuje svojom lozinkom i ovlastima: vlasnik, menadžer, recepcija", "Skeniranje, članarine, ormarići, prodaja i smjene", "Vlasnik vidi sve sa svog mobitela, s bilo kojeg mjesta"]}] as AppCard[],
-    fis: null as Fis | null,
+    fis: {"k": "Fiskalizacija", "alt": "Plaćanje karticom na POS terminalu na recepciji", "t": "Fiskalni račun bez fiskalne blagajne", "p": "Roster fiskalizira svaki račun u gotovini ili karticom izravno kod Porezne uprave i dobiva JIR. Naplatite članarinu ili proizvod s bilo kojeg mobitela ili računala, a račun se sam ispiše na običnom termalnom pisaču na recepciji, sa ZKI, JIR i QR kodom.", "flow": [["Mobitel ili računalo", "Naplata članarine ili proizvoda"], ["Porezna uprava", "Roster šalje račun i dobiva JIR"], ["Recepcija", "Pisač ispisuje račun s QR kodom"]], "ticks": ["Bez interneta račun dobiva ZKI odmah, a Roster ga sam pošalje kasnije", "Storno i promjena gotovina ↔ kartica jednim klikom", "Član vidi svoje račune s QR kodom u aplikaciji", "Vaš postojeći FINA certifikat, a svaki zaposlenik sa svojim OIB-om"], "note": "Novo: fiskalizacija kreće s prvim teretanama u probnoj fazi."} as Fis | null,
+    rc: { img: 'p-shop-hr', name: 'TERETANA CENTAR', city: 'Split · OIB 12345678903', head: 'RAČUN 128/TER1/1', rows: [['Voda 0,5 l  2 × 1,50', '3,00'], ['Proteinska pločica', '2,50'], ['Pre-workout 300 g', '29,90']], total: 'UKUPNO', totalN: '35,40 EUR', pay: 'Kartica (K)', payN: '35,40', foot: 'PDV 25%: 7,08 · ZKI · JIR', foot2: 'FISKALIZIRANO' } as Rc,
     ownerK: 'Za vlasnika', ownerT: 'Znajte što se događa, i kad niste tamo',
     ownerP: 'Od kuće, s godišnjeg, s mobitela: tko je unutra, koliko je naplaćeno, kojoj smjeni fali i kome ističe članarina. Svaku večer dnevni izvještaj za cijelu recepciju.',
     ticks: ['Smjene se broje naslijepo, svaka zasebno', 'Pošten recepcionar ima dokaz za to', 'Upozorenje za svaki storno i razliku'],
@@ -241,11 +246,11 @@ const T = {
       ["Nitko ne trenira besplatno", "QR kod vrijedi za jedno skeniranje, a snimka zaslona ne radi. Svaki ručni ulaz bilježi se s imenom i vremenom."],
       ["Blagajna se slaže", "Svaka smjena broji se zasebno, a da recepcionar ne zna koliko bi trebalo biti. Greške se ispravljaju stornom, nikad brisanjem."],
       ["Ormarići i ključevi", "Ormarić se dodjeljuje pri ulazu, u muškoj ili ženskoj svlačionici. Vidite koji ključ nije vraćen."],
-      ["Prodaja i zaliha", "Voda, suplementi, oprema: račun i zaliha odjednom, s upozorenjem kad nešto ponestaje."],
+      ["Prodaja i zaliha", "Voda, suplementi, oprema: fiskalni račun i zaliha odjednom, s upozorenjem kad nešto ponestaje."],
       ["Grupni treninzi", "Raspored i rezervacija u aplikaciji za članove. Bez doplate: javite nam i uključujemo ih kad vam zatrebaju."],
       ["Vaš logo", "Ime i logo vaše teretane na svakom zaslonu, kod članova i na recepciji."],
       ['FitKit i partneri', 'FitKit gosti ulaze jednim klikom. Mjesečni izvještaj po datumu i imenu, za usporedbu s njihovim obračunom.'],
-      ['Računi za tvrtke', 'Članarine koje plaća tvrtka, s računom, rokom plaćanja i podsjetnikom za neplaćene.'],
+      ['Fiskalizacija', 'Svaki račun dobiva JIR od Porezne uprave, a ispisuje se na običnom pisaču na recepciji, i s mobitela.'],
       ['Zamrzavanje', 'Članarina se može zamrznuti kad je član bolestan ili na putu, a plaćeni dani se ne gube.'],
       ['Svi podaci u Excelu', 'Jednim klikom, kad god želite: članovi, uplate, dolasci, smjene. Podaci su vaši.'],
       ['Makedonski i engleski', 'Za recepciju i za članove, svijetla i tamna tema, na računalu, tabletu i mobitelu.'],
@@ -293,14 +298,14 @@ const T = {
     clientsP: 'Od Zagreba do Splita. Izradili smo web stranice za Pulse Fitness i noLMTS, uključeno u cijenu. Kliknite i pogledajte.',
     clients: [['Pulse Fitness', 'Zagreb', 'https://pulse-fitness-zg.onrender.com', 'Već s nama'], ['noLMTS', 'Zagreb', 'https://nolmts-zg.onrender.com', 'Počinje u prosincu'], ['Auron Fitness', 'Split', 'https://auron-fitness.hr/', 'Uskoro s nama']] as [string, string, string, string][],
     priceN: '1', offerK: 'Besplatna proba', offerT: 'Mjesec dana besplatno, bez obveze', per: 'mjesec besplatno',
-    offerP: 'Koristite Roster u svojoj teretani cijeli mjesec, s pravim članovima. Bez kartice i bez obveze: ako vam ne odgovara, jednostavno ne nastavljate. Ako ostanete, plaćate prema broju članova, od 24 € mjesečno.',
-    tiers: [['Start', 'do 150 članova', '24 €'], ['Standard', 'do 500 članova', '40 €'], ['Lanac', 'više poslovnica', 'po dogovoru']],
+    offerP: 'Koristite Roster u svojoj teretani cijeli mjesec, s pravim članovima. Bez kartice i bez obveze: ako vam ne odgovara, jednostavno ne nastavljate. Ako ostanete, plaćate prema broju članova, od 39 € mjesečno, s uključenom fiskalizacijom.',
+    tiers: [['Start', 'do 150 članova', '39 €'], ['Standard', 'do 500 članova', '59 €'], ['Lanac', 'više poslovnica', 'po dogovoru']],
     lk: {"k": "Ormarići i ključevi", "t": "Ključ na recepciji ili na ormariću: vi birate", "p": "Roster sam dodjeljuje slobodan ormarić pri ulazu, u muškoj ili ženskoj svlačionici, i pamti koji je član kada imao koji ormarić. Kako rade ključevi, birate u postavkama.", "ticks": ["Na recepciji: recepcija daje i prima ključ, a Roster pokazuje koji ključ nije vraćen", "Na ormarićima: ključ stoji na ormariću, član ga uzme i ostavi ondje kad odlazi", "Mijenja se u postavkama, kad god želite"], "alt": "Ormarići s ključevima u bravama"},
     kio: {"k": "Način kiosk", "t": "Članovi se sami prijavljuju", "p": "Stavite tablet na ulaz, a član skenira QR kod s mobitela. Roster provjerava vrijedi li članarina, bilježi ulaz i dodjeljuje ormarić. Recepcija je slobodna za druge poslove.", "ticks": ["Radi na svakom tabletu ili mobitelu s kamerom", "Jasna poruka: dobrodošli, istekla ili zamrznuta članarina", "Izlaz iz kioska samo lozinkom"], "alt": "Član skenira QR kod s mobitela na tabletu s Rosterom u načinu kiosk"},
     cls: {"k": "Grupni treninzi", "t": "Raspored i rezervacije u aplikaciji", "p": "Članovi vide raspored, rezerviraju mjesto i otkazuju s mobitela. Vi vidite tko dolazi i koliko je mjesta ostalo. Bez doplate: javite nam i uključujemo ih kad vam zatrebaju.", "ticks": ["Ograničen broj mjesta po terminu", "Otkazivanje do određenog vremena prije treninga", "Recepcija vidi popis prijavljenih"], "alt": ["Grupni trening s vrećom", "Grupni trening s girjama"]},
     addon: 'Grupni treninzi s rezervacijom uključeni su u cijenu. Javite nam i uključujemo ih kad vam zatrebaju.',
     offerS: 'Mjesečne cijene. Bez dugog ugovora: prestanite kad god želite. Godišnje plaćanje: 10 mjeseci za 12.',
-    inclK: 'U svakom paketu:', incl: [['Poslovna web stranica za vašu teretanu', ''], ['Majice za člana tromjesečja', ''], ['Obuka i podrška od nas', ''], ['Plaćanje članarine u aplikaciji', 'uskoro']],
+    inclK: 'U svakom paketu:', incl: [['Fiskalizacija računa, bez fiskalne blagajne', ''], ['Poslovna web stranica za vašu teretanu', ''], ['Majice za člana tromjesečja', ''], ['Obuka i podrška od nas', ''], ['Plaćanje članarine u aplikaciji', 'uskoro']],
     faqT: 'Pitanja koja vlasnici postavljaju',
     faq: [
       ['Trebam li kupiti skener ili posebnu opremu?', 'Ne. Roster radi na mobitelima i računalima koje već imate: recepcija skenira QR kod kamerom mobitela ili laptopa. Ako kasnije želite brže, USB čitač košta oko 70 €, a zaslon za članove na ulazu je običan tablet. Vaš izbor, ne obveza.'],
@@ -308,7 +313,9 @@ const T = {
       ['Mogu li članovi platiti članarinu u aplikaciji?', 'Uskoro. Ako želite, član će moći produžiti članarinu karticom izravno u aplikaciji, a vi ćete uplatu vidjeti odmah. Vaš je izbor: tko želi, može i dalje plaćati na recepciji.'],
       ['Što ako padne internet?', 'Recepcija radi dalje. Sve se čuva na tabletu i šalje samo kad se internet vrati.'],
       ['Što s članovima bez pametnog telefona?', 'Recepcija ih upisuje po imenu za pet sekundi. Svaki ručni ulaz se bilježi: tko ga je napravio i kada.'],
-      ['Izdaje li Roster fiskalne račune?', 'Ne. Račune i dalje izdajete svojim sustavom za fiskalizaciju, kao i dosad. Roster zamjenjuje bilježnicu: vodi članove, uplate, dolaske i smjene na jednom mjestu.'],
+      ['Izdaje li Roster fiskalne račune?', 'Da. Svaki račun u gotovini ili karticom Roster šalje Poreznoj upravi i dobiva JIR, bez fiskalne blagajne. Račun se ispisuje na običnom termalnom pisaču na recepciji, a član ga vidi i u aplikaciji s QR kodom. Fiskalizacija kreće s prvim teretanama u probnoj fazi.'],
+      ['Trebam li novi certifikat?', 'Ne. Koristite FINA certifikat za fiskalizaciju koji već imate za sadašnji program. Učitate ga u Postavkama i Roster potpisuje račune u ime vaše tvrtke. Oznaku poslovnog prostora i naplatnog uređaja dogovaramo zajedno s vašim knjigovođom.'],
+      ['Što ako nema interneta kod naplate?', 'Račun se izdaje odmah, sa zaštitnim kodom (ZKI), a Roster ga sam pošalje Poreznoj upravi čim se veza vrati.'],
       ['Radi li s FitKitom?', 'Da. Dolazak se potvrđuje u FitKit aplikaciji kao i dosad, bilježi se u Rosteru jednim klikom i ulazi u mjesečni izvještaj.'],
       ['Koliko su sigurni podaci i aplikacija?', 'Sigurnost gradimo od prvog dana, ne dodajemo je naknadno. Sve ide preko šifrirane veze (HTTPS), a baza je kod profesionalnog pružatelja i šifrirana je. Svaka teretana vidi samo svoje članove: to provjerava poslužitelj pri svakom zahtjevu, ne aplikacija na mobitelu. Recepcija vidi samo ono što joj treba za posao, a prihode i postavke vidi samo vlasnik, odnosno menadžer. Lozinke se čuvaju šifrirane, pa ih nitko ne može pročitati, ni mi. QR kod člana mijenja se svakih 30 sekundi i vrijedi za jedno skeniranje, a prijavu s novog mobitela mora odobriti recepcija. Svaki storno, ručni ulaz i otpisani dug bilježi se s imenom i vremenom. Prije svake nove verzije pokrećemo više od 400 automatskih sigurnosnih provjera.'],
       ['Što ako Roster prestane s radom?', 'Svoje podatke možete preuzeti u Excel bilo kada. Uvjeti jamče najmanje 3 mjeseca pisane obavijesti, a plaćeno vrijeme se vraća.'],
@@ -673,8 +680,9 @@ export default function App() {
                 <h2 className="title">{t.fis.t}</h2>
                 <p>{t.fis.p}</p>
                 <ul className="ticks">{t.fis.ticks.map((y) => <li key={y}>{y}</li>)}</ul>
+                {t.fis.note && <p className="fis-note">{t.fis.note}</p>}
               </Reveal>
-              <Reveal delay={150} className="fis-visual"><FisVisual /></Reveal>
+              <Reveal delay={150} className="fis-visual"><FisVisual rc={t.rc} /></Reveal>
             </div>
             <Reveal><img className="fis-photo" src="/photos/pos1.webp" alt={t.fis.alt} width={1600} height={895} loading="lazy" decoding="async" /></Reveal>
             <Reveal><ol className="fis-flow">{t.fis.flow.map(([h, d], i) => <li key={h}><span className="fnum">{i + 1}</span><span><b>{h}</b><span>{d}</span></span></li>)}</ol></Reveal>
@@ -926,24 +934,24 @@ function Gallery({ t }: { t: Dict }) {
 /** What is new: group classes (included), front-desk sales and the gym's own logo. Each row: the words,
  *  a photo with the phone screen over it and, for the first two, the screen at the front desk. */
 // A real sale screen from Roster and the receipt it would print: the same items (2 waters, a protein bar, a pre-workout).
-function FisVisual() {
-  const rows: [string, string][] = [['Вода 0,5 л  2 × 40', '80,00'], ['Протеинско чоколатце', '120,00'], ['Pre-workout 300 г', '1.690,00']]
+function FisVisual({ rc }: { rc: Rc }) {
+  const n = rc.rows.length, y0 = 104, step = 22, line = y0 + n * step - 8
   return (
     <div className="fis-stage">
-      <img className="fis-phone" src="/shots/p-shop.webp" alt="" width={540} height={1169} loading="lazy" decoding="async" />
-      <svg className="fis-receipt" viewBox="0 0 220 300" aria-hidden="true">
-        <path d="M0 0h220v288l-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12L0 288z" fill="#fff" />
+      <img className="fis-phone" src={`/shots/${rc.img}.webp`} alt="" width={540} height={1169} loading="lazy" decoding="async" />
+      <svg className="fis-receipt" viewBox={`0 0 220 ${line + 138}`} aria-hidden="true">
+        <path d={`M0 0h220v${line + 126}l-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12L0 ${line + 126}z`} fill="#fff" />
         <g fontFamily="ui-monospace, Menlo, Consolas, monospace" fill="#222" fontSize="10.5">
-          <text x="110" y="30" textAnchor="middle" fontWeight="700" fontSize="12">ТЕРЕТАНА ЦЕНТАР</text>
-          <text x="110" y="46" textAnchor="middle" fill="#666">Скопје</text>
-          <text x="110" y="70" textAnchor="middle" fontWeight="700">ФИСКАЛНА СМЕТКА</text>
+          <text x="110" y="30" textAnchor="middle" fontWeight="700" fontSize="12">{rc.name}</text>
+          <text x="110" y="46" textAnchor="middle" fill="#666">{rc.city}</text>
+          <text x="110" y="70" textAnchor="middle" fontWeight="700">{rc.head}</text>
           <path d="M16 82h188" stroke="#bbb" strokeDasharray="3 3" />
-          {rows.map(([a, b], i) => <g key={a}><text x="16" y={104 + i * 22}>{a}</text><text x="204" y={104 + i * 22} textAnchor="end">{b}</text></g>)}
-          <path d="M16 162h188" stroke="#bbb" strokeDasharray="3 3" />
-          <text x="16" y="186" fontWeight="700" fontSize="12.5">ВКУПНО</text><text x="204" y="186" textAnchor="end" fontWeight="700" fontSize="12.5">1.890,00</text>
-          <text x="16" y="208" fill="#666">Готовина</text><text x="204" y="208" textAnchor="end" fill="#666">1.890,00</text>
-          <text x="110" y="240" textAnchor="middle" fill="#666">ДДВ вклучен</text>
-          <text x="110" y="262" textAnchor="middle" fontWeight="700" letterSpacing="2">ФИСКАЛНА СМЕТКА</text>
+          {rc.rows.map(([a, b], i) => <g key={a}><text x="16" y={y0 + i * step}>{a}</text><text x="204" y={y0 + i * step} textAnchor="end">{b}</text></g>)}
+          <path d={`M16 ${line}h188`} stroke="#bbb" strokeDasharray="3 3" />
+          <text x="16" y={line + 24} fontWeight="700" fontSize="12.5">{rc.total}</text><text x="204" y={line + 24} textAnchor="end" fontWeight="700" fontSize="12.5">{rc.totalN}</text>
+          <text x="16" y={line + 46} fill="#666">{rc.pay}</text><text x="204" y={line + 46} textAnchor="end" fill="#666">{rc.payN}</text>
+          <text x="110" y={line + 78} textAnchor="middle" fill="#666">{rc.foot}</text>
+          <text x="110" y={line + 100} textAnchor="middle" fontWeight="700" letterSpacing="2">{rc.foot2}</text>
         </g>
       </svg>
     </div>
