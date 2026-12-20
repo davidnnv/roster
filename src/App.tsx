@@ -19,6 +19,7 @@ type Rc = { img: string; name: string; city: string; head: string; rows: [string
 
 const T = {
   mk: {
+    sx: '', perMo: 'месечно',
     nav: [["Апликации", "aplikacii"], ["Фискална каса", "fiskalna"], ["Почеток", "pocetok"], ["Понуда", "ponuda"], ["Прашања", "prasanja"]] as [string, string][], contact: 'Контакт', home: 'Roster, почеток',
     kicker: "iomys · Скопје", h1a: "Софтвер за теретани", h1b: "со фискална каса.",
     lead: "Членови, QR влез, ормари, наплата и фискални сметки на едно место. Работи на компјутерите и телефоните што веќе ги имате.",
@@ -121,6 +122,7 @@ const T = {
     canvas: 'Телефон на член со QR код за влез во теретана',
   },
   en: {
+    sx: '-en', perMo: '/ month',
     nav: [["Apps", "aplikacii"], ["Payments", "fiskalna"], ["Getting started", "pocetok"], ["Offer", "ponuda"], ["FAQ", "prasanja"]] as [string, string][], contact: 'Contact', home: 'Roster, home',
     kicker: "iomys", h1a: "Gym software", h1b: "with autopay built in.",
     lead: "Members, QR check-ins, lockers, autopay and sales tax in one place. It runs on the computers and phones you already have.",
@@ -168,7 +170,7 @@ const T = {
       ['d-lockers', 'Lockers', 'Men’s lockers in blue, women’s in pink. Roster hands out a free locker and remembers who kept the key.'],
       ['d-member', 'Members', 'A member card: visits, payments, freezing and renewing in one click.'],
       ['d-audit', 'Oversight', 'Cash per staff member, open shifts and every event with a name and time.'],
-      ['d-revenue', 'Revenue', 'Revenue this month and last, by cash, card and invoice, with partner visits apart.'],
+      ['d-revenue', 'Revenue', 'Revenue this month and last, and the sales tax report by month or quarter, ready for filing.'],
     ] as [string, string, string][],
     phonesT: 'The member app',
     phones: [
@@ -223,6 +225,7 @@ const T = {
     canvas: 'A member’s phone with a QR code for the gym entrance',
   },
   hr: {
+    sx: '-hr', perMo: 'mjesečno',
     nav: [["Aplikacije", "aplikacii"], ["Fiskalizacija", "fiskalna"], ["Početak", "pocetok"], ["Ponuda", "ponuda"], ["Pitanja", "prasanja"]] as [string, string][], contact: 'Kontakt', home: 'Roster, početna',
     kicker: "iomys", h1a: "Softver za teretane", h1b: "s fiskalizacijom.",
     lead: "Članovi, QR ulazi, ormarići, uplate, smjene i fiskalni računi na jednom mjestu. Radi na računalima i mobitelima koje već imate.",
@@ -270,7 +273,7 @@ const T = {
       ['d-lockers', 'Ormarići', 'Muški ormarići plavi, ženski rozi. Roster dodjeljuje slobodan ormarić i pamti tko je zadržao ključ.'],
       ['d-member', 'Članovi', 'Kartica člana: dolasci, uplate, zamrzavanje i produženje jednim klikom.'],
       ['d-audit', 'Nadzor', 'Gotovina po zaposleniku, otvorene smjene i svaki događaj s imenom i vremenom.'],
-      ['d-revenue', 'Prihodi', 'Prihod ovaj i prošli mjesec, po gotovini, kartici i računu, s partnerskim dolascima zasebno.'],
+      ['d-revenue', 'Prihodi', 'Prihod ovaj i prošli mjesec, po gotovini i kartici, s partnerskim dolascima zasebno.'],
     ] as [string, string, string][],
     phonesT: 'Aplikacija za članove',
     phones: [
@@ -638,7 +641,7 @@ export default function App() {
             {t.apps.map((x, i) => (
               <Reveal key={x.h} delay={i * 120}>
                 <div className="app-card">
-                  <div className={'app-shot ' + (i ? 'desk' : 'phone')}><img src={`/shots/${x.img}.webp`} alt={x.alt} width={SHOT[x.img][0]} height={SHOT[x.img][1]} loading="lazy" decoding="async" /></div>
+                  <div className={'app-shot ' + (i ? 'desk' : 'phone')}><img src={`/shots/${x.img}${t.sx}.webp`} alt={x.alt} width={SHOT[x.img][0]} height={SHOT[x.img][1]} loading="lazy" decoding="async" /></div>
                   <h3>{x.h}</h3>
                   <p>{x.p}</p>
                   <ul className="ticks">{x.ticks.map((y) => <li key={y}>{y}</li>)}</ul>
@@ -721,7 +724,7 @@ export default function App() {
             <Reveal delay={150} className="cls-photos">
               <img src="/photos/cls1.webp" alt={t.cls.alt[0]} width={1100} height={866} loading="lazy" decoding="async" />
               <img src="/photos/cls2.webp" alt={t.cls.alt[1]} width={900} height={1493} loading="lazy" decoding="async" />
-              <img className="cls-phone" src="/shots/p-classes.webp" alt="" width={540} height={1169} loading="lazy" decoding="async" />
+              <img className="cls-phone" src={`/shots/p-classes${t.sx}.webp`} alt="" width={540} height={1169} loading="lazy" decoding="async" />
             </Reveal>
           </div>
         </section>
@@ -812,7 +815,7 @@ export default function App() {
               <p className="price">{t.priceN} <span>{t.per}</span></p>
               <p>{t.offerP}</p>
             </div>
-            <div className="tiers">{t.tiers.map(([h, w, pr]) => <div key={h}><h3>{h}</h3><p>{w}</p><b>{pr}</b></div>)}</div>
+            <div className="tiers">{t.tiers.map(([h, w, pr], i) => <div key={h} className={i === 1 ? 'tier hot' : 'tier'}><h3>{h}</h3><p>{w}</p><span className="tier-price"><b>{pr}</b>{/\d/.test(pr) && <small>{t.perMo}</small>}</span></div>)}</div>
             <p className="addon"><span aria-hidden="true">+</span> {t.addon}</p>
             <ul className="incl" aria-label={t.inclK}><li className="incl-k">{t.inclK}</li>{t.incl.map(([h, tag]) => <li key={h} className="incl-i"><span aria-hidden="true">✓</span><span>{h}{tag && <> <em>{tag}</em></>}</span></li>)}</ul>
             <p className="small">{t.offerS}</p>
@@ -911,17 +914,17 @@ function Gallery({ t }: { t: Dict }) {
       </div>
       <figure className="browser">
         <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>roster.iomys.workers.dev</span></div>
-        <a href={`/shots/${id}.webp`} target="_blank" rel="noopener"><img key={id} src={`/shots/${id}.webp`} alt={`${label}: ${cap}`} width={1600} height={1000} /></a>
+        <a href={`/shots/${id}${t.sx}.webp`} target="_blank" rel="noopener"><img key={id} src={`/shots/${id}${t.sx}.webp`} alt={`${label}: ${cap}`} width={1600} height={1000} /></a>
         <figcaption><b>{label}</b> {cap}</figcaption>
       </figure>
       {/* preload the other screens so switching is instant */}
-      <div hidden>{t.shots.map(([k]) => k !== id && <link key={k} rel="prefetch" href={`/shots/${k}.webp`} />)}</div>
+      <div hidden>{t.shots.map(([k]) => k !== id && <link key={k} rel="prefetch" href={`/shots/${k}${t.sx}.webp`} />)}</div>
       <h3 className="gal-phones-t">{t.phonesT}</h3>
       <div className="phones">
         {t.phones.map(([k, l, c], n) => (
           <Reveal key={k} delay={n * 90}>
             <figure className="phone">
-              <img src={`/shots/${k}.webp`} alt={`${l}: ${c}`} width={540} height={1169} loading="lazy" />
+              <img src={`/shots/${k}${t.sx}.webp`} alt={`${l}: ${c}`} width={540} height={1169} loading="lazy" />
               <figcaption><b>{l}</b><span>{c}</span></figcaption>
             </figure>
           </Reveal>
