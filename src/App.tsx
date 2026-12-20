@@ -707,6 +707,7 @@ export default function App() {
             <Reveal delay={150} className="cls-photos">
               <img src="/photos/cls1.webp" alt={t.cls.alt[0]} width={1100} height={866} loading="lazy" decoding="async" />
               <img src="/photos/cls2.webp" alt={t.cls.alt[1]} width={900} height={1493} loading="lazy" decoding="async" />
+              <img className="cls-phone" src="/shots/p-classes.webp" alt="" width={540} height={1169} loading="lazy" decoding="async" />
             </Reveal>
           </div>
         </section>
