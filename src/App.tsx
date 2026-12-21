@@ -97,9 +97,9 @@ const T = {
     ],
     trustT: 'Вашите податоци се ваши',
     trust: [['Извоз во секое време', 'Сите податоци во еден Excel-фајл, со едно копче, без да прашувате никого.'], ['Писмена гаранција', 'Ако Roster некогаш престане: известување најмалку 3 месеци однапред, а платеното се враќа.'], ['Одвоено и заштитено', 'Секоја теретана ги гледа само своите податоци. Шифрите се чуваат шифрирани.']],
-    clientsK: 'Веќе со Roster', clientsT: 'Првите теретани го избраа Roster',
-    clientsP: 'Од Загреб до Сплит. Сајтовите на Pulse Fitness и noLMTS ги направивме ние, вклучени во цената. Кликнете и видете.',
-    clients: [['Pulse Fitness', 'Загреб', 'https://pulse-fitness-zg.onrender.com', 'Веќе со нас'], ['noLMTS', 'Загреб', 'https://nolmts-zg.onrender.com', 'Почнува во декември'], ['Auron Fitness', 'Сплит', 'https://auron-fitness.hr/', 'Наскоро со нас']] as [string, string, string, string][],
+    clientsK: 'Нашите клиенти', clientsT: 'Некои од нашите клиенти за кои креиравме веб-сајтови', clientsGo: 'Погледнете го сајтот',
+    clientsP: 'Сајт за вашата теретана е вклучен во секој пакет на Roster. Кликнете и видете.',
+    clients: [['Pulse Fitness', '', 'https://pulse-fitness-zg.onrender.com', ''], ['noLMTS', '', 'https://nolmts-zg.onrender.com', ''], ['Auron Fitness', '', 'https://auron-fitness.hr/', '']] as [string, string, string, string][],
     priceN: '1', offerK: 'Бесплатен пробен период', offerT: 'Еден месец бесплатно, без обврска', per: 'месец бесплатно',
     offerP: 'Цел месец го користите Roster во вашата теретана, со вистински членови. Не ви треба картичка и немате обврска: ако не ви одговара, едноставно не продолжувате. Ако продолжите, плаќате според бројот на членови, од 1.490 ден. месечно.',
     tiers: [['Старт', 'до 150 членови', '1.490 ден.'], ['Стандард', 'до 500 членови', '2.490 ден.'], ['Ланец', 'повеќе подружници', 'по договор']],
@@ -206,9 +206,9 @@ const T = {
     ],
     trustT: 'Your data is yours',
     trust: [['Export any time', 'All your data in one Excel file, one click, without asking anyone.'], ['A written guarantee', 'If Roster ever stops: at least 3 months’ notice, and paid time is refunded.'], ['Separate and protected', 'Each gym sees only its own data. Passwords are stored encrypted.']],
-    clientsK: 'Already on Roster', clientsT: 'The first gyms chose Roster',
-    clientsP: 'From Zagreb to Split. We built the Pulse Fitness and noLMTS websites, included in the price. Click and have a look.',
-    clients: [['Pulse Fitness', 'Zagreb', 'https://pulse-fitness-zg.onrender.com', 'With us now'], ['noLMTS', 'Zagreb', 'https://nolmts-zg.onrender.com', 'Starts in December'], ['Auron Fitness', 'Split', 'https://auron-fitness.hr/', 'Joining soon']] as [string, string, string, string][],
+    clientsK: 'Our clients', clientsT: 'Some of our clients we built websites for', clientsGo: 'View the website',
+    clientsP: 'A website for your gym comes with every Roster package. Click and have a look.',
+    clients: [['Pulse Fitness', '', 'https://pulse-fitness-zg.onrender.com', ''], ['noLMTS', '', 'https://nolmts-zg.onrender.com', ''], ['Auron Fitness', '', 'https://auron-fitness.hr/', '']] as [string, string, string, string][],
     priceN: '1', offerK: 'Free trial', offerT: 'One month free, no commitment', per: 'month free',
     offerP: 'Use Roster in your gym for a whole month, with real members. No card needed and no commitment: if it is not for you, you simply don’t continue. If you stay, you pay by the size of your gym, from $49 a month.',
     tiers: [['Start', 'up to 150 members', '$49'], ['Standard', 'up to 500 members', '$89'], ['Chain', 'several branches', 'by agreement']],
@@ -315,9 +315,9 @@ const T = {
     ],
     trustT: 'Vaši podaci su vaši',
     trust: [['Izvoz bilo kada', 'Svi vaši podaci u jednoj Excel datoteci, jednim klikom, bez pitanja ikoga.'], ['Pisano jamstvo', 'Ako Roster ikad prestane s radom: najmanje 3 mjeseca unaprijed obavijest, a plaćeno vrijeme se vraća.'], ['Odvojeno i zaštićeno', 'Svaka teretana vidi samo svoje podatke. Lozinke se čuvaju šifrirane.']],
-    clientsK: 'Već na Rosteru', clientsT: 'Prve teretane odabrale su Roster',
-    clientsP: 'Od Zagreba do Splita. Izradili smo web stranice za Pulse Fitness i noLMTS, uključeno u cijenu. Kliknite i pogledajte.',
-    clients: [['Pulse Fitness', 'Zagreb', 'https://pulse-fitness-zg.onrender.com', 'Već s nama'], ['noLMTS', 'Zagreb', 'https://nolmts-zg.onrender.com', 'Počinje u prosincu'], ['Auron Fitness', 'Split', 'https://auron-fitness.hr/', 'Uskoro s nama']] as [string, string, string, string][],
+    clientsK: 'Naši klijenti', clientsT: 'Neki od naših klijenata za koje smo izradili web stranice', clientsGo: 'Pogledajte web stranicu',
+    clientsP: 'Web stranica za vašu teretanu dolazi uz svaki Roster paket. Kliknite i pogledajte.',
+    clients: [['Pulse Fitness', '', 'https://pulse-fitness-zg.onrender.com', ''], ['noLMTS', '', 'https://nolmts-zg.onrender.com', ''], ['Auron Fitness', '', 'https://auron-fitness.hr/', '']] as [string, string, string, string][],
     priceN: '1', offerK: 'Besplatna proba', offerT: 'Mjesec dana besplatno, bez obveze', per: 'mjesec besplatno',
     offerP: 'Koristite Roster u svojoj teretani cijeli mjesec, s pravim članovima. Bez kartice i bez obveze: ako vam ne odgovara, jednostavno ne nastavljate. Ako ostanete, plaćate prema broju članova, od 39 € mjesečno, s uključenom fiskalizacijom.',
     tiers: [['Start', 'do 150 članova', '39 €'], ['Standard', 'do 500 članova', '59 €'], ['Lanac', 'više poslovnica', 'po dogovoru']],
@@ -795,7 +795,7 @@ export default function App() {
             <p className="muted cl-sub">{t.clientsP}</p>
           </Reveal>
           <div className="cl-grid">
-            {t.clients.map(([name, city, url, state], n) => (
+            {t.clients.map(([name, , url], n) => (
               <Reveal key={name} delay={n * 100}>
                 <a className={'cl-card ' + ['pf', 'nl', 'au'][n]} href={url} target="_blank" rel="noopener">
                   <span className="cl-mark" aria-hidden="true">{n === 2
@@ -803,7 +803,7 @@ export default function App() {
                     : n
                     ? <svg viewBox="0 0 46 34" fill="none" stroke="#e9e2ff" strokeWidth="2.6" strokeLinecap="round"><path d="M2 3h28a14 14 0 0 1 0 28H14" /><path d="M9 9h21a8 8 0 0 1 0 16H18" /><path d="M22 15h8a2 2 0 0 1 0 4h-6" /></svg>
                     : <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#ff2e4d" /><path d="M7 27h9l3-8 5 15 5-20 4 13h8" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinejoin="round" strokeLinecap="round" /></svg>}</span>
-                  <span className="cl-txt"><b>{name}</b><span>{city} · {state}</span></span>
+                  <span className="cl-txt"><b>{name}</b><span>{t.clientsGo}</span></span>
                   <span className="cl-go" aria-hidden="true">↗</span>
                 </a>
               </Reveal>
