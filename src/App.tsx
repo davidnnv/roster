@@ -1,4 +1,5 @@
 // roster.mk: the site a gym owner opens after the meeting. Everything here is true today; no made-up clients or numbers.
+import { PAGES } from '../seo.config'
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { haptic, project, reducedMotion, rubberband, Spring, Tracker } from './spring'
 
@@ -588,18 +589,28 @@ function Toggles({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang; s
   )
 }
 
+const langPath = (l: Lang) => (l === 'mk' ? '/' : `/${l}/`)
+
 export default function App() {
+  // each language has its own address: / Macedonian, /hr/ Croatian, /en/ English (see seo.config.ts)
   const [lang, setLangS] = useState<Lang>(() => {
-    // ?lang=hr in a link wins, then the visitor's earlier choice, then a Croatian browser, then Macedonian
     const ok = (v: string | null) => (LANGS.some((l) => l[0] === v) ? (v as Lang) : null)
-    const q = ok(new URLSearchParams(location.search).get('lang'))
-    if (q) { store.set('roster.site.lang', q); return q }
-    return ok(store.get('roster.site.lang')) ?? (/^(hr|bs)\b/i.test(navigator.language) ? 'hr' : 'mk')
+    const fromPath = location.pathname.match(/^\/(hr|en)(\/|$)/)?.[1] as Lang | undefined
+    if (fromPath) { store.set('roster.site.lang', fromPath); return fromPath }
+    // an old link with ?lang=, the visitor's earlier choice, or a Croatian browser: move to that language's address
+    const want = ok(new URLSearchParams(location.search).get('lang')) ?? ok(store.get('roster.site.lang')) ?? (/^(hr|bs)\b/i.test(navigator.language) ? 'hr' : 'mk')
+    if (want !== 'mk') history.replaceState(null, '', langPath(want) + location.hash)
+    else if (location.search.includes('lang=')) history.replaceState(null, '', '/' + location.hash)
+    return want
   })
   const [theme, setThemeS] = useState<Theme>(() => (store.get('roster.site.theme') as Theme) ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
-  const setLang = (l: Lang) => { setLangS(l); store.set('roster.site.lang', l) }
+  const setLang = (l: Lang) => { setLangS(l); store.set('roster.site.lang', l); history.pushState(null, '', langPath(l) + location.hash) }
+  useEffect(() => {
+    const back = () => { const m = location.pathname.match(/^\/(hr|en)(\/|$)/)?.[1] as Lang | undefined; setLangS(m ?? 'mk') }
+    addEventListener('popstate', back); return () => removeEventListener('popstate', back)
+  }, [])
   const setTheme = (x: Theme) => { setThemeS(x); store.set('roster.site.theme', x) }
-  useEffect(() => { document.documentElement.lang = lang; document.title = { mk: 'Roster: софтвер за теретани', en: 'Roster: gym software', hr: 'Roster: softver za teretane' }[lang] }, [lang])
+  useEffect(() => { document.documentElement.lang = lang; document.title = PAGES[lang].title; document.querySelector('meta[name=description]')?.setAttribute('content', PAGES[lang].desc) }, [lang])
   useEffect(() => { document.documentElement.dataset.theme = theme; document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#111315' : '#F3F4F1') }, [theme])
   const t = T[lang]
   const [scrolled, setScrolled] = useState(false)

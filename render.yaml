@@ -4,6 +4,14 @@ services:
     runtime: static
     buildCommand: npm install && npm run build
     staticPublishPath: ./dist
+    # each language has its own address: /hr/ and /en/ (also without the last slash)
+    routes:
+      - type: redirect
+        source: /hr
+        destination: /hr/
+      - type: redirect
+        source: /en
+        destination: /en/
     headers:
       - path: /*
         name: X-Content-Type-Options
