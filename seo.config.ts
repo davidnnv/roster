@@ -2,7 +2,7 @@
 //   /     Macedonian      /hr/   Croatian      /en/   English
 // `npm run build` writes /hr/index.html and /en/index.html with their own title, description and language,
 // plus links between the three (hreflang), sitemap.xml and robots.txt.
-export const SITE = 'https://roster-mk.onrender.com'
+export const SITE = 'https://roster.iomys.mk'
 
 export const PAGES = {
   mk: {
