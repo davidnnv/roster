@@ -969,7 +969,7 @@ function Gallery({ t }: { t: Dict }) {
         {t.shots.map(([k, l], n) => <button key={k} role="tab" aria-selected={n === i} className={n === i ? 'on' : ''} onPointerDown={() => setI(n)} onClick={() => setI(n)}>{l}</button>)}
       </div>
       <figure className="browser">
-        <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>roster.iomys.workers.dev</span></div>
+        <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>rosterapp.iomys.mk</span></div>
         <a href={`/shots/${id}${t.sx}.webp`} target="_blank" rel="noopener"><img key={id} src={`/shots/${id}${t.sx}.webp`} alt={`${label}: ${cap}`} width={1600} height={1000} loading="lazy" decoding="async" /></a>
         <figcaption><b>{label}</b> {cap}</figcaption>
       </figure>
