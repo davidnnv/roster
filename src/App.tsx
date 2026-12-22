@@ -4,6 +4,8 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type Reac
 import { haptic, project, reducedMotion, rubberband, Spring, Tracker } from './spring'
 
 const Hero3D = lazy(() => import('./Hero3D'))
+// phones get a still picture of the 3D hero: three.js costs a phone seconds of work and battery for a picture
+const SMALL = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 820px), (pointer: coarse) and (max-width: 1100px)').matches
 
 const EMAIL = 'iomysagency@gmail.com'
 const FORM_URL = 'https://formsubmit.co/ajax/' + EMAIL
@@ -125,7 +127,7 @@ const T = {
     ],
     endT: 'Да почнеме?', endP: 'Еден час заедно и вашата теретана е во Roster. Првиот месец не плаќате ништо.', city: 'iomys, Скопје',
     foot: '© 2026 iomys · Скопје · Направено во Македонија', theme: ['Светла тема', 'Темна тема'], lang: 'English',
-    phone: { hello: 'Добредојде,', member: 'Ана Петровска', once: 'Важи за едно скенирање', active: 'Членарина активна', until: 'до 31.12 · серија 12 недели' },
+    phone: { hello: 'Pulse Fitness', member: 'Ана Петровска', once: 'Важи за едно скенирање', active: 'Членарина активна', until: 'до 31.12 · серија 12 недели' },
     canvas: 'Телефон на член со QR код за влез во теретана',
   },
   en: {
@@ -234,7 +236,7 @@ const T = {
     ],
     endT: 'Shall we start?', endP: 'One hour together and your gym is on Roster. You pay nothing for the first month.', city: 'iomys, Skopje',
     foot: '© 2026 iomys · Skopje · Made in North Macedonia', theme: ['Light theme', 'Dark theme'], lang: 'Македонски',
-    phone: { hello: 'Welcome,', member: 'Ana Petrovska', once: 'Valid for one scan', active: 'Membership active', until: 'until 31.12 · 12-week streak' },
+    phone: { hello: 'Pulse Fitness', member: 'Ana Petrovska', once: 'Valid for one scan', active: 'Membership active', until: 'until 31.12 · 12-week streak' },
     canvas: 'A member’s phone with a QR code for the gym entrance',
   },
   hr: {
@@ -345,7 +347,7 @@ const T = {
     ],
     endT: 'Krenemo?', endP: 'Jedan sat zajedno i vaša teretana je na Rosteru. Prvi mjesec ne plaćate ništa.', city: 'iomys, Skopje',
     foot: '© 2026 iomys · Skopje · Izrađeno u Sjevernoj Makedoniji', theme: ['Svijetla tema', 'Tamna tema'], lang: 'Jezik',
-    phone: { hello: 'Dobro došli,', member: 'Ana Petrovska', once: 'Vrijedi za jedno skeniranje', active: 'Članarina aktivna', until: 'do 31.12 · niz od 12 tjedana' },
+    phone: { hello: 'Pulse Fitness', member: 'Ana Petrovska', once: 'Vrijedi za jedno skeniranje', active: 'Članarina aktivna', until: 'do 31.12 · niz od 12 tjedana' },
     canvas: 'Mobitel člana s QR kodom za ulaz u teretanu',
   },
 }
@@ -660,7 +662,9 @@ export default function App() {
             <ul className="hero-facts">{t.facts.map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ul>
           </div>
           <div className="hero-3d">
-            <Suspense fallback={<div className="hero-canvas" />}><Hero3D t={t} /></Suspense>
+            {SMALL
+              ? <img className="hero-poster" src={`/hero${t.sx}.webp`} alt={t.canvas} width={700} height={880} fetchPriority="high" decoding="async" />
+              : <Suspense fallback={<div className="hero-canvas" />}><Hero3D t={t} /></Suspense>}
           </div>
         </section>
 
@@ -670,7 +674,7 @@ export default function App() {
             {t.apps.map((x, i) => (
               <Reveal key={x.h} delay={i * 120}>
                 <div className="app-card">
-                  <div className={'app-shot ' + (i ? 'desk' : 'phone')}><img src={`/shots/${x.img}${t.sx}.webp`} alt={x.alt} width={SHOT[x.img][0]} height={SHOT[x.img][1]} loading="lazy" decoding="async" /></div>
+                  <div className={'app-shot ' + (i ? 'desk' : 'phone')}><img src={`/shots/${x.img}${t.sx}.webp`} {...(i ? { srcSet: `/shots/${x.img}${t.sx}-800.webp 800w, /shots/${x.img}${t.sx}.webp 1600w`, sizes: '(max-width: 820px) 92vw, 50vw' } : {})} alt={x.alt} width={SHOT[x.img][0]} height={SHOT[x.img][1]} loading="lazy" decoding="async" /></div>
                   <h3>{x.h}</h3>
                   <p>{x.p}</p>
                   <ul className="ticks">{x.ticks.map((y) => <li key={y}>{y}</li>)}</ul>
@@ -682,7 +686,7 @@ export default function App() {
 
         <section className="band kio">
           <div className="kio-grid">
-            <Reveal className="kio-photo"><img src="/photos/kiosk.webp" alt={t.kio.alt} width={1600} height={1067} loading="lazy" decoding="async" /></Reveal>
+            <Reveal className="kio-photo"><img src="/photos/kiosk.webp" srcSet="/photos/kiosk-800.webp 800w, /photos/kiosk.webp 1600w" sizes="(max-width: 820px) 92vw, 50vw" alt={t.kio.alt} width={1600} height={1067} loading="lazy" decoding="async" /></Reveal>
             <Reveal delay={150} className="kio-copy">
               <p className="kicker">{t.kio.k}</p>
               <h2 className="title">{t.kio.t}</h2>
@@ -700,7 +704,7 @@ export default function App() {
               <p>{t.lk.p}</p>
               <ul className="ticks">{t.lk.ticks.map((y) => <li key={y}>{y}</li>)}</ul>
             </Reveal>
-            <Reveal delay={150} className="kio-photo"><img src="/photos/lockers.webp" alt={t.lk.alt} width={1400} height={935} loading="lazy" decoding="async" /></Reveal>
+            <Reveal delay={150} className="kio-photo"><img src="/photos/lockers.webp" srcSet="/photos/lockers-800.webp 800w, /photos/lockers.webp 1400w" sizes="(max-width: 820px) 92vw, 50vw" alt={t.lk.alt} width={1400} height={935} loading="lazy" decoding="async" /></Reveal>
           </div>
         </section>
 
@@ -716,7 +720,7 @@ export default function App() {
               </Reveal>
               <Reveal delay={150} className="fis-visual"><FisVisual rc={t.rc} /></Reveal>
             </div>
-            <Reveal><img className="fis-photo" src="/photos/pos1.webp" alt={t.fis.alt} width={1600} height={895} loading="lazy" decoding="async" /></Reveal>
+            <Reveal><img className="fis-photo" src="/photos/pos1.webp" srcSet="/photos/pos1-800.webp 800w, /photos/pos1.webp 1600w" sizes="(max-width: 820px) 92vw, 50vw" alt={t.fis.alt} width={1600} height={895} loading="lazy" decoding="async" /></Reveal>
             <Reveal><ol className="fis-flow">{t.fis.flow.map(([h, d], i) => <li key={h}><span className="fnum">{i + 1}</span><span><b>{h}</b><span>{d}</span></span></li>)}</ol></Reveal>
           </section>
         )}
@@ -751,7 +755,7 @@ export default function App() {
               <ul className="ticks">{t.cls.ticks.map((y) => <li key={y}>{y}</li>)}</ul>
             </Reveal>
             <Reveal delay={150} className="cls-photos">
-              <img src="/photos/cls1.webp" alt={t.cls.alt[0]} width={1100} height={866} loading="lazy" decoding="async" />
+              <img src="/photos/cls1.webp" srcSet="/photos/cls1-800.webp 800w, /photos/cls1.webp 1100w" sizes="(max-width: 820px) 92vw, 50vw" alt={t.cls.alt[0]} width={1100} height={866} loading="lazy" decoding="async" />
               <img src="/photos/cls2.webp" alt={t.cls.alt[1]} width={900} height={1493} loading="lazy" decoding="async" />
               <img className="cls-phone" src={`/shots/p-classes${t.sx}.webp`} alt="" width={540} height={1169} loading="lazy" decoding="async" />
             </Reveal>
@@ -942,6 +946,13 @@ function Gallery({ t }: { t: Dict }) {
   const [i, setI] = useState(0)
   // the orange pill slides from the old tab to the new one, so the eye follows the change
   const tabs = useRef<HTMLDivElement>(null)
+  // fetch the other screens only once the gallery is near, so they never slow the first view
+  const [warm, setWarm] = useState(false)
+  useEffect(() => {
+    const el = tabs.current; if (!el || warm) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setWarm(true); io.disconnect() } }, { rootMargin: '600px 0px' })
+    io.observe(el); return () => io.disconnect()
+  }, [warm])
   const [pill, setPill] = useState<React.CSSProperties>({ opacity: 0 })
   useLayoutEffect(() => {
     const place = () => {
@@ -964,11 +975,11 @@ function Gallery({ t }: { t: Dict }) {
       </div>
       <figure className="browser">
         <div className="browser-bar" aria-hidden="true"><i /><i /><i /><span>roster.iomys.workers.dev</span></div>
-        <a href={`/shots/${id}${t.sx}.webp`} target="_blank" rel="noopener"><img key={id} src={`/shots/${id}${t.sx}.webp`} alt={`${label}: ${cap}`} width={1600} height={1000} /></a>
+        <a href={`/shots/${id}${t.sx}.webp`} target="_blank" rel="noopener"><img key={id} src={`/shots/${id}${t.sx}.webp`} alt={`${label}: ${cap}`} width={1600} height={1000} loading="lazy" decoding="async" /></a>
         <figcaption><b>{label}</b> {cap}</figcaption>
       </figure>
       {/* preload the other screens so switching is instant */}
-      <div hidden>{t.shots.map(([k]) => k !== id && <link key={k} rel="prefetch" href={`/shots/${k}${t.sx}.webp`} />)}</div>
+      <div hidden>{warm && t.shots.map(([k]) => k !== id && <link key={k} rel="prefetch" href={`/shots/${k}${t.sx}.webp`} />)}</div>
       <h3 className="gal-phones-t">{t.phonesT}</h3>
       <div className="phones">
         {t.phones.map(([k, l, c], n) => (

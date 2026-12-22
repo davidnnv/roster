@@ -1,6 +1,6 @@
 // The hero picture: a member's phone with their single-use QR code, a dumbbell circling it,
 // all in three.js through React Three Fiber. Follows the pointer, turns a little with the scroll.
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, type ThreeElements } from '@react-three/fiber'
 import { ContactShadows, Float, RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
@@ -178,10 +178,23 @@ function Sparks() {
 }
 
 export default function Hero3D({ t }: { t: Dict }) {
+  // draw only while the hero is on screen and the tab is visible; otherwise the GPU and CPU rest
+  const box = useRef<HTMLDivElement>(null)
+  const [live, setLive] = useState(true)
+  useEffect(() => {
+    const el = box.current; if (!el) return
+    let seen = true
+    const upd = () => setLive(seen && document.visibilityState === 'visible')
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; upd() })
+    io.observe(el); document.addEventListener('visibilitychange', upd)
+    return () => { io.disconnect(); document.removeEventListener('visibilitychange', upd) }
+  }, [])
   return (
-    <Canvas className="hero-canvas" dpr={[1, 2]} camera={{ position: [0, 0, 7.2], fov: 38 }} gl={{ antialias: true, alpha: true }}
-      frameloop={reduced ? 'demand' : 'always'} aria-label={t.canvas}>
-      <Scene ph={t.phone} />
-    </Canvas>
+    <div ref={box} className="hero-canvas">
+      <Canvas className="hero-canvas" dpr={[1, 1.5]} camera={{ position: [0, 0, 7.2], fov: 38 }} gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
+        frameloop={reduced || !live ? 'demand' : 'always'} aria-label={t.canvas}>
+        <Scene ph={t.phone} />
+      </Canvas>
+    </div>
   )
 }

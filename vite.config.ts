@@ -22,6 +22,7 @@ function languagePages(): Plugin {
         const P = PAGES[l]
         let html = base
           .replace(/<html lang="[^"]*">/, `<html lang="${l}">`)
+          .replace('href="/hero.webp"', `href="/hero${P.path === '/' ? '' : '-' + l}.webp"`)
           .replace(/<title>[^<]*<\/title>/, `<title>${esc(P.title)}</title>`)
           .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(P.desc)}">`)
           .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(P.title)}">`)
