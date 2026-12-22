@@ -1,11 +1,8 @@
 // roster.mk: the site a gym owner opens after the meeting. Everything here is true today; no made-up clients or numbers.
 import { PAGES } from '../seo.config'
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { haptic, project, reducedMotion, rubberband, Spring, Tracker } from './spring'
 
-const Hero3D = lazy(() => import('./Hero3D'))
-// phones get a still picture of the 3D hero: three.js costs a phone seconds of work and battery for a picture
-const SMALL = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 820px), (pointer: coarse) and (max-width: 1100px)').matches
 
 const EMAIL = 'iomysagency@gmail.com'
 const FORM_URL = 'https://formsubmit.co/ajax/' + EMAIL
@@ -128,7 +125,7 @@ const T = {
     endT: 'Да почнеме?', endP: 'Еден час заедно и вашата теретана е во Roster. Првиот месец не плаќате ништо.', city: 'iomys, Скопје',
     foot: '© 2026 iomys · Скопје · Направено во Македонија', theme: ['Светла тема', 'Темна тема'], lang: 'English',
     phone: { hello: 'Pulse Fitness', member: 'Ана Петровска', once: 'Важи за едно скенирање', active: 'Членарина активна', until: 'до 31.12 · серија 12 недели' },
-    canvas: 'Телефон на член со QR код за влез во теретана',
+    canvas: 'Телефонот на членот се прислонува на читачот, QR-кодот се чита и влезот е одобрен',
   },
   en: {
     sx: '-en', perMo: '/ month',
@@ -237,7 +234,7 @@ const T = {
     endT: 'Shall we start?', endP: 'One hour together and your gym is on Roster. You pay nothing for the first month.', city: 'iomys, Skopje',
     foot: '© 2026 iomys · Skopje · Made in North Macedonia', theme: ['Light theme', 'Dark theme'], lang: 'Македонски',
     phone: { hello: 'Pulse Fitness', member: 'Ana Petrovska', once: 'Valid for one scan', active: 'Membership active', until: 'until 31.12 · 12-week streak' },
-    canvas: 'A member’s phone with a QR code for the gym entrance',
+    canvas: 'A member’s phone rests on the reader, the QR code is read and the entry is approved',
   },
   hr: {
     sx: '-hr', perMo: 'mjesečno',
@@ -348,7 +345,7 @@ const T = {
     endT: 'Krenemo?', endP: 'Jedan sat zajedno i vaša teretana je na Rosteru. Prvi mjesec ne plaćate ništa.', city: 'iomys, Skopje',
     foot: '© 2026 iomys · Skopje · Izrađeno u Sjevernoj Makedoniji', theme: ['Svijetla tema', 'Tamna tema'], lang: 'Jezik',
     phone: { hello: 'Pulse Fitness', member: 'Ana Petrovska', once: 'Vrijedi za jedno skeniranje', active: 'Članarina aktivna', until: 'do 31.12 · niz od 12 tjedana' },
-    canvas: 'Mobitel člana s QR kodom za ulaz u teretanu',
+    canvas: 'Mobitel člana prislanja se na čitač, QR kod se očita i ulaz je odobren',
   },
 }
 export type Dict = typeof T.mk
@@ -662,9 +659,7 @@ export default function App() {
             <ul className="hero-facts">{t.facts.map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ul>
           </div>
           <div className="hero-3d">
-            {SMALL
-              ? <img className="hero-poster" src={`/hero${t.sx}.webp`} alt={t.canvas} width={700} height={880} fetchPriority="high" decoding="async" />
-              : <Suspense fallback={<div className="hero-canvas" />}><Hero3D t={t} /></Suspense>}
+            <HeroVideo t={t} theme={theme} />
           </div>
         </section>
 
@@ -1018,6 +1013,20 @@ function FisVisual({ rc }: { rc: Rc }) {
           <text x="110" y={line + 100} textAnchor="middle" fontWeight="700" letterSpacing="2">{rc.foot2}</text>
         </g>
       </svg>
+    </div>
+  )
+}
+
+/** The hero: a member's phone settles into the QR reader at the door, is read and let in. A short looping video,
+ *  one per language and theme; with reduced motion only its first frame is shown. */
+function HeroVideo({ t, theme }: { t: Dict; theme: Theme }) {
+  const base = `/scan-${theme}${t.sx}`
+  const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  return (
+    <div className="hero-video" role="img" aria-label={t.canvas}>
+      {still
+        ? <img src={`${base}.webp`} alt="" width={760} height={1000} fetchPriority="high" />
+        : <video key={base} src={`${base}.mp4`} poster={`${base}.webp`} width={760} height={1000} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />}
     </div>
   )
 }

@@ -545,4 +545,8 @@ a { color: inherit; }
   .wall-stack .wm-fire { padding: 2px 6px; font-size: 11px; }
   .wall-stack .wm-cap { margin: 0 8px 8px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
-.hero-poster { width: 100%; height: 100%; object-fit: contain; display: block; }
+.hero-video { width: 100%; height: 100%; display: grid; place-items: center; }
+/* the video's own background is the page colour; soft edges hide the seam against the hero's glow */
+.hero-video video, .hero-video img { height: 100%; width: auto; max-width: 100%; aspect-ratio: 760 / 1000; object-fit: contain; display: block;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 10%, #000 96%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 10%, #000 96%, transparent); mask-composite: intersect; }
