@@ -1,4 +1,5 @@
 // roster.mk: the site a gym owner opens after the meeting. Everything here is true today; no made-up clients or numbers.
+import { SEO_PAGES } from '../seo-pages'
 import { PAGES } from '../seo.config'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { haptic, project, reducedMotion, rubberband, Spring, Tracker } from './spring'
@@ -894,7 +895,9 @@ export default function App() {
       </main>
 
       <Sheet t={t} />
-      <footer className="foot"><Logo size={26} /><span>{t.foot}</span></footer>
+      <footer className="foot"><Logo size={26} />
+        {lang === 'mk' && <nav className="foot-links" aria-label="Повеќе за Roster">{SEO_PAGES.map((p) => <a key={p.path} href={p.path}>{p.h1}</a>)}</nav>}
+        <span>{t.foot}</span></footer>
     </>
   )
 }

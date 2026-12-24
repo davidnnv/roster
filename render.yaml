@@ -4,7 +4,7 @@ services:
     runtime: static
     buildCommand: npm install && npm run build
     staticPublishPath: ./dist
-    # each language has its own address: /hr/ and /en/ (also without the last slash)
+    # each language and each page of its own has its own address (also without the last slash)
     routes:
       - type: redirect
         source: /hr
@@ -12,6 +12,18 @@ services:
       - type: redirect
         source: /en
         destination: /en/
+      - type: redirect
+        source: /fiskalna-kasa-za-teretana
+        destination: /fiskalna-kasa-za-teretana/
+      - type: redirect
+        source: /qr-vlez-za-teretana
+        destination: /qr-vlez-za-teretana/
+      - type: redirect
+        source: /programa-za-teretana
+        destination: /programa-za-teretana/
+      - type: redirect
+        source: /ceni
+        destination: /ceni/
     headers:
       - path: /*
         name: X-Content-Type-Options
