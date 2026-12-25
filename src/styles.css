@@ -95,6 +95,7 @@ a { color: inherit; }
 /* owner screen */
 .owner-grid, .award-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
 .owner-copy p { color: var(--fg2); }
+.owner-photo { display: block; width: 100%; height: clamp(240px, 38vw, 520px); object-fit: cover; object-position: 70% 52%; margin-top: 48px; border-radius: 28px; }
 .ticks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
 .ticks li { padding-left: 34px; position: relative; }
 .ticks li::before { content: ''; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 6px; background: var(--or); clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 20%, 86% 6%, 38% 72%); }
