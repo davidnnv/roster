@@ -98,7 +98,7 @@ const T = {
     ],
     trustT: 'Вашите податоци се ваши',
     trust: [['Извоз во секое време', 'Сите податоци во еден Excel-фајл, со едно копче, без да прашувате никого.'], ['Писмена гаранција', 'Ако Roster некогаш престане: известување најмалку 3 месеци однапред, а платеното се враќа.'], ['Одвоено и заштитено', 'Секоја теретана ги гледа само своите податоци. Шифрите се чуваат шифрирани.']],
-    clientsK: 'Нашите клиенти', clientsT: 'Некои од нашите клиенти за кои креиравме веб-сајтови', clientsGo: 'Погледнете го сајтот',
+    clientsK: 'Нашите клиенти', clientsT: 'Некои од нашите клиенти', clientsGo: 'Погледнете го сајтот',
     clientsP: 'Сајт за вашата теретана е вклучен во секој пакет на Roster. Кликнете и видете.',
     clients: [['Pulse Fitness', '', 'https://pulse-fitness-zg.onrender.com', ''], ['noLMTS', '', 'https://nolmts-zg.onrender.com', ''], ['Auron Fitness', '', 'https://auron-fitness.hr/', '']] as [string, string, string, string][],
     priceN: '1', offerK: 'Бесплатен пробен период', offerT: 'Еден месец бесплатно, без обврска', per: 'месец бесплатно',
@@ -208,7 +208,7 @@ const T = {
     ],
     trustT: 'Your data is yours',
     trust: [['Export any time', 'All your data in one Excel file, one click, without asking anyone.'], ['A written guarantee', 'If Roster ever stops: at least 3 months’ notice, and paid time is refunded.'], ['Separate and protected', 'Each gym sees only its own data. Passwords are stored encrypted.']],
-    clientsK: 'Our clients', clientsT: 'Some of our clients we built websites for', clientsGo: 'View the website',
+    clientsK: 'Our clients', clientsT: 'Some of our clients', clientsGo: 'View the website',
     clientsP: 'A website for your gym comes with every Roster package. Click and have a look.',
     clients: [['Pulse Fitness', '', 'https://pulse-fitness-zg.onrender.com', ''], ['noLMTS', '', 'https://nolmts-zg.onrender.com', ''], ['Auron Fitness', '', 'https://auron-fitness.hr/', '']] as [string, string, string, string][],
     priceN: '1', offerK: 'Free trial', offerT: 'One month free, no commitment', per: 'month free',
@@ -318,7 +318,7 @@ const T = {
     ],
     trustT: 'Vaši podaci su vaši',
     trust: [['Izvoz bilo kada', 'Svi vaši podaci u jednoj Excel datoteci, jednim klikom, bez pitanja ikoga.'], ['Pisano jamstvo', 'Ako Roster ikad prestane s radom: najmanje 3 mjeseca unaprijed obavijest, a plaćeno vrijeme se vraća.'], ['Odvojeno i zaštićeno', 'Svaka teretana vidi samo svoje podatke. Lozinke se čuvaju šifrirane.']],
-    clientsK: 'Naši klijenti', clientsT: 'Neki od naših klijenata za koje smo izradili web stranice', clientsGo: 'Pogledajte web stranicu',
+    clientsK: 'Naši klijenti', clientsT: 'Neki od naših klijenata', clientsGo: 'Pogledajte web stranicu',
     clientsP: 'Web stranica za vašu teretanu dolazi uz svaki Roster paket. Kliknite i pogledajte.',
     clients: [['Pulse Fitness', '', 'https://pulse-fitness-zg.onrender.com', ''], ['noLMTS', '', 'https://nolmts-zg.onrender.com', ''], ['Auron Fitness', '', 'https://auron-fitness.hr/', '']] as [string, string, string, string][],
     priceN: '1', offerK: 'Besplatna proba', offerT: 'Mjesec dana besplatno, bez obveze', per: 'mjesec besplatno',
@@ -601,6 +601,14 @@ const TRUST_ICONS = [
   <svg key="l" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /><path d="M12 14.5v2" /></svg>,
 ]
 
+// Client logos: single-colour PNG masks (white on transparent, 120px tall), as on iomys.mk.
+// w keeps the aspect ratio, s balances their optical size.
+const CLIENT_LOGOS = [
+  { id: 'pulse-fitness', name: 'Pulse Fitness', w: 554, s: 0.72 },
+  { id: 'nolmts', name: 'noLMTS', w: 611, s: 0.74 },
+  { id: 'auron-fitness', name: 'Auron Fitness', w: 443, s: 0.86 },
+]
+
 const FI = {
   off: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 2l20 20" /><path d="M8.5 16.4a5 5 0 0 1 7 0" /><path d="M5 12.9a10 10 0 0 1 5.2-2.7" /><path d="M14.2 10.3A10 10 0 0 1 19 12.9" /><path d="M1.5 9.3a15 15 0 0 1 4.3-2.6" /><path d="M10.7 5.1A15 15 0 0 1 22.5 9.3" /><path d="M12 20h.01" /></svg>,
   qr: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="3.5" width="6" height="6" rx="1.2" /><rect x="14.5" y="3.5" width="6" height="6" rx="1.2" /><rect x="3.5" y="14.5" width="6" height="6" rx="1.2" /><path d="M14.5 14.5h2v2h-2zM18.5 18.5h2v2h-2zM18.5 14.5h2M14.5 19.5v1" /></svg>,
@@ -841,22 +849,21 @@ export default function App() {
           <Reveal>
             <p className="kicker">{t.clientsK}</p>
             <h2 className="title">{t.clientsT}</h2>
-            <p className="muted cl-sub">{t.clientsP}</p>
           </Reveal>
-          <div className="cl-grid">
-            {t.clients.map(([name, , url], n) => (
-              <Reveal key={name} delay={n * 100}>
-                <a className={'cl-card ' + ['pf', 'nl', 'au'][n]} href={url} target="_blank" rel="noopener">
-                  <span className="cl-mark" aria-hidden="true">{n === 2
-                    ? <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="24" fill="#1b1b1b" stroke="#ffffff55" /><path d="M14 35 24 12l10 23M18.5 26h11" fill="none" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    : n
-                    ? <svg viewBox="0 0 46 34" fill="none" stroke="#e9e2ff" strokeWidth="2.6" strokeLinecap="round"><path d="M2 3h28a14 14 0 0 1 0 28H14" /><path d="M9 9h21a8 8 0 0 1 0 16H18" /><path d="M22 15h8a2 2 0 0 1 0 4h-6" /></svg>
-                    : <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#ff2e4d" /><path d="M7 27h9l3-8 5 15 5-20 4 13h8" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinejoin="round" strokeLinecap="round" /></svg>}</span>
-                  <span className="cl-txt"><b>{name}</b><span>{t.clientsGo}</span></span>
-                  <span className="cl-go" aria-hidden="true">↗</span>
-                </a>
-              </Reveal>
-            ))}
+          <ul className="sr-only">{CLIENT_LOGOS.map((c) => <li key={c.id}>{c.name}</li>)}</ul>
+          <div className="cl-marquee" aria-hidden="true">
+            <div className="cl-track">
+              {[0, 1].map((g) => (
+                <div className="cl-group" key={g}>
+                  {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((c, i) => (
+                    <span className="cl-item" key={c.id + i}>
+                      <span className="cl-logo" style={{ '--src': `url(/clients/${c.id}.png)`, '--ar': c.w / 120, '--s': c.s } as React.CSSProperties} />
+                      <span className="cl-dot" />
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
