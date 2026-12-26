@@ -426,9 +426,9 @@ const PAY: Record<Lang, { k: string; h: string; p: string; ticks: string[]; go: 
   hr: { k: 'Online plaćanje', h: 'Članarina se plaća s mobitela, po želji', p: 'Već radi kod naših klijenata u SAD-u. Za Hrvatsku pripremamo povezivanje. Nije obavezno, vi odlučujete hoćete li ga uključiti.', ticks: ['Član plaća karticom, u aplikaciji', 'Automatska obnova prije isteka članarine', 'Član otkazuje kad želi, jednim klikom', 'Novac ide izravno na račun teretane'], go: 'Javite nam se', now: 'sada', paid: 'Plaćeno. Vrijedi do 28. siječnja.', msg: 'Članarina je obnovljena. Ulaziš QR kodom, kao i uvijek.', alt: 'Elena se smije, s mikrofonom u teretani' },
 }
 const ASK: Record<Lang, { chip: string; alt: string }> = {
-  mk: { chip: 'Прашајте нè што сакате.', alt: 'Елена зборува на микрофон во теретана' },
+  mk: { chip: 'Прашајте нè сè што ве интересира.', alt: 'Елена зборува на микрофон во теретана' },
   en: { chip: 'Ask us anything.', alt: 'Elena talking into a microphone in a gym' },
-  hr: { chip: 'Pitajte nas što god želite.', alt: 'Elena govori u mikrofon u teretani' },
+  hr: { chip: 'Pitajte nas sve što vas zanima.', alt: 'Elena govori u mikrofon u teretani' },
 }
 const FORM_PRIV: Record<Lang, [string, string]> = { mk: ['Податоците ги користиме само за да ви одговориме.', 'Приватност'], en: ['We use these details only to reply to you.', 'Privacy'], hr: ['Podatke koristimo samo da vam odgovorimo.', 'Privatnost'] }
 
