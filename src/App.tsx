@@ -419,6 +419,17 @@ function CallButton({ t, big }: { t: Dict; big?: boolean }) {
 }
 
 // what the form data is used for, next to the form, with a link to the privacy policy
+/** Online membership payments: the photo with an iPhone-style notification, and the honest status (live in the US, next at home). */
+const PAY: Record<Lang, { k: string; h: string; p: string; ticks: string[]; go: string; now: string; paid: string; msg: string; alt: string }> = {
+  mk: { k: 'Онлајн плаќање', h: 'Членарината се плаќа од телефон, по желба', p: 'Веќе работи кај нашите клиенти во САД. За Македонија го поврзуваме преку вашата банка. Не е задолжително, вие одлучувате дали ќе го вклучите.', ticks: ['Членот плаќа со картичка, од апликацијата', 'Автоматска обнова пред да истече членарината', 'Членот го откажува кога сака, со едно копче', 'Парите одат директно на сметката на теретаната'], go: 'Пријавете интерес', now: 'сега', paid: 'Платено. Важи до 28 јануари.', msg: 'Членарината е обновена. Влегуваш со QR-кодот, како и секогаш.', alt: 'Елена се смее, со микрофон во теретана' },
+  en: { k: 'Online payments', h: 'Members pay from their phone, if you want', p: 'Already live at our clients in the US. It is optional: you decide whether to turn it on for your gym.', ticks: ['Members pay by card in the app', 'Automatic renewal before the membership runs out', 'Members cancel anytime with one tap', 'The money goes straight to the gym’s account'], go: 'Ask about it', now: 'now', paid: 'Paid. Valid until January 28.', msg: 'Your membership is renewed. Check in with your QR code, as always.', alt: 'Elena smiling, holding a microphone in a gym' },
+  hr: { k: 'Online plaćanje', h: 'Članarina se plaća s mobitela, po želji', p: 'Već radi kod naših klijenata u SAD-u. Za Hrvatsku pripremamo povezivanje. Nije obavezno, vi odlučujete hoćete li ga uključiti.', ticks: ['Član plaća karticom, u aplikaciji', 'Automatska obnova prije isteka članarine', 'Član otkazuje kad želi, jednim klikom', 'Novac ide izravno na račun teretane'], go: 'Javite nam se', now: 'sada', paid: 'Plaćeno. Vrijedi do 28. siječnja.', msg: 'Članarina je obnovljena. Ulaziš QR kodom, kao i uvijek.', alt: 'Elena se smije, s mikrofonom u teretani' },
+}
+const ASK: Record<Lang, { chip: string; alt: string }> = {
+  mk: { chip: 'Прашајте нè што сакате.', alt: 'Елена зборува на микрофон во теретана' },
+  en: { chip: 'Ask us anything.', alt: 'Elena talking into a microphone in a gym' },
+  hr: { chip: 'Pitajte nas što god želite.', alt: 'Elena govori u mikrofon u teretani' },
+}
 const FORM_PRIV: Record<Lang, [string, string]> = { mk: ['Податоците ги користиме само за да ви одговориме.', 'Приватност'], en: ['We use these details only to reply to you.', 'Privacy'], hr: ['Podatke koristimo samo da vam odgovorimo.', 'Privatnost'] }
 
 function ContactForm({ t }: { t: Dict }) {
@@ -783,15 +794,22 @@ export default function App() {
                 <p>{t.fis.p}</p>
                 <ul className="ticks">{t.fis.ticks.map((y) => <li key={y}>{y}</li>)}</ul>
                 {t.fis.note && <p className="fis-note">{t.fis.note}</p>}
-                {(() => { const on = (t.fis as { online?: { h: string; p: string; go: string } }).online; return on && (
-                  <div className="fis-online">
-                    <span className="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5" /><path d="M2.5 10h19" /><path d="M6.5 15h3" /></svg></span>
-                    <span><b>{on.h}</b><span>{on.p} <a href="#kontakt">{on.go} →</a></span></span>
-                  </div>
-                ) })()}
               </Reveal>
               <Reveal delay={150} className="fis-visual"><FisVisual rc={t.rc} /></Reveal>
             </div>
+            <Reveal className="pay-row">
+              <figure className="pay-photo">
+                <img src="/photos/elena-plakanje.webp" srcSet="/photos/elena-plakanje-720.webp 720w, /photos/elena-plakanje.webp 1080w" sizes="(max-width: 820px) 92vw, 440px" alt={PAY[lang].alt} width={1080} height={1350} loading="lazy" decoding="async" />
+                <div className="pay-notif" aria-hidden="true"><img src="/roster-ic.svg" alt="" width={38} height={38} /><div><div className="pn-h"><b>Roster</b><span>{PAY[lang].now}</span></div><div className="pn-t">✅ {PAY[lang].paid}</div><div className="pn-m">{PAY[lang].msg}</div></div></div>
+              </figure>
+              <div className="pay-copy">
+                <p className="kicker">{PAY[lang].k}</p>
+                <h3 className="title">{PAY[lang].h}</h3>
+                <p>{PAY[lang].p}</p>
+                <ul className="ticks">{PAY[lang].ticks.map((y) => <li key={y}>{y}</li>)}</ul>
+                <a className="btn primary" href="#kontakt">{PAY[lang].go} →</a>
+              </div>
+            </Reveal>
             <Reveal className="fis-photos"><img className="fis-photo" src="/photos/pos1.webp" srcSet="/photos/pos1-800.webp 800w, /photos/pos1.webp 1600w" sizes="(max-width: 820px) 92vw, 50vw" alt={t.fis.alt} width={1600} height={895} loading="lazy" decoding="async" /><img className="fis-photo fis-photo-2" src="/photos/recepcija.webp" srcSet="/photos/recepcija-800.webp 800w, /photos/recepcija.webp 1600w" sizes="(max-width: 820px) 92vw, 50vw" alt={t.fis.alt2} width={1600} height={1066} loading="lazy" decoding="async" /></Reveal>
             <Reveal><ol className="fis-flow">{t.fis.flow.map(([h, d], i) => <li key={h}><span className="fnum">{i + 1}</span><span><b>{h}</b><span>{d}</span></span></li>)}</ol></Reveal>
           </section>
@@ -968,12 +986,18 @@ export default function App() {
         </section>
 
         <section id="kontakt" className="band contact">
-          <Reveal className="contact-inner">
-            <h2>{t.endT}</h2>
-            <p className="lead">{t.endP}</p>
-            <ContactForm t={t} />
-            <p className="who">{t.form.or} <a href={'mailto:' + EMAIL}>{EMAIL}</a> · {t.city}</p>
-          </Reveal>
+          <div className="contact-grid">
+            <Reveal className="contact-photo">
+              <img src="/photos/elena-kontakt.webp" srcSet="/photos/elena-kontakt-720.webp 720w, /photos/elena-kontakt.webp 1080w" sizes="(max-width: 820px) 92vw, 420px" alt={ASK[lang].alt} width={1080} height={1350} loading="lazy" decoding="async" />
+              <span className="contact-chip">{ASK[lang].chip}</span>
+            </Reveal>
+            <Reveal delay={120} className="contact-inner">
+              <h2>{t.endT}</h2>
+              <p className="lead">{t.endP}</p>
+              <ContactForm t={t} />
+              <p className="who">{t.form.or} <a href={'mailto:' + EMAIL}>{EMAIL}</a> · {t.city}</p>
+            </Reveal>
+          </div>
         </section>
       </main>
 
