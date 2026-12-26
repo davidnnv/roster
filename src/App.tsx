@@ -432,10 +432,10 @@ const ASK: Record<Lang, { chip: string; alt: string }> = {
   hr: { chip: 'Pitajte nas sve što vas zanima.', alt: 'Elena govori u mikrofon u teretani' },
 }
 /** What the owner gets in every plan, on each price card; the chain adds all its branches. */
-const TIER_INC: Record<Lang, { all: string[]; chain: string }> = {
-  mk: { all: ['Членови, членарини и QR влез', 'Фискални сметки од рецепција', 'Апликација за членовите', 'Бизнис-сајт за вашата теретана', 'Обука и поддршка од нас'], chain: 'Сите подружници, една цена' },
-  en: { all: ['Members, memberships and QR check-in', 'Front desk payments and receipts', 'An app for your members', 'A business website for your gym', 'Training and support from us'], chain: 'All your branches, one price' },
-  hr: { all: ['Članovi, članarine i QR ulaz', 'Fiskalizacija računa, bez fiskalne blagajne', 'Aplikacija za članove', 'Poslovna web stranica za vašu teretanu', 'Obuka i podrška od nas'], chain: 'Sve poslovnice, jedna cijena' },
+const TIER_INC: Record<Lang, { all: string[]; chain: string; std: string }> = {
+  mk: { all: ['Членови, членарини и QR влез', 'Фискални сметки од рецепција', 'Апликација за членовите', 'Бизнис-сајт за вашата теретана', 'Обука и поддршка од нас'], chain: 'Сите подружници, една цена', std: 'Roster маички' },
+  en: { all: ['Members, memberships and QR check-in', 'Front desk payments and receipts', 'An app for your members', 'A business website for your gym', 'Training and support from us'], chain: 'All your branches, one price', std: 'Roster T-shirts' },
+  hr: { all: ['Članovi, članarine i QR ulaz', 'Fiskalizacija računa, bez fiskalne blagajne', 'Aplikacija za članove', 'Poslovna web stranica za vašu teretanu', 'Obuka i podrška od nas'], chain: 'Sve poslovnice, jedna cijena', std: 'Roster majice' },
 }
 const FORM_PRIV: Record<Lang, [string, string]> = { mk: ['Податоците ги користиме само за да ви одговориме.', 'Приватност'], en: ['We use these details only to reply to you.', 'Privacy'], hr: ['Podatke koristimo samo da vam odgovorimo.', 'Privatnost'] }
 
@@ -1030,7 +1030,7 @@ export default function App() {
               <p className="price">{t.priceN} <span>{t.per}</span></p>
               <p>{t.offerP}</p>
             </div>
-            <div className="tiers">{t.tiers.map(([h, w, pr, was], i) => <div key={h} className={i === 1 ? 'tier hot' : 'tier'}>{(i === 1 || was) && <div className="tier-tags">{i === 1 && <span className="tier-tag hot">{t.tierHot}</span>}{was && <span className="tier-tag xmas">{t.tierXmas}</span>}</div>}<h3>{h}</h3><p>{w}</p><ul className="tier-inc">{(i === 2 ? [TIER_INC[lang].chain, ...TIER_INC[lang].all] : TIER_INC[lang].all).map((x) => <li key={x}>{x}</li>)}</ul><span className="tier-price"><b>{pr}</b>{/\d/.test(pr) && <small>{t.perMo}</small>}{was && <span className="tier-was"><s><span className="sr-only">{t.tierWas} </span>{was}</s><span className="tier-off">−20%</span></span>}</span></div>)}</div>
+            <div className="tiers">{t.tiers.map(([h, w, pr, was], i) => <div key={h} className={i === 1 ? 'tier hot' : 'tier'}>{(i === 1 || was) && <div className="tier-tags">{i === 1 && <span className="tier-tag hot">{t.tierHot}</span>}{was && <span className="tier-tag xmas">{t.tierXmas}</span>}</div>}<h3>{h}</h3><p>{w}</p><ul className="tier-inc">{(i === 2 ? [TIER_INC[lang].chain, ...TIER_INC[lang].all] : i === 1 ? [...TIER_INC[lang].all, TIER_INC[lang].std] : TIER_INC[lang].all).map((x) => <li key={x}>{x}</li>)}</ul><span className="tier-price"><b>{pr}</b>{/\d/.test(pr) && <small>{t.perMo}</small>}{was && <span className="tier-was"><s><span className="sr-only">{t.tierWas} </span>{was}</s><span className="tier-off">−20%</span></span>}</span></div>)}</div>
             <p className="addon"><span aria-hidden="true">+</span> {t.addon}</p>
             <ul className="incl" aria-label={t.inclK}><li className="incl-k">{t.inclK}</li>{t.incl.map(([h, tag]) => <li key={h} className="incl-i"><span aria-hidden="true">✓</span><span>{h}{tag && <> <em>{tag}</em></>}</span></li>)}</ul>
             <p className="small">{t.offerS}</p>
