@@ -607,6 +607,8 @@ const CLIENT_LOGOS = [
   { id: 'pulse-fitness', name: 'Pulse Fitness', w: 554, s: 0.72 },
   { id: 'nolmts', name: 'noLMTS', w: 611, s: 0.74 },
   { id: 'auron-fitness', name: 'Auron Fitness', w: 443, s: 0.86 },
+  { id: 'iron-revolution', name: 'Iron Revolution', w: 591, s: 0.8 },
+  { id: 'powerhouse-gym', name: 'Powerhouse Gym', w: 178, s: 1.5 },
 ]
 
 const FI = {
