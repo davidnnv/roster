@@ -113,7 +113,7 @@ const T = {
     cls: {"k": "Групни тренинзи", "t": "Распоред и резервации во апликацијата", "p": "Членовите го гледаат распоредот, резервираат место и откажуваат од телефон. Вие гледате кој доаѓа и колку места останале. Без доплата: кажете ни и ги вклучуваме кога ќе ви требаат.", "ticks": ["Ограничен број места по термин", "Откажување до одредено време пред тренингот", "Рецепцијата го гледа списокот на пријавени"], "alt": ["Групен тренинг 1", "Групен тренинг 2"]},
     addon: 'Групните тренинзи со резервации се вклучени во цената. Кажете ни и ги вклучуваме кога ќе ви требаат.',
     offerS: 'Цени месечно. Без долг договор: прекинувате кога сакате. Годишно плаќате 10 месеци, добивате 12.',
-    inclK: 'Во секој пакет:', incl: [['Бизнис-сајт за вашата теретана', ''], ['Маица за Member of the Quarter', ''], ['Обука и поддршка од нас', ''], ['Плаќање членарина во апликацијата', 'наскоро']],
+    inclK: 'Во секој пакет:', incl: [['Маица за Member of the Quarter', ''], ['Плаќање членарина во апликацијата', 'наскоро']],
     faqT: 'Прашања што ги поставуваат сопствениците',
     faq: [
       ['Дали треба да купам скенер или посебна опрема?', 'Не. Roster работи на телефоните и компјутерите што веќе ги имате: рецепцијата го скенира QR-кодот со камерата на телефонот или лаптопот. Ако подоцна сакате побрзо, USB-читач чини околу 4.500 ден., а екран за членовите на влезот е обичен таблет. Тоа е ваш избор, не услов.'],
@@ -224,7 +224,7 @@ const T = {
     cls: {"k": "Group classes", "t": "Timetable and booking in the app", "p": "Members see the timetable, book a place and cancel from their phone. You see who is coming and how many places are left. At no extra cost: tell us and we switch them on when you need them.", "ticks": ["A set number of places per session", "Cancel up to a set time before the class", "The front desk sees who has booked"], "alt": ["Group class 1", "Group class 2"]},
     addon: 'Group classes with booking are included in the price. Tell us and we switch them on when you need them.',
     offerS: 'Monthly prices. No long contract: stop whenever you like. Pay yearly: 10 months for 12.',
-    inclK: 'In every plan:', incl: [['A business website for your gym', ''], ['Member of the Quarter T-shirts', ''], ['Training and support from us', ''], ['Autopay by card in the app, through your Stripe', '']],
+    inclK: 'In every plan:', incl: [['Member of the Quarter T-shirts', ''], ['Autopay by card in the app, through your Stripe', '']],
     faqT: 'Questions owners ask',
     faq: [
       ['Do I need to buy a scanner or special hardware?', 'No. Roster runs on the phones and computers you already have: the front desk scans the QR code with the phone or laptop camera. If you want it faster later, a USB reader costs about $70, and a screen for members at the entrance is an ordinary tablet. Your choice, not a requirement.'],
@@ -335,7 +335,7 @@ const T = {
     cls: {"k": "Grupni treninzi", "t": "Raspored i rezervacije u aplikaciji", "p": "Članovi vide raspored, rezerviraju mjesto i otkazuju s mobitela. Vi vidite tko dolazi i koliko je mjesta ostalo. Bez doplate: javite nam i uključujemo ih kad vam zatrebaju.", "ticks": ["Ograničen broj mjesta po terminu", "Otkazivanje do određenog vremena prije treninga", "Recepcija vidi popis prijavljenih"], "alt": ["Grupni trening 1", "Grupni trening 2"]},
     addon: 'Grupni treninzi s rezervacijom uključeni su u cijenu. Javite nam i uključujemo ih kad vam zatrebaju.',
     offerS: 'Mjesečne cijene. Bez dugog ugovora: prestanite kad god želite. Godišnje plaćanje: 10 mjeseci za 12.',
-    inclK: 'U svakom paketu:', incl: [['Fiskalizacija računa, bez fiskalne blagajne', ''], ['Poslovna web stranica za vašu teretanu', ''], ['Majice za člana tromjesečja', ''], ['Obuka i podrška od nas', ''], ['Plaćanje članarine u aplikaciji', 'uskoro']],
+    inclK: 'U svakom paketu:', incl: [['Majice za člana tromjesečja', ''], ['Plaćanje članarine u aplikaciji', 'uskoro']],
     faqT: 'Pitanja koja vlasnici postavljaju',
     faq: [
       ['Trebam li kupiti skener ili posebnu opremu?', 'Ne. Roster radi na mobitelima i računalima koje već imate: recepcija skenira QR kod kamerom mobitela ili laptopa. Ako kasnije želite brže, USB čitač košta oko 70 €, a zaslon za članove na ulazu je običan tablet. Vaš izbor, ne obveza.'],
@@ -430,6 +430,12 @@ const ASK: Record<Lang, { chip: string; alt: string }> = {
   mk: { chip: 'Прашајте нè сè што ве интересира.', alt: 'Елена зборува на микрофон во теретана' },
   en: { chip: 'Ask us anything.', alt: 'Elena talking into a microphone in a gym' },
   hr: { chip: 'Pitajte nas sve što vas zanima.', alt: 'Elena govori u mikrofon u teretani' },
+}
+/** What the owner gets in every plan, on each price card; the chain adds all its branches. */
+const TIER_INC: Record<Lang, { all: string[]; chain: string }> = {
+  mk: { all: ['Членови, членарини и QR влез', 'Фискални сметки од рецепција', 'Апликација за членовите', 'Бизнис-сајт за вашата теретана', 'Обука и поддршка од нас'], chain: 'Сите подружници, една цена' },
+  en: { all: ['Members, memberships and QR check-in', 'Front desk payments and receipts', 'An app for your members', 'A business website for your gym', 'Training and support from us'], chain: 'All your branches, one price' },
+  hr: { all: ['Članovi, članarine i QR ulaz', 'Fiskalizacija računa, bez fiskalne blagajne', 'Aplikacija za članove', 'Poslovna web stranica za vašu teretanu', 'Obuka i podrška od nas'], chain: 'Sve poslovnice, jedna cijena' },
 }
 const FORM_PRIV: Record<Lang, [string, string]> = { mk: ['Податоците ги користиме само за да ви одговориме.', 'Приватност'], en: ['We use these details only to reply to you.', 'Privacy'], hr: ['Podatke koristimo samo da vam odgovorimo.', 'Privatnost'] }
 
@@ -1024,7 +1030,7 @@ export default function App() {
               <p className="price">{t.priceN} <span>{t.per}</span></p>
               <p>{t.offerP}</p>
             </div>
-            <div className="tiers">{t.tiers.map(([h, w, pr, was], i) => <div key={h} className={i === 1 ? 'tier hot' : 'tier'}>{(i === 1 || was) && <div className="tier-tags">{i === 1 && <span className="tier-tag hot">{t.tierHot}</span>}{was && <span className="tier-tag xmas">{t.tierXmas}</span>}</div>}<h3>{h}</h3><p>{w}</p><span className="tier-price"><b>{pr}</b>{/\d/.test(pr) && <small>{t.perMo}</small>}{was && <span className="tier-was"><s><span className="sr-only">{t.tierWas} </span>{was}</s><span className="tier-off">−20%</span></span>}</span></div>)}</div>
+            <div className="tiers">{t.tiers.map(([h, w, pr, was], i) => <div key={h} className={i === 1 ? 'tier hot' : 'tier'}>{(i === 1 || was) && <div className="tier-tags">{i === 1 && <span className="tier-tag hot">{t.tierHot}</span>}{was && <span className="tier-tag xmas">{t.tierXmas}</span>}</div>}<h3>{h}</h3><p>{w}</p><ul className="tier-inc">{(i === 2 ? [TIER_INC[lang].chain, ...TIER_INC[lang].all] : TIER_INC[lang].all).map((x) => <li key={x}>{x}</li>)}</ul><span className="tier-price"><b>{pr}</b>{/\d/.test(pr) && <small>{t.perMo}</small>}{was && <span className="tier-was"><s><span className="sr-only">{t.tierWas} </span>{was}</s><span className="tier-off">−20%</span></span>}</span></div>)}</div>
             <p className="addon"><span aria-hidden="true">+</span> {t.addon}</p>
             <ul className="incl" aria-label={t.inclK}><li className="incl-k">{t.inclK}</li>{t.incl.map(([h, tag]) => <li key={h} className="incl-i"><span aria-hidden="true">✓</span><span>{h}{tag && <> <em>{tag}</em></>}</span></li>)}</ul>
             <p className="small">{t.offerS}</p>
