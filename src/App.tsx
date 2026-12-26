@@ -651,7 +651,7 @@ function MobileMenu({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang
         <button className="burger on mm-close" onClick={() => setOpen(false)} aria-label={m.close}><i /><i /><i /></button>
         <nav className="mmenu-list">
           {m.items.map(([n, id]) => (
-            <a key={id} href={'#' + id} onClick={go(id)}>
+            <a key={id} href={'#' + (id === 'kontakt' ? 'pocni' : id)} onClick={go(id === 'kontakt' ? 'pocni' : id)}>
               <span className="mm-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{MENU_ICONS[id]}</svg></span>
               <span>{n}</span>
               <svg className="mm-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 6 6 6-6 6" /></svg>
@@ -660,7 +660,7 @@ function MobileMenu({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang
         </nav>
         <div className="mmenu-foot">
           <Toggles t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
-          <a className="btn primary" href="#kontakt" onClick={go('kontakt')}>{t.sheet.t}</a>
+          <a className="btn primary" href="#pocni" onClick={go('pocni')}>{t.sheet.t}</a>
         </div>
       </div>
       </>, document.body)}
@@ -1050,7 +1050,7 @@ export default function App() {
               <span className="contact-chip">{ASK[lang].chip}</span>
             </Reveal>
             <Reveal delay={120} className="contact-inner">
-              <h2>{t.endT}</h2>
+              <h2 id="pocni">{t.endT}</h2>
               <p className="lead">{t.endP}</p>
               <ContactForm t={t} />
               <p className="who">{t.form.or} <a href={'mailto:' + EMAIL}>{EMAIL}</a> · {t.city}</p>
