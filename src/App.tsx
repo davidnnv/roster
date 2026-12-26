@@ -588,7 +588,7 @@ function LangMenu({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void })
   const cur = LANGS.find((l) => l[0] === lang)!
   return (
     <span className="lang" ref={box}>
-      <button className="tog" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open} aria-label={'Јазик · Language · Jezik: ' + cur[2]}>{cur[1]}</button>
+      <button className="tog tog-lang" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open} aria-label={'Јазик · Language · Jezik: ' + cur[2]}><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2" /><path d="M2.8 12h18.4" /><path d="M12 2.8c2.5 2.6 3.8 5.7 3.8 9.2s-1.3 6.6-3.8 9.2c-2.5-2.6-3.8-5.7-3.8-9.2S9.5 5.4 12 2.8z" /></svg><span>{lang}</span></button>
       <span className={'lang-menu' + (open ? ' on' : '')} role="menu" inert={!open}>
         {LANGS.map(([k, code, name]) => (
           <button key={k} role="menuitemradio" aria-checked={k === lang} className={k === lang ? 'here' : ''} onClick={() => { setLang(k); setOpen(false) }}>
