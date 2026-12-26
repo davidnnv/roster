@@ -44,7 +44,7 @@ const T = {
     ticks: ['Смените се бројат слепо, секоја посебно', 'Чесниот рецепционер има доказ дека е чесен', 'Известување за секое сторно и разлика'],
     scr: { inside: 'Во теретана сега', paid: 'Наплатено денес', diff: 'Смена со разлика', paidN: '18.400', diffN: '−200', cur: 'ден.', locker: 'Ормар', manual: 'рачно', note: 'Примерен приказ со измислени имиња.', aria: 'Примерен приказ на екранот на сопственикот',
       rows: [['Ана Петровска', 'QR', '07:12', '14'], ['Марко Илиевски', 'QR', '07:18', '3'], ['Елена Стојанова', 'FitKit', '07:25', '22'], ['Игор Трајков', 'm', '07:31', '']] },
-    featT: 'Сè што рецепцијата прави секој ден',
+    featT: 'Сè што рецепцијата прави секој ден', featMore: 'Види повеќе', featLess: 'Види помалку',
     features: [
       ["Работи и без интернет", "Влезовите и наплатите се чуваат на уредот и се испраќаат сами кога ќе се врати интернетот, со точното време."],
       ["Никој не влегува бесплатно", "QR-кодот важи за едно скенирање, а слика од екранот не работи. Секој рачен влез е запишан со име и време."],
@@ -154,7 +154,7 @@ const T = {
     ticks: ['Shifts are counted blind, each on its own', 'An honest receptionist has proof of it', 'An alert for every storno and difference'],
     scr: { inside: 'In the gym now', paid: 'Taken today', diff: 'Shift difference', paidN: '1,840', diffN: '−20', cur: 'USD', locker: 'Locker', manual: 'manual', note: 'Sample view with made-up names.', aria: 'Sample view of the owner’s screen',
       rows: [['Ana Petrovska', 'QR', '07:12', '14'], ['Marko Ilievski', 'QR', '07:18', '3'], ['Elena Stojanova', 'FitKit', '07:25', '22'], ['Igor Trajkov', 'm', '07:31', '']] },
-    featT: 'Everything the front desk does every day',
+    featT: 'Everything the front desk does every day', featMore: 'See more', featLess: 'See less',
     features: [
       ["Works offline", "Check-ins and payments are kept on the device and sent on their own when the internet returns, with the exact time."],
       ["Nobody trains for free", "The QR code works for one scan, and a screenshot doesn’t work. Every manual check-in is logged with name and time."],
@@ -264,7 +264,7 @@ const T = {
     ticks: ['Smjene se broje naslijepo, svaka zasebno', 'Pošten recepcionar ima dokaz za to', 'Upozorenje za svaki storno i razliku'],
     scr: { inside: 'Sada u teretani', paid: 'Naplaćeno danas', diff: 'Razlika u smjeni', paidN: '300', diffN: '−3', cur: '€', locker: 'Ormarić', manual: 'ručno', note: 'Primjer prikaza s izmišljenim imenima.', aria: 'Primjer vlasnikova zaslona',
       rows: [['Ana Petrovska', 'QR', '07:12', '14'], ['Marko Ilievski', 'QR', '07:18', '3'], ['Elena Stojanova', 'FitKit', '07:25', '22'], ['Igor Trajkov', 'r', '07:31', '']] },
-    featT: 'Sve što recepcija radi svaki dan',
+    featT: 'Sve što recepcija radi svaki dan', featMore: 'Prikaži više', featLess: 'Prikaži manje',
     features: [
       ["Radi i bez interneta", "Ulazi i uplate čuvaju se na uređaju i šalju se sami kad se internet vrati, s točnim vremenom."],
       ["Nitko ne trenira besplatno", "QR kod vrijedi za jedno skeniranje, a snimka zaslona ne radi. Svaki ručni ulaz bilježi se s imenom i vremenom."],
@@ -601,7 +601,27 @@ const TRUST_ICONS = [
   <svg key="l" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /><path d="M12 14.5v2" /></svg>,
 ]
 
+const FI = {
+  off: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 2l20 20" /><path d="M8.5 16.4a5 5 0 0 1 7 0" /><path d="M5 12.9a10 10 0 0 1 5.2-2.7" /><path d="M14.2 10.3A10 10 0 0 1 19 12.9" /><path d="M1.5 9.3a15 15 0 0 1 4.3-2.6" /><path d="M10.7 5.1A15 15 0 0 1 22.5 9.3" /><path d="M12 20h.01" /></svg>,
+  qr: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="3.5" width="6" height="6" rx="1.2" /><rect x="14.5" y="3.5" width="6" height="6" rx="1.2" /><rect x="3.5" y="14.5" width="6" height="6" rx="1.2" /><path d="M14.5 14.5h2v2h-2zM18.5 18.5h2v2h-2zM18.5 14.5h2M14.5 19.5v1" /></svg>,
+  till: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5" /><circle cx="12" cy="12" r="2.6" /><path d="M6 9.5v.01M18 14.5v.01" /></svg>,
+  key: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="15" r="4" /><path d="m10.8 12.2 8.7-8.7" /><path d="m16.5 6.5 2.5 2.5" /><path d="m14 9 2 2" /></svg>,
+  bag: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></svg>,
+  cal: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /><path d="M8 14h2M14 14h2M8 17h2" /></svg>,
+  logo: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z" /></svg>,
+  users: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="8.5" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6" /><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8" /></svg>,
+  inv: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M9 13h6M9 17h4" /></svg>,
+  card: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5" /><path d="M2.5 10h19" /><path d="M6.5 15h3" /><path d="M17 15.5l1.2-1.2 1.3 1.2" /></svg>,
+  rcpt: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z" /><path d="M9 8h6M9 12h6M9 16h3" /></svg>,
+  snow: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17" /><path d="m9.5 4 2.5 2 2.5-2M9.5 20l2.5-2 2.5 2" /></svg>,
+  xls: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" /><path d="M3.5 9h17M3.5 14.5h17M10 9v11.5" /></svg>,
+  globe: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>,
+}
+// one icon per card in the same order as t.features; the 9th card differs per language
+const featIcons = (lang: Lang) => [FI.off, FI.qr, FI.till, FI.key, FI.bag, FI.cal, FI.logo, FI.users, lang === 'en' ? FI.card : lang === 'hr' ? FI.rcpt : FI.inv, FI.snow, FI.xls, FI.globe]
+
 export default function App() {
+  const [featAll, setFeatAll] = useState(false)
   // each language has its own address: / Macedonian, /hr/ Croatian, /en/ English (see seo.config.ts)
   const [lang, setLangS] = useState<Lang>(() => {
     const ok = (v: string | null) => (LANGS.some((l) => l[0] === v) ? (v as Lang) : null)
@@ -748,9 +768,10 @@ export default function App() {
 
         <section className="band features">
           <Reveal><h2 className="title">{t.featT}</h2></Reveal>
-          <div className="fgrid">
-            {t.features.map(([h, d], i) => <Reveal key={h} delay={(i % 4) * 80}><div className="feat"><h3>{h}</h3><p>{d}</p></div></Reveal>)}
+          <div className={'fgrid' + (featAll ? ' all' : '')}>
+            {t.features.map(([h, d], i) => <Reveal key={h} delay={(i % 4) * 80}><div className="feat"><span className="feat-ic" aria-hidden="true">{featIcons(lang)[i]}</span><h3>{h}</h3><p>{d}</p></div></Reveal>)}
           </div>
+          <button type="button" className="feat-more" aria-expanded={featAll} onClick={() => setFeatAll((v) => !v)}>{featAll ? t.featLess : t.featMore}</button>
         </section>
 
         <section className="band cls">
