@@ -83,6 +83,7 @@ const T = {
       ['p-trainer', 'Дигитален тренер', 'Одговара за справи, програма и исхрана.'],
       ['p-progress', 'Напредок', 'Тренинзи, недели по ред и значки.'],
       ['p-wall', 'Ѕидот на денот', 'Слики само од внатре, со печат.'],
+      ['p-forum', 'Форум', 'Прашања, новости и пријави за расипани справи.'],
     ] as [string, string, string][],
     wallMock4: {"who": "Martin Z.", "av": "MZ", "ago": "пред 35 мин", "inT": "Влез 20:10", "month": "6. посета овој месец", "weeks": "🔥 2 недели по ред", "cap": "", "aria": "Ѕид на денот, слика 1"},
     wallMock5: {"who": "Alex J.", "av": "AJ", "ago": "пред 2 часа", "inT": "Влез 17:30", "month": "12. посета овој месец", "weeks": "🔥 4 недели по ред", "cap": "KONECNO", "aria": "Ѕид на денот, слика 2"},
@@ -193,6 +194,7 @@ const T = {
       ['p-trainer', 'Digital trainer', 'Answers about machines, programs and food.'],
       ['p-progress', 'Progress', 'Workouts, weeks in a row and badges.'],
       ['p-wall', 'Wall of the day', 'Photos from inside only, with a stamp.'],
+      ['p-forum', 'Community', 'Questions, news and broken equipment reports.'],
     ] as [string, string, string][],
     wallMock4: {"who": "Martin Z.", "av": "MZ", "ago": "35 min ago", "inT": "In 20:10", "month": "visit 6 this month", "weeks": "🔥 2 weeks in a row", "cap": "", "aria": "Wall of the day, photo 1"},
     wallMock5: {"who": "Alex J.", "av": "AJ", "ago": "2 h ago", "inT": "In 17:30", "month": "visit 12 this month", "weeks": "🔥 4 weeks in a row", "cap": "KONECNO", "aria": "Wall of the day, photo 2"},
@@ -303,6 +305,7 @@ const T = {
       ['p-trainer', 'Digitalni trener', 'Odgovara o spravama, programima i prehrani.'],
       ['p-progress', 'Napredak', 'Treninzi, tjedni zaredom i značke.'],
       ['p-wall', 'Zid dana', 'Fotografije samo iznutra, s pečatom.'],
+      ['p-forum', 'Zajednica', 'Pitanja, novosti i prijave neispravne opreme.'],
     ] as [string, string, string][],
     wallMock4: {"who": "Martin Z.", "av": "MZ", "ago": "prije 35 min", "inT": "Ulaz 20:10", "month": "6. dolazak ovaj mjesec", "weeks": "🔥 2 tjedna zaredom", "cap": "", "aria": "Zid dana, fotografija 1"},
     wallMock5: {"who": "Alex J.", "av": "AJ", "ago": "prije 2 sata", "inT": "Ulaz 17:30", "month": "12. dolazak ovaj mjesec", "weeks": "🔥 4 tjedna zaredom", "cap": "KONECNO", "aria": "Zid dana, fotografija 2"},
@@ -1023,6 +1026,7 @@ function Tee({ t }: { t: Dict }) {
 /** A post on the wall of the day, drawn (no real person): a sunrise over the rowing machine, with Roster's stamp. */
 function Gallery({ t }: { t: Dict }) {
   const [i, setI] = useState(0)
+  const phonesRef = useRef<HTMLDivElement>(null)
   // the orange pill slides from the old tab to the new one, so the eye follows the change
   const tabs = useRef<HTMLDivElement>(null)
   // fetch the other screens only once the gallery is near, so they never slow the first view
@@ -1059,8 +1063,14 @@ function Gallery({ t }: { t: Dict }) {
       </figure>
       {/* preload the other screens so switching is instant */}
       <div hidden>{warm && t.shots.map(([k]) => k !== id && <link key={k} rel="prefetch" href={`/shots/${k}${t.sx}.webp`} />)}</div>
-      <h3 className="gal-phones-t">{t.phonesT}</h3>
-      <div className="phones">
+      <div className="gal-phones-head">
+        <h3 className="gal-phones-t">{t.phonesT}</h3>
+        <span className="phones-nav">
+          <button type="button" aria-label="←" onClick={() => phonesRef.current?.scrollBy({ left: -(phonesRef.current.clientWidth * 0.6), behavior: 'smooth' })}>←</button>
+          <button type="button" aria-label="→" onClick={() => phonesRef.current?.scrollBy({ left: phonesRef.current.clientWidth * 0.6, behavior: 'smooth' })}>→</button>
+        </span>
+      </div>
+      <div className="phones" ref={phonesRef}>
         {t.phones.map(([k, l, c], n) => (
           <Reveal key={k} delay={n * 90}>
             <figure className="phone">
