@@ -1,5 +1,6 @@
 // roster.mk: the site a gym owner opens after the meeting. Everything here is true today; no made-up clients or numbers.
 import { SEO_PAGES } from '../seo-pages'
+import { LEGAL } from '../legal'
 import { PAGES } from '../seo.config'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { haptic, project, reducedMotion, rubberband, Spring, Tracker } from './spring'
@@ -414,8 +415,12 @@ function CallButton({ t, big }: { t: Dict; big?: boolean }) {
   )
 }
 
+// what the form data is used for, next to the form, with a link to the privacy policy
+const FORM_PRIV: Record<Lang, [string, string]> = { mk: ['Податоците ги користиме само за да ви одговориме.', 'Приватност'], en: ['We use these details only to reply to you.', 'Privacy'], hr: ['Podatke koristimo samo da vam odgovorimo.', 'Privatnost'] }
+
 function ContactForm({ t }: { t: Dict }) {
   const f = t.form
+  const lg: Lang = t.sx === '-en' ? 'en' : t.sx === '-hr' ? 'hr' : 'mk'
   const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle')
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -441,6 +446,7 @@ function ContactForm({ t }: { t: Dict }) {
       <label className="wide">{f.msg}<textarea name="message" rows={4} placeholder={f.msgPh} /></label>
       <button className="btn primary big wide" disabled={state === 'sending'}>{state === 'sending' ? f.sending : f.send}</button>
       {state === 'err' && <p className="form-err wide" role="alert">{f.err} <a href={'mailto:' + EMAIL}>{EMAIL}</a></p>}
+      <p className="form-priv wide">{FORM_PRIV[lg][0]} <a href={LEGAL[lg].paths.privacy}>{FORM_PRIV[lg][1]}</a></p>
     </form>
   )
 }
@@ -950,6 +956,7 @@ export default function App() {
       <Sheet t={t} />
       <footer className="foot"><Logo size={26} />
         {lang === 'mk' && <nav className="foot-links" aria-label="Повеќе за Roster">{SEO_PAGES.map((p) => <a key={p.path} href={p.path}>{p.h1}</a>)}</nav>}
+        <nav className="foot-links foot-legal" aria-label={LEGAL[lang].ui.privacy + ' · ' + LEGAL[lang].ui.terms}><a href={LEGAL[lang].paths.privacy}>{LEGAL[lang].ui.privacy}</a><a href={LEGAL[lang].paths.terms}>{LEGAL[lang].ui.terms}</a></nav>
         <span>{t.foot}</span></footer>
     </>
   )

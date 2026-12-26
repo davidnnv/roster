@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { SITE, PAGES, type PageLang } from './seo.config'
 import { SEO_PAGES, type SeoPage, type Block } from './seo-pages'
+import { LEGAL } from './legal'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const ld = (o: object) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`
@@ -79,6 +80,50 @@ ${pg.blocks.map(block).join('\n')}
 `
 }
 
+/** Privacy policy or terms of use as a page of its own, in one language. */
+function legalPage(l: 'mk' | 'en' | 'hr', kind: 'privacy' | 'terms'): string {
+  const L = LEGAL[l], u = L.ui, url = SITE + L.paths[kind]
+  const sec = (h: string, ps: string[], tag = 'h2') => `<section><${tag}>${esc(h)}</${tag}>${ps.map((x) => `<p>${esc(x)}</p>`).join('')}</section>`
+  const doc = kind === 'privacy' ? L.privacy : L.terms
+  const body = kind === 'privacy'
+    ? sec(L.site[0], L.site[1]) + `<h2 class="legal-part">${esc(u.appH)}</h2>` + doc.secs.map(([h, ps]) => sec(h, ps, 'h3')).join('')
+    : doc.secs.map(([h, ps]) => sec(h, ps)).join('') + `<h2 class="legal-part">${esc(L.dpa.title)}</h2>` + L.dpa.secs.map(([h, ps]) => sec(h, ps, 'h3')).join('')
+  const alt = (['mk', 'en', 'hr'] as const).map((x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${LEGAL[x].paths[kind]}">`).join('\n')
+  return `<!doctype html>
+<html lang="${l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(doc.title)} · Roster</title>
+<meta name="description" content="${esc(kind === 'privacy' ? u.privIntro : u.termsIntro)}">
+<link rel="canonical" href="${url}">
+${alt}
+<meta name="theme-color" content="#111315">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("roster.site.theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="${FONTS}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/strani.css">
+</head>
+<body class="legal">
+<header class="top"><a class="brand" href="${L.paths.home}"><img src="/favicon.svg" alt="" width="32" height="32">Roster</a>
+<nav aria-label="${esc(u.privacy)} · ${esc(u.terms)}"><a href="${L.paths.privacy}"${kind === 'privacy' ? ' aria-current="page"' : ''}>${esc(u.privacy)}</a><a href="${L.paths.terms}"${kind === 'terms' ? ' aria-current="page"' : ''}>${esc(u.terms)}</a></nav>
+<a class="btn sm" href="${L.paths.home}">${esc(u.home)}</a></header>
+<main>
+<p class="crumbs"><a href="${L.paths.home}">Roster</a> › ${esc(doc.title)}</p>
+<h1>${esc(doc.title)}</h1>
+<p class="updated">${esc(u.updated)}</p>
+<p class="lead">${esc(kind === 'privacy' ? u.privIntro : u.termsIntro)}</p>
+${body}
+<p class="updated">${esc(u.contact)}</p>
+</main>
+<footer class="foot"><span>© 2026 iomys</span><span><a href="${L.paths.privacy}">${esc(u.privacy)}</a> · <a href="${L.paths.terms}">${esc(u.terms)}</a> · <a href="mailto:iomysagency@gmail.com">iomysagency@gmail.com</a></span></footer>
+</body>
+</html>
+`
+}
+
 /** One index.html per language: its own <html lang>, title, description, canonical address and links to the others. */
 function languagePages(): Plugin {
   return {
@@ -109,9 +154,14 @@ function languagePages(): Plugin {
         fs.mkdirSync(dir, { recursive: true })
         fs.writeFileSync(path.join(dir, 'index.html'), seoPage(pg))
       }
+      for (const l of ['mk', 'en', 'hr'] as const) for (const k of ['privacy', 'terms'] as const) {
+        const dir = path.join(out, LEGAL[l].paths[k])
+        fs.mkdirSync(dir, { recursive: true })
+        fs.writeFileSync(path.join(dir, 'index.html'), legalPage(l, k))
+      }
       const today = new Date().toISOString().slice(0, 10)
       const urls = langs.map((l) => `  <url>\n    <loc>${SITE}${PAGES[l].path}</loc>\n    <lastmod>${today}</lastmod>\n${langs.map((a) => `    <xhtml:link rel="alternate" hreflang="${a}" href="${SITE}${PAGES[a].path}"/>`).join('\n')}\n  </url>`).join('\n')
-      const own = SEO_PAGES.map((pg) => `  <url>\n    <loc>${SITE}${pg.path}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n')
+      const own = [...SEO_PAGES.map((pg) => pg.path), ...(['mk', 'en', 'hr'] as const).flatMap((l) => [LEGAL[l].paths.privacy, LEGAL[l].paths.terms])].map((pth) => `  <url>\n    <loc>${SITE}${pth}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n')
       fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n${own}\n</urlset>\n`)
       fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
     },

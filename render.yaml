@@ -7,6 +7,24 @@ services:
     # each language and each page of its own has its own address (also without the last slash)
     routes:
       - type: redirect
+        source: /privatnost
+        destination: /privatnost/
+      - type: redirect
+        source: /uslovi
+        destination: /uslovi/
+      - type: redirect
+        source: /en/privacy
+        destination: /en/privacy/
+      - type: redirect
+        source: /en/terms
+        destination: /en/terms/
+      - type: redirect
+        source: /hr/privatnost
+        destination: /hr/privatnost/
+      - type: redirect
+        source: /hr/uvjeti
+        destination: /hr/uvjeti/
+      - type: redirect
         source: /hr
         destination: /hr/
       - type: redirect

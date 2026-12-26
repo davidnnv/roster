@@ -589,6 +589,8 @@ a { color: inherit; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .foot-links a { color: var(--fg2); text-decoration: none; }
 .foot-links a:hover { color: var(--fg); text-decoration: underline; }
+.form-priv { margin: 2px 0 0; font-size: 13px; color: var(--mute); }
+.form-priv a { color: inherit; text-decoration: underline; }
 
 /* clients: a slow strip of logos, like iomys.mk */
 .cl-marquee { overflow: hidden; margin-top: 36px; margin-inline: calc(50% - 50vw); padding-block: 30px; border-block: 1px solid var(--line); -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); font-size: clamp(40px, 5vw, 72px); }

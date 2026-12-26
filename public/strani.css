@@ -58,3 +58,9 @@ figcaption { font-size: 14px; color: var(--mute); margin-top: 10px; text-align: 
   .lead { font-size: 18px; }
   .cta { padding: 26px 22px; }
 }
+
+/* privacy and terms pages */
+.legal main h3 { font-size: 18px; margin: 26px 0 6px; }
+.legal main section p { margin: 0 0 10px; }
+.legal .updated { font-size: 14px; color: var(--mute); margin: -6px 0 22px; }
+.legal .legal-part { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
