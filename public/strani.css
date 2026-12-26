@@ -64,3 +64,13 @@ figcaption { font-size: 14px; color: var(--mute); margin-top: 10px; text-align: 
 .legal main section p { margin: 0 0 10px; }
 .legal .updated { font-size: 14px; color: var(--mute); margin: -6px 0 22px; }
 .legal .legal-part { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+
+/* prices: Christmas tags and the old price */
+.tier .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tier .tag { display: inline-flex; align-items: center; height: 24px; padding: 0 11px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.tier .tag.hot { background: #F5C84B; color: #111316; }
+.tier .tag.xmas { background: #C8202F; color: #fff; }
+.tier .was { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.tier .was s { font: 700 16px Manrope, sans-serif; color: var(--mute); }
+.tier .off { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: #C8202F; color: #fff; font-size: 12px; font-weight: 800; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }

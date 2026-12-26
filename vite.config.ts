@@ -18,7 +18,7 @@ function homeData(l: PageLang): string {
   const app: Record<string, unknown> = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Roster', url: SITE + P.path, description: P.desc,
     applicationCategory: 'BusinessApplication', applicationSubCategory: l === 'en' ? 'Gym management software' : l === 'hr' ? 'Softver za teretane' : 'Софтвер за теретани',
     operatingSystem: 'Web, Windows, macOS, Android, iOS', inLanguage: l, publisher: ORG }
-  if (l === 'mk') app.offers = { '@type': 'AggregateOffer', priceCurrency: 'MKD', lowPrice: 1490, highPrice: 2490, offerCount: 2, description: 'Првиот месец бесплатно' }
+  if (l === 'mk') app.offers = { '@type': 'AggregateOffer', priceCurrency: 'MKD', lowPrice: 1190, highPrice: 3830, offerCount: 3, description: 'Првиот месец бесплатно' }
   return ld(app)
 }
 
@@ -27,7 +27,7 @@ function seoPage(pg: SeoPage): string {
   const url = SITE + pg.path
   const block = (b: Block): string => {
     if ('faq' in b) return `<section class="faq">${b.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`
-    if ('tiers' in b) return `<section><span class="free">Првиот месец бесплатно</span><div class="tiers">${b.tiers.map(([n, w, p]) => `<div class="tier"><h3>${esc(n)}</h3><div class="who">${esc(w)}</div><div class="price">${esc(p)}${/ден/.test(p) ? ' <small>месечно</small>' : ''}</div></div>`).join('')}</div><p>${esc(b.note)}</p><h2>Во секој пакет</h2><ul class="ticks">${b.incl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`
+    if ('tiers' in b) return `<section><span class="free">Првиот месец бесплатно</span><div class="tiers">${b.tiers.map(([n, w, p, was], i) => `<div class="tier${i === 1 ? ' hot' : ''}">${i === 1 || was ? `<div class="tags">${i === 1 ? '<span class="tag hot">★ Популарно</span>' : ''}${was ? '<span class="tag xmas">Божиќна цена</span>' : ''}</div>` : ''}<h3>${esc(n)}</h3><div class="who">${esc(w)}</div><div class="price">${esc(p)}${/ден/.test(p) ? ' <small>месечно</small>' : ''}</div>${was ? `<div class="was"><s><span class="sr">Претходна цена: </span>${esc(was)}</s><span class="off">−20%</span></div>` : ''}</div>`).join('')}</div><p>${esc(b.note)}</p><h2>Во секој пакет</h2><ul class="ticks">${b.incl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`
     return `<section><h2>${esc(b.h2)}</h2>${(b.p ?? []).map((x) => `<p>${esc(x)}</p>`).join('')}${b.ticks ? `<ul class="ticks">${b.ticks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${b.img ? `<figure${b.img.phone ? ' class="phone"' : ''}><img src="${b.img.src}" alt="${esc(b.img.alt)}" loading="lazy" decoding="async"><figcaption>${esc(b.img.alt)}. Вистински екран од демо-теретана со измислени членови.</figcaption></figure>` : ''}</section>`
   }
   const faq = pg.blocks.flatMap((b) => ('faq' in b ? b.faq : []))
@@ -36,7 +36,7 @@ function seoPage(pg: SeoPage): string {
       { '@type': 'ListItem', position: 1, name: 'Roster', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: pg.h1, item: url }] }),
     faq.length ? ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }) : '',
     pg.path === '/ceni/' ? ld({ '@context': 'https://schema.org', '@type': 'Product', name: 'Roster', description: pg.desc, brand: { '@type': 'Brand', name: 'Roster' },
-      offers: [['Старт', 1490], ['Стандард', 2490]].map(([n, p]) => ({ '@type': 'Offer', name: n, price: p, priceCurrency: 'MKD', url, availability: 'https://schema.org/InStock' })) }) : '',
+      offers: [['Старт', 1190], ['Стандард', 1990], ['Ланец', 3830]].map(([n, p]) => ({ '@type': 'Offer', name: n, price: p, priceCurrency: 'MKD', url, availability: 'https://schema.org/InStock' })) }) : '',
   ].join('\n')
   const others = SEO_PAGES.filter((x) => x.path !== pg.path)
   return `<!doctype html>

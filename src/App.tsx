@@ -617,6 +617,13 @@ const CLIENT_LOGOS = [
   { id: 'powerhouse-gym', name: 'Powerhouse Gym', w: 178, s: 1.5 },
 ]
 
+// the two Instagram slides in the members section, described per language
+const AWARD_ALT: Record<Lang, [string, string]> = {
+  mk: ['Дајте им причина да останат: најредовниот член добива маица со логото на теретаната и powered by Roster', 'Не дозволувајте да ве заборават: Roster сам му праќа порака на членот што не дошол одреден број дена'],
+  en: ['Give them a reason to stay: the most regular member wins a T-shirt with the gym’s logo and powered by Roster', 'Don’t let them forget: Roster messages a member who hasn’t come in for a set number of days'],
+  hr: ['Dajte im razlog da ostanu: najredovitiji član osvaja majicu s logom teretane i powered by Roster', 'Ne dopustite da zaborave: Roster sam šalje poruku članu koji nije došao određeni broj dana'],
+}
+
 const FI = {
   off: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 2l20 20" /><path d="M8.5 16.4a5 5 0 0 1 7 0" /><path d="M5 12.9a10 10 0 0 1 5.2-2.7" /><path d="M14.2 10.3A10 10 0 0 1 19 12.9" /><path d="M1.5 9.3a15 15 0 0 1 4.3-2.6" /><path d="M10.7 5.1A15 15 0 0 1 22.5 9.3" /><path d="M12 20h.01" /></svg>,
   qr: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="3.5" width="6" height="6" rx="1.2" /><rect x="14.5" y="3.5" width="6" height="6" rx="1.2" /><rect x="3.5" y="14.5" width="6" height="6" rx="1.2" /><path d="M14.5 14.5h2v2h-2zM18.5 18.5h2v2h-2zM18.5 14.5h2M14.5 19.5v1" /></svg>,
@@ -728,7 +735,7 @@ export default function App() {
 
         <section className="band kio">
           <div className="kio-grid">
-            <Reveal className="kio-photo"><img src="/photos/kiosk.webp" srcSet="/photos/kiosk-800.webp 800w, /photos/kiosk.webp 1600w" sizes="(max-width: 820px) 92vw, 50vw" alt={t.kio.alt} width={1600} height={1600} loading="lazy" decoding="async" /></Reveal>
+            <Reveal className="kio-photo"><img src={`/photos/kiosk${t.sx}.webp`} srcSet={`/photos/kiosk${t.sx}-800.webp 800w, /photos/kiosk${t.sx}.webp 1600w`} sizes="(max-width: 820px) 92vw, 50vw" alt={t.kio.alt} width={1600} height={1600} loading="lazy" decoding="async" /></Reveal>
             <Reveal delay={150} className="kio-copy">
               <p className="kicker">{t.kio.k}</p>
               <h2 className="title">{t.kio.t}</h2>
@@ -817,19 +824,18 @@ export default function App() {
         <MidCta t={t} />
 
         <section className="band award">
-          <div className={'award-grid' + (lang === 'mk' ? ' award-solo' : '')}>
+          <div className="award-grid award-solo">
             <Reveal className="award-copy">
               <p className="kicker">{t.awardK}</p>
               <h2 className="title">{t.awardT}</h2>
               <p>{t.awardP[0]}<b>{t.awardP[1]}</b>{t.awardP[2]}</p>
               <p className="muted">{t.awardM}</p>
             </Reveal>
-            {lang !== 'mk' && <Reveal delay={150}><Tilt className="tee-wrap"><Tee t={t} /></Tilt></Reveal>}
           </div>
-          {lang === 'mk' && (
+          {(
             <div className="award-slides">
-              <Reveal><img className="award-slide" src="/photos/clenovi-ig.webp" srcSet="/photos/clenovi-ig-540.webp 540w, /photos/clenovi-ig.webp 1080w" sizes="(max-width: 820px) 92vw, 560px" alt="Дајте им причина да останат: најредовниот член добива маица со логото на теретаната и powered by Roster" width={1080} height={1350} loading="lazy" decoding="async" /></Reveal>
-              <Reveal delay={120}><img className="award-slide" src="/photos/clenovi-ig-2.webp" srcSet="/photos/clenovi-ig-2-540.webp 540w, /photos/clenovi-ig-2.webp 1080w" sizes="(max-width: 820px) 92vw, 560px" alt="Не дозволувајте да ве заборават: Roster сам му праќа порака на членот што не дошол одреден број дена" width={1080} height={1350} loading="lazy" decoding="async" /></Reveal>
+              <Reveal><img className="award-slide" src={`/photos/clenovi-ig${t.sx}.webp`} srcSet={`/photos/clenovi-ig${t.sx}-540.webp 540w, /photos/clenovi-ig${t.sx}.webp 1080w`} sizes="(max-width: 820px) 92vw, 560px" alt={AWARD_ALT[lang][0]} width={1080} height={1350} loading="lazy" decoding="async" /></Reveal>
+              <Reveal delay={120}><img className="award-slide" src={`/photos/clenovi-ig-2${t.sx}.webp`} srcSet={`/photos/clenovi-ig-2${t.sx}-540.webp 540w, /photos/clenovi-ig-2${t.sx}.webp 1080w`} sizes="(max-width: 820px) 92vw, 560px" alt={AWARD_ALT[lang][1]} width={1080} height={1350} loading="lazy" decoding="async" /></Reveal>
             </div>
           )}
         </section>
