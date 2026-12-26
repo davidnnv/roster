@@ -764,15 +764,21 @@ export default function App() {
         <MidCta t={t} />
 
         <section className="band award">
-          <div className="award-grid">
+          <div className={'award-grid' + (lang === 'mk' ? ' award-solo' : '')}>
             <Reveal className="award-copy">
               <p className="kicker">{t.awardK}</p>
               <h2 className="title">{t.awardT}</h2>
               <p>{t.awardP[0]}<b>{t.awardP[1]}</b>{t.awardP[2]}</p>
               <p className="muted">{t.awardM}</p>
             </Reveal>
-            <Reveal delay={150}><Tilt className="tee-wrap"><Tee t={t} /></Tilt></Reveal>
+            {lang !== 'mk' && <Reveal delay={150}><Tilt className="tee-wrap"><Tee t={t} /></Tilt></Reveal>}
           </div>
+          {lang === 'mk' && (
+            <div className="award-slides">
+              <Reveal><img className="award-slide" src="/photos/clenovi-ig.webp" srcSet="/photos/clenovi-ig-540.webp 540w, /photos/clenovi-ig.webp 1080w" sizes="(max-width: 820px) 92vw, 560px" alt="Дајте им причина да останат: најредовниот член добива маица со логото на теретаната и powered by Roster" width={1080} height={1350} loading="lazy" decoding="async" /></Reveal>
+              <Reveal delay={120}><img className="award-slide" src="/photos/clenovi-ig-2.webp" srcSet="/photos/clenovi-ig-2-540.webp 540w, /photos/clenovi-ig-2.webp 1080w" sizes="(max-width: 820px) 92vw, 560px" alt="Не дозволувајте да ве заборават: Roster сам му праќа порака на членот што не дошол одреден број дена" width={1080} height={1350} loading="lazy" decoding="async" /></Reveal>
+            </div>
+          )}
         </section>
 
         <section className="band wall">
