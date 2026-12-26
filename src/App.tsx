@@ -3,6 +3,7 @@ import { SEO_PAGES } from '../seo-pages'
 import { LEGAL } from '../legal'
 import { PAGES } from '../seo.config'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { haptic, project, reducedMotion, rubberband, Spring, Tracker } from './spring'
 
 
@@ -612,6 +613,63 @@ function Toggles({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang; s
   )
 }
 
+/** Quick access to the sections on phones and tablets: a sheet from the top with the sections, language and theme. */
+const MENU: Record<Lang, { open: string; close: string; items: [string, string][] }> = {
+  mk: { open: 'Отвори мени', close: 'Затвори мени', items: [['Апликации', 'aplikacii'], ['Фискална каса', 'fiskalna'], ['Онлајн плаќање', 'online'], ['Понуда и цени', 'ponuda'], ['Клиенти', 'klienti'], ['Прашања', 'prasanja'], ['Контакт', 'kontakt']] },
+  en: { open: 'Open menu', close: 'Close menu', items: [['Apps', 'aplikacii'], ['Front desk payments', 'fiskalna'], ['Online payments', 'online'], ['Offer and pricing', 'ponuda'], ['Clients', 'klienti'], ['FAQ', 'prasanja'], ['Contact', 'kontakt']] },
+  hr: { open: 'Otvori izbornik', close: 'Zatvori izbornik', items: [['Aplikacije', 'aplikacii'], ['Fiskalizacija', 'fiskalna'], ['Online plaćanje', 'online'], ['Ponuda i cijene', 'ponuda'], ['Klijenti', 'klienti'], ['Pitanja', 'prasanja'], ['Kontakt', 'kontakt']] },
+}
+const MENU_ICONS: Record<string, ReactNode> = {
+  aplikacii: <><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></>,
+  fiskalna: <><path d="M6 2.5h12v19l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z" /><path d="M9 7.5h6M9 11h6M9 14.5h4" /></>,
+  online: <><rect x="2.5" y="5.5" width="19" height="13" rx="2.5" /><path d="M2.5 10h19M6.5 15h3" /></>,
+  ponuda: <><path d="M20.5 13.5 13.5 20.5a2 2 0 0 1-2.8 0L3 12.8V3h9.8l7.7 7.7a2 2 0 0 1 0 2.8z" /><circle cx="7.5" cy="7.5" r="1.3" /></>,
+  klienti: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.5a6.5 6.5 0 0 1 3 5.5" /></>,
+  prasanja: <><circle cx="12" cy="12" r="9.5" /><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9" /><path d="M12 17h.01" /></>,
+  kontakt: <><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" /><path d="m3 6 9 7 9-7" /></>,
+}
+function MobileMenu({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang; setLang: (l: Lang) => void; theme: Theme; setTheme: (x: Theme) => void }) {
+  const [open, setOpen] = useState(false)
+  const m = MENU[lang]
+  useEffect(() => {
+    if (!open) return
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    addEventListener('keydown', key)
+    return () => { document.body.style.overflow = prev; removeEventListener('keydown', key) }
+  }, [open])
+  const go = (id: string) => (e: { preventDefault(): void }) => {
+    e.preventDefault(); setOpen(false)
+    // wait for the scroll lock to lift, then glide to the section
+    requestAnimationFrame(() => { document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); history.replaceState(null, '', '#' + id) })
+  }
+  return (
+    <>
+      <button className={'burger' + (open ? ' on' : '')} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mmenu" aria-label={open ? m.close : m.open}><i /><i /><i /></button>
+      {createPortal(<>
+      <div className={'mmenu-back' + (open ? ' on' : '')} onClick={() => setOpen(false)} aria-hidden="true" />
+      <div id="mmenu" className={'mmenu' + (open ? ' on' : '')} role="dialog" aria-modal="true" aria-label={m.open} inert={!open}>
+        <button className="burger on mm-close" onClick={() => setOpen(false)} aria-label={m.close}><i /><i /><i /></button>
+        <nav className="mmenu-list">
+          {m.items.map(([n, id], i) => (
+            <a key={id} href={'#' + id} onClick={go(id)} style={{ transitionDelay: open ? 40 + i * 30 + 'ms' : '0ms' }}>
+              <span className="mm-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{MENU_ICONS[id]}</svg></span>
+              <span>{n}</span>
+              <svg className="mm-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 6 6 6-6 6" /></svg>
+            </a>
+          ))}
+        </nav>
+        <div className="mmenu-foot">
+          <Toggles t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
+          <a className="btn primary" href="#kontakt" onClick={go('kontakt')}>{t.sheet.t}</a>
+        </div>
+      </div>
+      </>, document.body)}
+    </>
+  )
+}
+
 const langPath = (l: Lang) => (l === 'mk' ? '/' : `/${l}/`)
 
 // Icons for "your data is yours": export to a spreadsheet, written guarantee, separated and locked
@@ -727,7 +785,7 @@ export default function App() {
           <span className="nav-pill" aria-hidden="true" style={navPill} />
           {t.nav.map(([n, id], i) => <a key={id} href={'#' + id} className={here === i ? 'here' : ''} aria-current={here === i ? 'location' : undefined}>{n}</a>)}
         </nav>
-        <span className="nav-right"><Toggles t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} /><a className="btn primary sm" href="#kontakt">{t.contact}</a></span>
+        <span className="nav-right"><Toggles t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} /><a className="btn primary sm" href="#kontakt">{t.contact}</a><MobileMenu t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} /></span>
       </header>
 
       <main id="top">
@@ -797,6 +855,7 @@ export default function App() {
               </Reveal>
               <Reveal delay={150} className="fis-visual"><FisVisual rc={t.rc} /></Reveal>
             </div>
+            <span id="online" className="anchor" aria-hidden="true" />
             <Reveal className="pay-row">
               <figure className="pay-photo">
                 <img src="/photos/elena-plakanje.webp" srcSet="/photos/elena-plakanje-720.webp 860w, /photos/elena-plakanje.webp 1424w" sizes="(max-width: 820px) 92vw, 440px" alt={PAY[lang].alt} width={1424} height={1780} loading="lazy" decoding="async" />
