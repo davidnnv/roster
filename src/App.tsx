@@ -591,6 +591,13 @@ function Toggles({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang; s
 
 const langPath = (l: Lang) => (l === 'mk' ? '/' : `/${l}/`)
 
+// Icons for "your data is yours": export to a spreadsheet, written guarantee, separated and locked
+const TRUST_ICONS = [
+  <svg key="x" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M12 11v6" /><path d="m9 14 3 3 3-3" /></svg>,
+  <svg key="g" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z" /><path d="m9 12 2 2 4-4" /></svg>,
+  <svg key="l" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /><path d="M12 14.5v2" /></svg>,
+]
+
 export default function App() {
   // each language has its own address: / Macedonian, /hr/ Croatian, /en/ English (see seo.config.ts)
   const [lang, setLangS] = useState<Lang>(() => {
@@ -860,7 +867,7 @@ export default function App() {
         <section className="band trust">
           <Reveal className="trust-inner">
             <h2 className="title">{t.trustT}</h2>
-            <div className="trust-grid">{t.trust.map(([h, d]) => <div key={h}><h3>{h}</h3><p>{d}</p></div>)}</div>
+            <div className="trust-grid">{t.trust.map(([h, d], i) => <div key={h}><span className="trust-ic" aria-hidden="true">{TRUST_ICONS[i]}</span><h3>{h}</h3><p>{d}</p></div>)}</div>
           </Reveal>
         </section>
 

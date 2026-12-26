@@ -145,6 +145,7 @@ a { color: inherit; }
 /* trust */
 .trust-inner { border-radius: 32px; padding: clamp(32px, 5vw, 64px); background: var(--trust-bg); color: var(--trust-fg); }
 .trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.trust-ic { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 16px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, var(--or2), var(--or)); box-shadow: 0 10px 24px -12px var(--or); }
 .trust-grid h3 { font-size: 21px; margin: 0 0 8px; }
 .trust-grid p { margin: 0; color: var(--trust-p); }
 
