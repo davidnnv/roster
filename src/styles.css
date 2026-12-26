@@ -373,6 +373,7 @@ a { color: inherit; }
 
 
 .photos-head { max-width: 720px; margin: 0 auto 28px; text-align: center; }
+.wall-consent { margin-top: 14px; font-size: 13px; color: var(--mute); font-style: italic; }
 .photos-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 24px); }
 .photos-row .photo { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1075; object-fit: cover; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 30px 60px -32px rgba(0,0,0,.5); }
 .photos-row > :nth-child(2) .photo { transform: translateY(-18px); }

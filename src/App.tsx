@@ -624,6 +624,13 @@ const AWARD_ALT: Record<Lang, [string, string]> = {
   hr: ['Dajte im razlog da ostanu: najredovitiji član osvaja majicu s logom teretane i powered by Roster', 'Ne dopustite da zaborave: Roster sam šalje poruku članu koji nije došao određeni broj dana'],
 }
 
+// the people in the wall photos agreed to be shown on this website
+const WALL_CONSENT: Record<Lang, string> = {
+  mk: 'Луѓето на сликите се согласија да бидат прикажани на нашиот сајт.',
+  en: 'The people in these photos agreed to be shown on our website.',
+  hr: 'Osobe na fotografijama pristale su biti prikazane na našoj stranici.',
+}
+
 const FI = {
   off: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 2l20 20" /><path d="M8.5 16.4a5 5 0 0 1 7 0" /><path d="M5 12.9a10 10 0 0 1 5.2-2.7" /><path d="M14.2 10.3A10 10 0 0 1 19 12.9" /><path d="M1.5 9.3a15 15 0 0 1 4.3-2.6" /><path d="M10.7 5.1A15 15 0 0 1 22.5 9.3" /><path d="M12 20h.01" /></svg>,
   qr: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="3.5" width="6" height="6" rx="1.2" /><rect x="14.5" y="3.5" width="6" height="6" rx="1.2" /><rect x="3.5" y="14.5" width="6" height="6" rx="1.2" /><path d="M14.5 14.5h2v2h-2zM18.5 18.5h2v2h-2zM18.5 14.5h2M14.5 19.5v1" /></svg>,
@@ -645,6 +652,13 @@ const featIcons = (lang: Lang) => [FI.off, FI.qr, FI.till, FI.key, FI.bag, FI.ca
 
 export default function App() {
   const [featAll, setFeatAll] = useState(false)
+  // on phones the gym photos scroll sideways: start on the middle one, with the others to either side
+  const photosRow = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const row = photosRow.current, mid = row?.children[1] as HTMLElement | undefined
+    if (!row || !mid || row.scrollWidth <= row.clientWidth) return
+    row.scrollLeft = mid.offsetLeft - (row.clientWidth - mid.offsetWidth) / 2
+  }, [])
   // each language has its own address: / Macedonian, /hr/ Croatian, /en/ English (see seo.config.ts)
   const [lang, setLangS] = useState<Lang>(() => {
     const ok = (v: string | null) => (LANGS.some((l) => l[0] === v) ? (v as Lang) : null)
@@ -848,6 +862,7 @@ export default function App() {
               <h2 className="title">{t.wallT}</h2>
               <p>{t.wallP}</p>
               <p className="muted">{t.wallM}</p>
+              <p className="wall-consent">{WALL_CONSENT[lang]}</p>
             </Reveal>
           </div>
         </section>
@@ -858,7 +873,7 @@ export default function App() {
             <h2 className="title">{t.photosT}</h2>
             <p className="muted">{t.photosP}</p>
           </Reveal>
-          <div className="photos-row">
+          <div className="photos-row" ref={photosRow}>
             {['team-elena-1', 'team-elena-2', 'team-angela'].map((n, i) => (
               <Reveal key={n} delay={i * 120}><img className="photo" src={`/shots/${n}.webp`} alt={t.photosAlt[i]} width={720} height={1075} loading="lazy" decoding="async" /></Reveal>
             ))}
