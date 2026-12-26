@@ -477,7 +477,11 @@ a { color: inherit; }
 
 @media (max-width: 860px) {
   .apps-grid, .fis-grid { grid-template-columns: 1fr; }
-  .app-shot { height: 240px; }
+  .app-shot { height: 300px; }
+  /* phones: show the screens bigger, cropped instead of shrunk */
+  .app-shot.phone img { width: 66%; max-width: 270px; margin-bottom: -70%; }
+  .app-shot.desk { padding: 0; align-items: flex-start; justify-content: flex-start; }
+  .app-shot.desk img { flex: none; width: 170%; max-width: none; height: auto; object-fit: initial; border-radius: 0; }
 }
 
 .hero h1 .h1-sub { display: block; margin-top: .18em; font-size: .52em; line-height: 1.12; color: var(--or); letter-spacing: -0.025em; }
