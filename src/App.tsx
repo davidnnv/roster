@@ -24,7 +24,7 @@ const T = {
     sx: '', perMo: 'месечно',
     ctry: { k: 'Каде работи Roster', t: 'Една апликација, прилагодена за секоја земја', p: 'Јазикот, валутата и сметките се по правилата на земјата каде е вашата теретана.',
       list: [
-        { id: 'mk', name: 'Македонија', st: 'Активни корисници', p: 'На македонски, во денари. Фискалната сметка се печати на печатачот Synergy на рецепција, и кога наплаќате од телефон.', alt: 'Тренерка во теретана со маица Roster' },
+        { id: 'mk', name: 'Македонија', st: 'Активни корисници', p: 'На македонски, во денари. Фискалната сметка се печати на печатачот Synergy на рецепција, и кога наплаќате од телефон.', alt: 'Вежбачка во Roster маица позира во теретана' },
         { id: 'hr', name: 'Хрватска', st: 'Активни корисници', p: 'На хрватски, во евра. Секоја сметка оди до Даночната управа и добива ЈИР, без фискална каса.', alt: 'Вежбачка во Roster маица позира на влезот од теретана' },
         { id: 'us', name: 'САД', st: 'Активни корисници', p: 'На англиски, во долари. Автоматско плаќање на членарината со картичка преку Stripe и данок на промет што го поставувате вие.', alt: 'Вежбачка со маица Roster прави искорак со дамбели' },
       ] },
@@ -134,7 +134,7 @@ const T = {
     sx: '-en', perMo: '/ month',
     ctry: { k: 'Where Roster works', t: 'One app, made for each country', p: 'Language, currency and receipts follow the rules of the country your gym is in.',
       list: [
-        { id: 'mk', name: 'North Macedonia', st: 'Active users', p: 'In Macedonian, in denars. The fiscal receipt prints on the Synergy printer at the front desk, also when you charge from a phone.', alt: 'A trainer in a gym wearing a Roster T-shirt' },
+        { id: 'mk', name: 'North Macedonia', st: 'Active users', p: 'In Macedonian, in denars. The fiscal receipt prints on the Synergy printer at the front desk, also when you charge from a phone.', alt: 'A woman in a Roster T-shirt posing in a gym' },
         { id: 'hr', name: 'Croatia', st: 'Active users', p: 'In Croatian, in euros. Every receipt goes to the Tax Administration and gets a JIR, with no fiscal register.', alt: 'A member in a Roster T-shirt posing at a gym entrance' },
         { id: 'us', name: 'United States', st: 'Active users', p: 'In English, in dollars. Members pay automatically by card through Stripe, and Roster adds the sales tax you set.', alt: 'A woman in a Roster T-shirt doing lunges with dumbbells' },
       ] },
@@ -244,7 +244,7 @@ const T = {
     sx: '-hr', perMo: 'mjesečno',
     ctry: { k: 'Gdje radi Roster', t: 'Jedna aplikacija, prilagođena svakoj zemlji', p: 'Jezik, valuta i računi prate pravila zemlje u kojoj je vaša teretana.',
       list: [
-        { id: 'mk', name: 'Sjeverna Makedonija', st: 'Aktivni korisnici', p: 'Na makedonskom, u denarima. Fiskalni račun ispisuje se na Synergy pisaču na recepciji, i kad naplaćujete s mobitela.', alt: 'Trenerica u teretani u majici Roster' },
+        { id: 'mk', name: 'Sjeverna Makedonija', st: 'Aktivni korisnici', p: 'Na makedonskom, u denarima. Fiskalni račun ispisuje se na Synergy pisaču na recepciji, i kad naplaćujete s mobitela.', alt: 'Vježbačica u majici Roster pozira u teretani' },
         { id: 'hr', name: 'Hrvatska', st: 'Aktivni korisnici', p: 'Na hrvatskom, u eurima. Svaki račun ide Poreznoj upravi i dobiva JIR, bez fiskalne blagajne.', alt: 'Vježbačica u majici Roster pozira na ulazu u teretanu' },
         { id: 'us', name: 'SAD', st: 'Aktivni korisnici', p: 'Na engleskom, u dolarima. Članovi plaćaju automatski karticom preko Stripea, a Roster dodaje porez na promet koji postavite.', alt: 'Vježbačica u majici Roster radi iskorak s bučicama' },
       ] },
