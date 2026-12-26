@@ -682,7 +682,7 @@ export default function App() {
 
         <section className="band kio">
           <div className="kio-grid">
-            <Reveal className="kio-photo"><img src="/photos/kiosk.webp" srcSet="/photos/kiosk-800.webp 800w, /photos/kiosk.webp 1600w" sizes="(max-width: 820px) 92vw, 50vw" alt={t.kio.alt} width={1600} height={1067} loading="lazy" decoding="async" /></Reveal>
+            <Reveal className="kio-photo"><img src="/photos/kiosk.webp" srcSet="/photos/kiosk-800.webp 800w, /photos/kiosk.webp 1472w" sizes="(max-width: 820px) 92vw, 50vw" alt={t.kio.alt} width={1472} height={1472} loading="lazy" decoding="async" /></Reveal>
             <Reveal delay={150} className="kio-copy">
               <p className="kicker">{t.kio.k}</p>
               <h2 className="title">{t.kio.t}</h2>
