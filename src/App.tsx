@@ -634,15 +634,13 @@ function MobileMenu({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang
   useEffect(() => {
     if (!open) return
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
     addEventListener('keydown', key)
-    return () => { document.body.style.overflow = prev; removeEventListener('keydown', key) }
+    return () => removeEventListener('keydown', key)
   }, [open])
   const go = (id: string) => (e: { preventDefault(): void }) => {
     e.preventDefault(); setOpen(false)
     // wait for the scroll lock to lift, then glide to the section
-    requestAnimationFrame(() => { document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); history.replaceState(null, '', '#' + id) })
+    setTimeout(() => { document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }); history.replaceState(null, '', '#' + id) }, 60)
   }
   return (
     <>
@@ -652,8 +650,8 @@ function MobileMenu({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang
       <div id="mmenu" className={'mmenu' + (open ? ' on' : '')} role="dialog" aria-modal="true" aria-label={m.open} inert={!open}>
         <button className="burger on mm-close" onClick={() => setOpen(false)} aria-label={m.close}><i /><i /><i /></button>
         <nav className="mmenu-list">
-          {m.items.map(([n, id], i) => (
-            <a key={id} href={'#' + id} onClick={go(id)} style={{ transitionDelay: open ? 40 + i * 30 + 'ms' : '0ms' }}>
+          {m.items.map(([n, id]) => (
+            <a key={id} href={'#' + id} onClick={go(id)}>
               <span className="mm-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{MENU_ICONS[id]}</svg></span>
               <span>{n}</span>
               <svg className="mm-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 6 6 6-6 6" /></svg>

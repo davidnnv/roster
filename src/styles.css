@@ -658,22 +658,22 @@ a { color: inherit; }
 
 /* Mobile and tablet menu: a glass sheet from the top */
 .anchor { display: block; position: relative; top: -10px; }
-.burger { display: none; position: relative; z-index: 31; width: 42px; height: 42px; border: 0; border-radius: 999px; background: var(--ghost2); color: var(--fg); cursor: pointer; padding: 0; }
-.burger i { position: absolute; left: 12px; right: 12px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .45s var(--spring), opacity .2s ease; }
+.burger { display: none; position: relative; z-index: 31; touch-action: manipulation; -webkit-tap-highlight-color: transparent; width: 42px; height: 42px; border: 0; border-radius: 999px; background: var(--ghost2); color: var(--fg); cursor: pointer; padding: 0; }
+.burger i { position: absolute; left: 12px; right: 12px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .18s ease, opacity .12s linear; }
 .burger i:nth-child(1) { top: 14px; } .burger i:nth-child(2) { top: 20px; } .burger i:nth-child(3) { top: 26px; }
 .burger.on i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .burger.on i:nth-child(2) { opacity: 0; }
 .burger.on i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.mmenu-back { position: fixed; inset: 0; z-index: 29; background: rgba(0, 0, 0, .28); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
-.mmenu-back.on { opacity: 1; pointer-events: auto; }
-.mmenu { position: fixed; z-index: 30; left: 10px; right: 10px; top: 10px; max-height: calc(100dvh - 20px); overflow-y: auto; overscroll-behavior: contain; padding: 66px 14px 16px; border-radius: 28px; background: color-mix(in srgb, var(--bg) 80%, transparent); -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%); border: 1px solid var(--line); box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .5); transform-origin: top right; transform: translateY(-12px) scale(.96); opacity: 0; pointer-events: none; transition: transform .45s var(--spring), opacity .25s ease; }
-.mmenu.on { transform: none; opacity: 1; pointer-events: auto; }
+.mmenu-back { position: fixed; inset: 0; z-index: 29; background: rgba(0, 0, 0, .32); opacity: 0; visibility: hidden; transition: opacity .16s linear, visibility 0s .16s; touch-action: none; }
+.mmenu-back.on { opacity: 1; visibility: visible; transition: opacity .16s linear; }
+.mmenu { position: fixed; z-index: 30; left: 10px; right: 10px; top: 10px; max-height: calc(100dvh - 20px); overflow-y: auto; overscroll-behavior: contain; padding: 66px 14px 16px; border-radius: 28px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .45); transform-origin: top right; transform: translate3d(0, -8px, 0) scale(.97); opacity: 0; visibility: hidden; transition: transform .18s cubic-bezier(.2, .8, .2, 1), opacity .14s linear, visibility 0s .18s; contain: layout paint; }
+.mmenu.on { transform: none; opacity: 1; visibility: visible; transition: transform .18s cubic-bezier(.2, .8, .2, 1), opacity .14s linear; }
 .mmenu-list { display: flex; flex-direction: column; }
 .mm-close { position: absolute; top: 12px; right: 12px; display: inline-block !important; }
 .mmenu .mm-close i { transition: none; }
-.mmenu-list a { display: flex; align-items: center; gap: 14px; padding: 12px 10px; border-radius: 16px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 17px; opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .4s var(--spring), background .2s ease; }
-.mmenu.on .mmenu-list a { opacity: 1; transform: none; }
-.mmenu-list a:active, .mmenu-list a:hover { background: var(--ghost2); }
+.mmenu-list a { display: flex; align-items: center; gap: 14px; padding: 12px 10px; border-radius: 16px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 17px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.mmenu-list a:active { background: var(--ghost2); }
+@media (hover: hover) { .mmenu-list a:hover { background: var(--ghost2); } }
 .mm-ic { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 12px; background: color-mix(in srgb, var(--kick) 14%, transparent); color: var(--kick); }
 .mmenu-list a > span:nth-child(2) { flex: 1; }
 .mm-go { color: var(--mute); }
@@ -686,8 +686,7 @@ a { color: inherit; }
 }
 @media (max-width: 560px) { .mmenu { left: 10px; width: auto; } }
 @media (min-width: 1001px) { .mmenu, .mmenu-back { display: none; } }
-@media (prefers-reduced-motion: reduce) { .mmenu, .mmenu-list a, .burger i { transition: opacity .2s ease; } .mmenu { transform: none; } .mmenu-list a { transform: none; } }
-@media (prefers-reduced-transparency: reduce) { .mmenu { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { .mmenu, .mmenu.on, .burger i { transition: none; } .mmenu { transform: none; } }
 .mmenu .lang-menu { top: auto; bottom: calc(100% + 8px); left: 0; right: auto; transform-origin: bottom left; }
 .tog-lang { display: inline-flex; align-items: center; gap: 6px; padding: 0 11px; font-weight: 600; text-transform: lowercase; }
 .tog-lang svg { animation: none; opacity: .85; }
