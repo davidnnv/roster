@@ -860,12 +860,7 @@ export default function App() {
               <Reveal delay={150} className="fis-visual"><FisVisual rc={t.rc} /></Reveal>
             </div>
             <span id="online" className="anchor" aria-hidden="true" />
-            <Reveal className="pay-row">
-              <figure className="pay-photo">
-                <img src="/photos/elena-plakanje.webp" srcSet="/photos/elena-plakanje-720.webp 860w, /photos/elena-plakanje.webp 1424w" sizes="(max-width: 820px) 92vw, 440px" alt={PAY[lang].alt} width={1424} height={1780} loading="lazy" decoding="async" />
-                <span className="pay-shade" aria-hidden="true" />
-                <div className="pay-notif" aria-hidden="true"><img src="/roster-ic.svg" alt="" width={31} height={31} /><div><div className="pn-h"><b>Roster</b><span>{PAY[lang].now}</span></div><div className="pn-t">✅ {PAY[lang].paid}</div><div className="pn-m">{PAY[lang].msg}</div></div></div>
-              </figure>
+            <Reveal className="pay-row solo">
               <div className="pay-copy">
                 <p className="kicker">{PAY[lang].k}</p>
                 <h3 className="title">{PAY[lang].h}</h3>
