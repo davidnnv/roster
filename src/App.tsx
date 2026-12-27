@@ -248,7 +248,7 @@ const T = {
     ctry: { k: 'Gdje radi Roster', t: 'Jedna aplikacija, prilagođena svakoj zemlji', p: 'Jezik, valuta i računi prate pravila zemlje u kojoj je vaša teretana.',
       list: [
         { id: 'mk', name: 'Sjeverna Makedonija', st: 'Aktivni korisnici', p: 'Na makedonskom, u denarima. Fiskalni račun ispisuje se na Synergy pisaču na recepciji, i kad naplaćujete s mobitela.', alt: 'Roster majica, Sjeverna Makedonija' },
-        { id: 'hr', name: 'Hrvatska', st: 'Aktivni korisnici', p: 'Na hrvatskom, u eurima. Svaki račun ide Poreznoj upravi i dobiva JIR, bez fiskalne blagajne.', alt: 'Roster majica, Hrvatska' },
+        { id: 'hr', name: 'Hrvatska', st: 'Aktivni korisnici', p: 'Na hrvatskom, u eurima. Svaki račun ide Poreznoj upravi i dobiva JIR, bez fiskalne blagajne. OIB zaposlenika unosi se u aplikaciju.', alt: 'Roster majica, Hrvatska' },
         { id: 'us', name: 'SAD', st: 'Aktivni korisnici', p: 'Na engleskom, u dolarima. Članovi plaćaju automatski karticom preko Stripea, a Roster dodaje porez na promet koji postavite.', alt: 'Roster majica, SAD' },
       ] },
     nav: [["Aplikacije", "aplikacii"], ["Fiskalizacija", "fiskalna"], ["Početak", "pocetok"], ["Ponuda", "ponuda"], ["Pitanja", "prasanja"]] as [string, string][], contact: 'Kontakt', home: 'Roster, početna',
