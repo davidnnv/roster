@@ -860,7 +860,12 @@ export default function App() {
               <Reveal delay={150} className="fis-visual"><FisVisual rc={t.rc} /></Reveal>
             </div>
             <span id="online" className="anchor" aria-hidden="true" />
-            <Reveal className="pay-row solo">
+            <Reveal className="pay-row">
+              <figure className="pay-photo">
+                <img src="/photos/elena-plakanje.webp" srcSet="/photos/elena-plakanje-720.webp 860w, /photos/elena-plakanje.webp 1424w" sizes="(max-width: 820px) 92vw, 440px" alt={PAY[lang].alt} width={1424} height={1780} loading="lazy" decoding="async" />
+                <span className="pay-shade" aria-hidden="true" />
+                <div className="pay-notif" aria-hidden="true"><img src="/roster-ic.svg" alt="" width={31} height={31} /><div><div className="pn-h"><b>Roster</b><span>{PAY[lang].now}</span></div><div className="pn-t">✅ {PAY[lang].paid}</div><div className="pn-m">{PAY[lang].msg}</div></div></div>
+              </figure>
               <div className="pay-copy">
                 <p className="kicker">{PAY[lang].k}</p>
                 <h3 className="title">{PAY[lang].h}</h3>
@@ -1045,8 +1050,12 @@ export default function App() {
         </section>
 
         <section id="kontakt" className="band contact">
-          <div className="contact-grid solo">
-            <Reveal className="contact-inner">
+          <div className="contact-grid">
+            <Reveal className="contact-photo">
+              <img src="/photos/elena-kontakt.webp" srcSet="/photos/elena-kontakt-720.webp 720w, /photos/elena-kontakt.webp 1080w" sizes="(max-width: 820px) 92vw, 420px" alt={ASK[lang].alt} width={1080} height={1350} loading="lazy" decoding="async" />
+              <span className="contact-chip">{ASK[lang].chip}</span>
+            </Reveal>
+            <Reveal delay={120} className="contact-inner">
               <h2 id="pocni">{t.endT}</h2>
               <p className="lead">{t.endP}</p>
               <ContactForm t={t} />
