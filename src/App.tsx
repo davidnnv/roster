@@ -421,6 +421,9 @@ function CallButton({ t, big }: { t: Dict; big?: boolean }) {
 
 // what the form data is used for, next to the form, with a link to the privacy policy
 /** Online membership payments: the photo with an iPhone-style notification, and the honest status (live in the US, next at home). */
+// "Where Roster works" cards: each card always in its own country's language, whatever the page language
+const CTRY_LANG: [string, Lang][] = [['mk', 'mk'], ['hr', 'hr'], ['us', 'en']]
+
 const PAY: Record<Lang, { k: string; h: string; p: string; ticks: string[]; go: string; now: string; paid: string; msg: string; alt: string }> = {
   mk: { k: 'Онлајн плаќање', h: 'Членарината се плаќа од телефон, по желба', p: 'Веќе работи кај нашите клиенти во САД. За Македонија го поврзуваме преку вашата банка. Не е задолжително, вие одлучувате дали ќе го вклучите.', ticks: ['Членот плаќа со картичка, од апликацијата', 'Автоматска обнова пред да истече членарината', 'Членот го откажува кога сака, со едно копче', 'Парите одат директно на сметката на теретаната'], go: 'Пријавете интерес', now: 'сега', paid: 'Платено. Важи до 28 јануари.', msg: 'Членарината е обновена. Влегуваш со QR‑кодот, како и секогаш.', alt: 'Елена се смее, со микрофон во теретана' },
   en: { k: 'Online payments', h: 'Members pay from their phone, if you want', p: 'Already live at our clients in the US. It is optional: you decide whether to turn it on for your gym.', ticks: ['Members pay by card in the app', 'Automatic renewal before the membership runs out', 'Members cancel anytime with one tap', 'The money goes straight to the gym’s account'], go: 'Ask about it', now: 'now', paid: 'Paid. Valid until January 28.', msg: 'Your membership is renewed. Check in with your QR code, as always.', alt: 'Elena smiling, holding a microphone in a gym' },
@@ -990,9 +993,9 @@ export default function App() {
             <p className="muted cl-sub">{t.ctry.p}</p>
           </Reveal>
           <div className="ctry-grid">
-            {t.ctry.list.map((c, n) => (
+            {CTRY_LANG.map(([id, l], n) => { const c = T[l].ctry.list.find((x) => x.id === id)!; return (
               <Reveal key={c.id} delay={n * 120}>
-                <figure className={'ctry-card' + (c.id === (lang === 'en' ? 'us' : lang) ? ' here' : '')}>
+                <figure lang={l === 'en' ? 'en' : l} className={'ctry-card' + (c.id === (lang === 'en' ? 'us' : lang) ? ' here' : '')}>
                   <img src={`/photos/country-${c.id}.webp`} alt={c.alt} width={720} height={1290} loading="lazy" decoding="async" />
                   <figcaption className="ctry-glass">
                     <span className="ctry-head"><b>{c.name}</b><em>{c.st}</em></span>
@@ -1000,7 +1003,7 @@ export default function App() {
                   </figcaption>
                 </figure>
               </Reveal>
-            ))}
+            ) })}
           </div>
         </section>
 
