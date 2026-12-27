@@ -699,3 +699,4 @@ a { color: inherit; }
 .tier-inc li::before { content: ''; position: absolute; left: 0; top: 2px; width: 17px; height: 17px; border-radius: 50%; background: currentColor; opacity: .14; }
 .tier-inc li::after { content: ''; position: absolute; left: 5px; top: 6px; width: 7px; height: 4px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
 .pay-row.solo { grid-template-columns: minmax(0, 720px); }
+.lk-note { margin: 12px 4px 0; font-size: 14px; line-height: 1.45; color: var(--mute); text-align: center; }
