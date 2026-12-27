@@ -74,7 +74,7 @@ ${pg.blocks.map(block).join('\n')}
 <aside class="cta"><h2>Пробајте го Roster бесплатно</h2><p>Првиот месец е бесплатен, без картичка и без обврска. Закажете средба од 15 минути во вашата теретана, или пишете ни на <a class="mail" href="mailto:iomysagency@gmail.com">iomysagency@gmail.com</a>.</p><a class="btn" href="/#kontakt">Закажи бесплатна средба</a></aside>
 <nav class="more" aria-label="Повеќе за Roster"><a href="/">Roster<span>Софтвер за теретани со фискална каса</span></a>${others.map((x) => `<a href="${x.path}">${esc(x.h1)}<span>${esc(x.desc.split(':')[0])}</span></a>`).join('')}</nav>
 </main>
-<footer class="foot"><span>© 2026 iomys · Скопје · Направено во Македонија</span><a href="mailto:iomysagency@gmail.com">iomysagency@gmail.com</a></footer>
+<footer class="foot"><span>© 2026 iomys · Направено во Македонија</span><a href="mailto:iomysagency@gmail.com">iomysagency@gmail.com</a></footer>
 </body>
 </html>
 `
