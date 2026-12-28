@@ -680,6 +680,32 @@ function MobileMenu({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang
 const langPath = (l: Lang) => (l === 'mk' ? '/' : `/${l}/`)
 
 // Icons for "your data is yours": export to a spreadsheet, written guarantee, separated and locked
+function ParallaxBg() {
+  const box = useRef<HTMLDivElement>(null)
+  const img = useRef<HTMLImageElement>(null)
+  useEffect(() => {
+    if (reducedMotion()) return
+    let raf = 0
+    const tick = () => {
+      raf = 0
+      const el = box.current, im = img.current
+      if (!el || !im) return
+      const r = el.getBoundingClientRect(), vh = innerHeight
+      if (r.bottom < -100 || r.top > vh + 100) return
+      im.style.transform = `translate3d(0, ${((r.top + r.height / 2 - vh / 2) * -0.22).toFixed(1)}px, 0)`
+    }
+    const on = () => { if (!raf) raf = requestAnimationFrame(tick) }
+    tick()
+    addEventListener('scroll', on, { passive: true }); addEventListener('resize', on)
+    return () => { removeEventListener('scroll', on); removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf) }
+  }, [])
+  return (
+    <div ref={box} className="px-bg" aria-hidden="true">
+      <img ref={img} src="/photos/elena-pozadina.webp" srcSet="/photos/elena-pozadina-800.webp 900w, /photos/elena-pozadina.webp 1696w" sizes="100vw" alt="" width={1696} height={2528} loading="lazy" decoding="async" />
+    </div>
+  )
+}
+
 const TRUST_ICONS = [
   <svg key="x" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M12 11v6" /><path d="m9 14 3 3 3-3" /></svg>,
   <svg key="g" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z" /><path d="m9 12 2 2 4-4" /></svg>,
@@ -1007,7 +1033,8 @@ export default function App() {
           </div>
         </section>
 
-        <section id="pocetok" className="band">
+        <section id="pocetok" className="band px-sec">
+          <ParallaxBg />
           <Reveal><h2 className="title">{t.stepsT}</h2></Reveal>
           <ol className="steps">
             {t.steps.map(([h, d], i) => <Reveal key={h} delay={i * 100}><li><span className="snum">{i + 1}</span><h3>{h}</h3><p>{d}</p></li></Reveal>)}
