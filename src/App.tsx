@@ -89,6 +89,7 @@ const T = {
     wallMock4: {"who": "Martin Z.", "av": "MZ", "ago": "пред 35 мин", "inT": "Влез 20:10", "month": "6. посета овој месец", "weeks": "🔥 2 недели по ред", "cap": "", "aria": "Ѕид на денот, слика 1"},
     wallMock5: {"who": "Alex J.", "av": "AJ", "ago": "пред 2 часа", "inT": "Влез 17:30", "month": "12. посета овој месец", "weeks": "🔥 4 недели по ред", "cap": "KONECNO", "aria": "Ѕид на денот, слика 2"},
     wallMock3: { who: 'Mila K.', av: 'MK', ago: 'пред 20 мин', inT: 'Влез 19:05', month: '9. посета овој месец', weeks: '🔥 3 недели по ред', cap: 'Back day', aria: 'Ѕид на денот, слика 3' },
+    wallMock6: { who: 'Sara M.', av: 'SM', ago: 'пред 15 мин', inT: 'Влез 07:15', month: '11. посета овој месец', weeks: '🔥 5 недели по ред', cap: 'Leg day ✔', aria: 'Ѕид на денот, слика 5' },
     wallMock2: { who: 'Reception', av: 'R', ago: 'пред 1 час', inT: 'Влез 06:25', month: '21. посета овој месец', weeks: '🔥 9 недели по ред', cap: 'Тренинг пред смена', aria: 'Ѕид на денот, слика 4' },
     wallMock: { who: 'Тимот на noLMTS', av: 'NL', ago: 'пред 5 мин', inT: 'Влез 18:40', month: '14. посета овој месец', weeks: '🔥 6 недели по ред', cap: 'Тројцата пред тренинг', aria: 'Ѕид на денот, слика 5' },
     tee: { title: 'Member of the Quarter', month: 'Winner of Q4 2026', name: '@ime.na.clenot', logo1: 'Логото на', logo2: 'теретаната', aria: 'Member of the Quarter маичка' },
@@ -201,6 +202,7 @@ const T = {
     wallMock5: {"who": "Alex J.", "av": "AJ", "ago": "2 h ago", "inT": "In 17:30", "month": "visit 12 this month", "weeks": "🔥 4 weeks in a row", "cap": "KONECNO", "aria": "Wall of the day, photo 2"},
     wallMock3: { who: 'Mila K.', av: 'MK', ago: '20 min ago', inT: 'In 19:05', month: 'visit 9 this month', weeks: '🔥 3 weeks in a row', cap: 'Back day', aria: 'Wall of the day, photo 3' },
     wallMock2: { who: 'Reception', av: 'R', ago: '1 h ago', inT: 'In 06:25', month: 'visit 21 this month', weeks: '🔥 9 weeks in a row', cap: 'A workout before my shift', aria: 'Wall of the day, photo 4' },
+    wallMock6: { who: 'Sara M.', av: 'SM', ago: '15 min ago', inT: 'In 07:15', month: 'visit 11 this month', weeks: '🔥 5 weeks in a row', cap: 'Leg day ✔', aria: 'Wall of the day, photo 5' },
     wallMock: { who: 'The noLMTS team', av: 'NL', ago: '5 min ago', inT: 'In 18:40', month: 'visit 14 this month', weeks: '🔥 6 weeks in a row', cap: 'The three of us before training', aria: 'Wall of the day, photo 5' },
     tee: { title: 'Member of the Quarter', month: 'Winner of Q4 2026', name: '@member.name', logo1: 'Your gym’s', logo2: 'logo', aria: 'Member of the Quarter T-shirt' },
     stepsT: 'From notebook to Roster in one day',
@@ -312,6 +314,7 @@ const T = {
     wallMock5: {"who": "Alex J.", "av": "AJ", "ago": "prije 2 sata", "inT": "Ulaz 17:30", "month": "12. dolazak ovaj mjesec", "weeks": "🔥 4 tjedna zaredom", "cap": "KONECNO", "aria": "Zid dana, fotografija 2"},
     wallMock3: { who: 'Mila K.', av: 'MK', ago: 'prije 20 min', inT: 'Ulaz 19:05', month: '9. dolazak ovaj mjesec', weeks: '🔥 3 tjedna zaredom', cap: 'Dan za leđa', aria: 'Zid dana, fotografija 3' },
     wallMock2: { who: 'Recepcija', av: 'R', ago: 'prije 1 h', inT: 'Ulaz 06:25', month: '21. dolazak ovaj mjesec', weeks: '🔥 9 tjedana zaredom', cap: 'Trening prije smjene', aria: 'Zid dana, fotografija 4' },
+    wallMock6: { who: 'Sara M.', av: 'SM', ago: 'prije 15 min', inT: 'Ulaz 07:15', month: '11. dolazak ovaj mjesec', weeks: '🔥 5 tjedana zaredom', cap: 'Leg day ✔', aria: 'Zid dana, fotografija 5' },
     wallMock: { who: 'Tim noLMTS', av: 'NL', ago: 'prije 5 min', inT: 'Ulaz 18:40', month: '14. dolazak ovaj mjesec', weeks: '🔥 6 tjedana zaredom', cap: 'Nas troje prije treninga', aria: 'Zid dana, fotografija 5' },
     tee: { title: 'Član tromjesečja', month: 'Pobjednik Q4 2026', name: '@ime.clana', logo1: 'Logo vaše', logo2: 'teretane', aria: 'Majica za člana tromjesečja' },
     stepsT: 'Od bilježnice do Rostera u jednom danu',
@@ -1263,10 +1266,11 @@ function WallMock({ t }: { t: Dict }) {
   const posts = [
     { ...t.wallMock4, img: '/shots/wall-martin.webp', fire: 7, ar: '415 / 739', w: 415, h: 739 },
     { ...t.wallMock2, img: '/shots/wall-recep.webp', fire: 9, ar: '335 / 597', w: 670, h: 1194 },
+    { ...t.wallMock6, img: '/shots/wall-sara.webp', fire: 14, ar: '4 / 5', w: 830, h: 1038 },
     { ...t.wallMock5, img: '/shots/wall-alex.webp', fire: 23, ar: '463 / 662', w: 463, h: 662 },
     { ...t.wallMock3, img: '/shots/wall-back.webp', fire: 18, ar: '415 / 739', w: 830, h: 1478 },
   ]
-  const [front, setFront] = useState(1)
+  const [front, setFront] = useState(2)
   // the front post follows the finger sideways; a flick sends it behind and brings the next one forward
   const els = useRef<(HTMLElement | null)[]>([])
   const springs = useRef<Spring[]>([])
