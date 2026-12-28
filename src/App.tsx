@@ -1059,7 +1059,14 @@ export default function App() {
         </section>
 
         <section id="prasanja" className="band faq">
-          <Reveal><h2 className="title">{t.faqT}</h2></Reveal>
+          <Reveal className="faq-head">
+            <h2 className="title">{t.faqT}</h2>
+            <span className="faq-elena" aria-hidden="true">
+              <span className="fe-ring" />
+              <img src="/photos/elena-faq.webp" alt="" width={600} height={800} loading="lazy" decoding="async" />
+              <span className="fe-bubble"><i /><i /><i /></span>
+            </span>
+          </Reveal>
           <div className="qa">
             {t.faq.map(([q, a], i) => (
               <div key={q} className={'q' + (open === i ? ' open' : '')}>
@@ -1070,8 +1077,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="kontakt" className="band contact px-sec px-contact">
-          <ParallaxBg src="/photos/elena-kontakt-pozadina.webp" srcSet="/photos/elena-kontakt-pozadina-1200.webp 1200w, /photos/elena-kontakt-pozadina.webp 2400w" w={2400} h={1792} />
+        <section id="kontakt" className="band contact">
           <div className="contact-grid">
             <Reveal className="contact-photo">
               <img src="/photos/elena-kontakt.webp" srcSet="/photos/elena-kontakt-720.webp 720w, /photos/elena-kontakt.webp 1080w" sizes="(max-width: 820px) 92vw, 420px" alt={ASK[lang].alt} width={1080} height={1350} loading="lazy" decoding="async" />
