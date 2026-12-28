@@ -1070,7 +1070,8 @@ export default function App() {
           </div>
         </section>
 
-        <section id="kontakt" className="band contact">
+        <section id="kontakt" className="band contact px-sec px-contact">
+          <ParallaxBg src="/photos/elena-kontakt-pozadina.webp" srcSet="/photos/elena-kontakt-pozadina-1200.webp 1200w, /photos/elena-kontakt-pozadina.webp 2400w" w={2400} h={1792} />
           <div className="contact-grid">
             <Reveal className="contact-photo">
               <img src="/photos/elena-kontakt.webp" srcSet="/photos/elena-kontakt-720.webp 720w, /photos/elena-kontakt.webp 1080w" sizes="(max-width: 820px) 92vw, 420px" alt={ASK[lang].alt} width={1080} height={1350} loading="lazy" decoding="async" />
