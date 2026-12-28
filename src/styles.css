@@ -764,3 +764,4 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .faq-elena, .fe-ring, .fe-bubble i { animation: none; } }
 .contact-grid.solo { grid-template-columns: 1fr; max-width: 720px; }
 .contact-grid.solo .contact-inner { align-items: center; text-align: center; }
+.lead-brand { color: inherit; font-weight: 700; }

@@ -31,7 +31,7 @@ const T = {
       ] },
     nav: [["Апликации", "aplikacii"], ["Фискална каса", "fiskalna"], ["Почеток", "pocetok"], ["Понуда", "ponuda"], ["Прашања", "prasanja"]] as [string, string][], contact: 'Контакт', home: 'Roster, почеток',
     kicker: "iomys", h1a: "Софтвер за теретани", h1b: "со фискална каса.",
-    lead: "Членови, QR влез, ормари, наплата и фискални сметки на едно место. Работи на компјутерите и телефоните што веќе ги имате.",
+    lead: "Членови, QR влез, ормари, наплата и фискални сметки на едно место. Апликацијата за членовите е со името и логото на вашата теретана. Работи на компјутерите и телефоните што веќе ги имате.",
     cta: 'Закажи бесплатна средба', copied: 'Копирано',
     sheet: { t: 'Бесплатна средба', p: 'Првиот месец е гратис. Повлечи нагоре.', pDown: 'Повлечи надолу за да затвориш.', open: 'Отвори контакт', close: 'Затвори контакт' },
     form: { name: 'Име и презиме', gym: 'Теретана и град', reply: 'Email или телефон за одговор', msg: 'Порака', msgPh: 'Пр. имаме околу 200 членови, сакаме да видиме како работи QR влезот.', send: 'Испрати', sending: 'Се праќа…', ok: 'Ви благодариме! Пораката стигна, ќе ви одговориме во рок од еден работен ден.', err: 'Пораката не се испрати. Пишете ни директно на', or: 'или пишете ни на', subject: 'Roster: нова порака од сајтот' },
@@ -143,7 +143,7 @@ const T = {
       ] },
     nav: [["Apps", "aplikacii"], ["Payments", "fiskalna"], ["Getting started", "pocetok"], ["Offer", "ponuda"], ["FAQ", "prasanja"]] as [string, string][], contact: 'Contact', home: 'Roster, home',
     kicker: "iomys", h1a: "Gym software", h1b: "with autopay built in.",
-    lead: "Members, QR check-ins, lockers, autopay and sales tax in one place. It runs on the computers and phones you already have.",
+    lead: "Members, QR check-ins, lockers, autopay and sales tax in one place. The member app carries your gym's name and logo. It runs on the computers and phones you already have.",
     cta: 'Book a free meeting', copied: 'Copied',
     sheet: { t: 'Free meeting', p: 'The first month is free. Swipe up.', pDown: 'Swipe down to close.', open: 'Open contact', close: 'Close contact' },
     form: { name: 'Full name', gym: 'Gym and city', reply: 'Email or phone for our reply', msg: 'Message', msgPh: 'E.g. we have about 200 members and want to see how QR check-in works.', send: 'Send', sending: 'Sending…', ok: 'Thank you! Your message arrived, we will reply within one working day.', err: 'The message was not sent. Write to us directly at', or: 'or write to us at', subject: 'Roster: new message from the website' },
@@ -255,7 +255,7 @@ const T = {
       ] },
     nav: [["Aplikacije", "aplikacii"], ["Fiskalizacija", "fiskalna"], ["Početak", "pocetok"], ["Ponuda", "ponuda"], ["Pitanja", "prasanja"]] as [string, string][], contact: 'Kontakt', home: 'Roster, početna',
     kicker: "iomys", h1a: "Softver za teretane", h1b: "s fiskalizacijom.",
-    lead: "Članovi, QR ulazi, ormarići, uplate, smjene i fiskalni računi na jednom mjestu. Radi na računalima i mobitelima koje već imate.",
+    lead: "Članovi, QR ulazi, ormarići, uplate, smjene i fiskalni računi na jednom mjestu. Aplikacija za članove nosi ime i logo vaše teretane. Radi na računalima i mobitelima koje već imate.",
     cta: 'Dogovorite besplatni sastanak', copied: 'Kopirano',
     sheet: { t: 'Besplatni sastanak', p: 'Prvi mjesec je besplatan. Povucite gore.', pDown: 'Povucite dolje za zatvaranje.', open: 'Otvori kontakt', close: 'Zatvori kontakt' },
     form: { name: 'Ime i prezime', gym: 'Teretana i grad', reply: 'Email ili telefon za odgovor', msg: 'Poruka', msgPh: 'Npr. imamo oko 200 članova i želimo vidjeti kako radi QR ulaz.', send: 'Pošalji', sending: 'Šaljem…', ok: 'Hvala! Poruka je stigla, javit ćemo vam se u roku od jednog radnog dana.', err: 'Poruka nije poslana. Pišite nam izravno na', or: 'ili nam pišite na', subject: 'Roster: nova poruka s web stranice' },
@@ -740,6 +740,13 @@ const WALL_CONSENT: Record<Lang, string> = {
 }
 
 // the people in the handshake photo agreed to be shown on this website
+// the hero sentence about the member app carrying the gym's own name and logo, shown in bold
+const BRAND_LINE: Record<Lang, string> = {
+  mk: 'Апликацијата за членовите е со името и логото на вашата теретана.',
+  en: "The member app carries your gym's name and logo.",
+  hr: 'Aplikacija za članove nosi ime i logo vaše teretane.',
+}
+
 const PHOTO_CONSENT: Record<Lang, string> = {
   mk: 'Луѓето на сликата се согласија да бидат прикажани на нашиот сајт.',
   en: 'The people in this photo agreed to be shown on our website.',
@@ -830,7 +837,7 @@ export default function App() {
           <div className="hero-copy">
             <p className="kicker">{t.kicker}</p>
             <h1>{t.h1a} <span className="h1-sub">{t.h1b}</span></h1>
-            <p className="lead">{t.lead}</p>
+            <p className="lead">{t.lead.split(BRAND_LINE[lang]).flatMap((x, i) => i ? [<b key={i} className="lead-brand">{BRAND_LINE[lang]}</b>, x] : [x])}</p>
             <CallButton t={t} big />
             <ul className="hero-facts">{t.facts.map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ul>
           </div>
