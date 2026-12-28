@@ -757,13 +757,6 @@ const featIcons = (lang: Lang) => [FI.off, FI.qr, FI.till, FI.key, FI.bag, FI.ca
 
 export default function App() {
   const [featAll, setFeatAll] = useState(false)
-  // on phones the gym photos scroll sideways: start on the middle one, with the others to either side
-  const photosRow = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    const row = photosRow.current, mid = row?.children[1] as HTMLElement | undefined
-    if (!row || !mid || row.scrollWidth <= row.clientWidth) return
-    row.scrollLeft = mid.offsetLeft - (row.clientWidth - mid.offsetWidth) / 2
-  }, [])
   // each language has its own address: / Macedonian, /hr/ Croatian, /en/ English (see seo.config.ts)
   const [lang, setLangS] = useState<Lang>(() => {
     const ok = (v: string | null) => (LANGS.some((l) => l[0] === v) ? (v as Lang) : null)
@@ -977,18 +970,6 @@ export default function App() {
           </div>
         </section>
 
-        <section className="band photos">
-          <Reveal className="photos-head">
-            <p className="kicker">{t.photosK}</p>
-            <h2 className="title">{t.photosT}</h2>
-            <p className="muted">{t.photosP}</p>
-          </Reveal>
-          <div className="photos-row" ref={photosRow}>
-            {['team-elena-1', 'team-elena-2', 'team-angela'].map((n, i) => (
-              <Reveal key={n} delay={i * 120}><img className="photo" src={`/shots/${n}.webp`} alt={t.photosAlt[i]} width={720} height={1075} loading="lazy" decoding="async" /></Reveal>
-            ))}
-          </div>
-        </section>
 
         <section id="klienti" className="band clients">
           <Reveal>
