@@ -1261,13 +1261,12 @@ function HeroVideo({ t, theme }: { t: Dict; theme: Theme }) {
 function WallMock({ t }: { t: Dict }) {
   // two posts in a fanned stack; a click brings the one behind to the front
   const posts = [
-    { ...t.wallMock, img: '/shots/wall-team.webp', fire: 12, ar: '4 / 5', w: 830, h: 1038 },
     { ...t.wallMock4, img: '/shots/wall-martin.webp', fire: 7, ar: '415 / 739', w: 415, h: 739 },
     { ...t.wallMock2, img: '/shots/wall-recep.webp', fire: 9, ar: '335 / 597', w: 670, h: 1194 },
     { ...t.wallMock5, img: '/shots/wall-alex.webp', fire: 23, ar: '463 / 662', w: 463, h: 662 },
     { ...t.wallMock3, img: '/shots/wall-back.webp', fire: 18, ar: '415 / 739', w: 830, h: 1478 },
   ]
-  const [front, setFront] = useState(2)
+  const [front, setFront] = useState(1)
   // the front post follows the finger sideways; a flick sends it behind and brings the next one forward
   const els = useRef<(HTMLElement | null)[]>([])
   const springs = useRef<Spring[]>([])
