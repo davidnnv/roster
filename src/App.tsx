@@ -680,7 +680,7 @@ function MobileMenu({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang
 const langPath = (l: Lang) => (l === 'mk' ? '/' : `/${l}/`)
 
 // Icons for "your data is yours": export to a spreadsheet, written guarantee, separated and locked
-function ParallaxBg() {
+function ParallaxBg({ src = '/photos/elena-pozadina.webp', srcSet = '/photos/elena-pozadina-800.webp 900w, /photos/elena-pozadina.webp 1696w', w = 1696, h = 2528 }: { src?: string; srcSet?: string; w?: number; h?: number }) {
   const box = useRef<HTMLDivElement>(null)
   const img = useRef<HTMLImageElement>(null)
   useEffect(() => {
@@ -701,7 +701,7 @@ function ParallaxBg() {
   }, [])
   return (
     <div ref={box} className="px-bg" aria-hidden="true">
-      <img ref={img} src="/photos/elena-pozadina.webp" srcSet="/photos/elena-pozadina-800.webp 900w, /photos/elena-pozadina.webp 1696w" sizes="100vw" alt="" width={1696} height={2528} loading="lazy" decoding="async" />
+      <img ref={img} src={src} srcSet={srcSet || undefined} sizes="100vw" alt="" width={w} height={h} loading="lazy" decoding="async" />
     </div>
   )
 }
@@ -890,7 +890,8 @@ export default function App() {
               <Reveal delay={150} className="fis-visual"><FisVisual rc={t.rc} /></Reveal>
             </div>
             <span id="online" className="anchor" aria-hidden="true" />
-            <Reveal className="pay-row solo">
+            <Reveal className="pay-row solo px-pay">
+              <ParallaxBg src="/photos/pay-phone.webp" srcSet="" w={900} h={1880} />
               <div className="pay-copy">
                 <p className="kicker">{PAY[lang].k}</p>
                 <h3 className="title">{PAY[lang].h}</h3>

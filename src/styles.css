@@ -726,3 +726,18 @@ a { color: inherit; }
 @media (min-width: 821px) { #pocetok.px-sec .px-bg img { object-position: 62% 16%; } }
 .photo-consent { margin: 14px 0 0; font-size: 13px; font-style: italic; color: var(--mute); }
 .trust-media .photo-consent { margin: 10px 4px 0; color: var(--trust-p); opacity: .8; }
+/* online payment: app screen as a darkened background */
+.px-pay { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; padding: clamp(32px, 5vw, 64px); color: #fff; min-height: 560px; align-content: center; }
+.px-pay .px-bg { border-radius: inherit; }
+.px-pay .px-bg img { left: auto; right: 4%; width: min(46%, 440px); height: 136%; object-fit: contain; object-position: center; }
+.px-pay .px-bg::after { background: linear-gradient(90deg, rgba(10, 11, 12, .94) 0%, rgba(10, 11, 12, .86) 45%, rgba(10, 11, 12, .55) 100%); }
+.px-pay .pay-copy { max-width: 54%; }
+.px-pay .title, .px-pay h3 { color: #fff; }
+.px-pay .pay-copy p, .px-pay .ticks li { color: rgba(255, 255, 255, .82); }
+.px-pay .kicker { color: var(--or); }
+@media (max-width: 820px) {
+  .px-pay { min-height: 0; }
+  .px-pay .px-bg img { left: 5%; right: auto; width: 90%; }
+  .px-pay .px-bg::after { background: rgba(10, 11, 12, .9); }
+  .px-pay .pay-copy { max-width: none; }
+}
