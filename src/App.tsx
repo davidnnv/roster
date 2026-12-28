@@ -26,7 +26,7 @@ const T = {
     ctry: { k: 'Каде работи Roster', t: 'Една апликација, прилагодена за секоја земја', p: 'Јазикот, валутата и сметките се по правилата на земјата каде е вашата теретана.',
       list: [
         { id: 'mk', name: 'Македонија', st: 'Активни корисници', p: 'На македонски, во денари. Фискалната сметка се печати на печатачот Synergy на рецепција, и кога наплаќате од телефон.', alt: 'Roster маичка, Македонија' },
-        { id: 'hr', name: 'Хрватска', st: 'Активни корисници', p: 'На хрватски, во евра. Секоја сметка оди до Даночната управа и добива ЈИР, без фискална каса.', alt: 'Roster маичка, Хрватска' },
+        { id: 'hr', name: 'Хрватска', st: 'Активни корисници', p: 'На хрватски, во евра. Секоја сметка оди до Даночната управа и добива ЈИР, без фискална каса.', alt: 'Девојка со микрофон објаснува во теретана, Хрватска' },
         { id: 'us', name: 'САД', st: 'Активни корисници', p: 'На англиски, во долари. Автоматско плаќање на членарината со картичка преку Stripe и данок на промет што го поставувате вие.', alt: 'Roster маичка, САД' },
       ] },
     nav: [["Апликации", "aplikacii"], ["Фискална каса", "fiskalna"], ["Почеток", "pocetok"], ["Понуда", "ponuda"], ["Прашања", "prasanja"]] as [string, string][], contact: 'Контакт', home: 'Roster, почеток',
@@ -137,7 +137,7 @@ const T = {
     ctry: { k: 'Where Roster works', t: 'One app, made for each country', p: 'Language, currency and receipts follow the rules of the country your gym is in.',
       list: [
         { id: 'mk', name: 'North Macedonia', st: 'Active users', p: 'In Macedonian, in denars. The fiscal receipt prints on the Synergy printer at the front desk, also when you charge from a phone.', alt: 'Roster T-shirt, North Macedonia' },
-        { id: 'hr', name: 'Croatia', st: 'Active users', p: 'In Croatian, in euros. Every receipt goes to the Tax Administration and gets a JIR, with no fiscal register.', alt: 'Roster T-shirt, Croatia' },
+        { id: 'hr', name: 'Croatia', st: 'Active users', p: 'In Croatian, in euros. Every receipt goes to the Tax Administration and gets a JIR, with no fiscal register.', alt: 'A woman with a microphone explaining in a gym, Croatia' },
         { id: 'us', name: 'United States', st: 'Active users', p: 'In English, in dollars. Members pay automatically by card through Stripe, and Roster adds the sales tax you set.', alt: 'Roster T-shirt, USA' },
       ] },
     nav: [["Apps", "aplikacii"], ["Payments", "fiskalna"], ["Getting started", "pocetok"], ["Offer", "ponuda"], ["FAQ", "prasanja"]] as [string, string][], contact: 'Contact', home: 'Roster, home',
@@ -248,7 +248,7 @@ const T = {
     ctry: { k: 'Gdje radi Roster', t: 'Jedna aplikacija, prilagođena svakoj zemlji', p: 'Jezik, valuta i računi prate pravila zemlje u kojoj je vaša teretana.',
       list: [
         { id: 'mk', name: 'Sjeverna Makedonija', st: 'Aktivni korisnici', p: 'Na makedonskom, u denarima. Fiskalni račun ispisuje se na Synergy pisaču na recepciji, i kad naplaćujete s mobitela.', alt: 'Roster majica, Sjeverna Makedonija' },
-        { id: 'hr', name: 'Hrvatska', st: 'Aktivni korisnici', p: 'Na hrvatskom, u eurima. Svaki račun ide Poreznoj upravi i dobiva JIR, bez fiskalne blagajne. OIB zaposlenika unosi se u aplikaciju.', alt: 'Roster majica, Hrvatska' },
+        { id: 'hr', name: 'Hrvatska', st: 'Aktivni korisnici', p: 'Na hrvatskom, u eurima. Svaki račun ide Poreznoj upravi i dobiva JIR, bez fiskalne blagajne. OIB zaposlenika unosi se u aplikaciju.', alt: 'Djevojka s mikrofonom objašnjava u teretani, Hrvatska' },
         { id: 'us', name: 'SAD', st: 'Aktivni korisnici', p: 'Na engleskom, u dolarima. Članovi plaćaju automatski karticom preko Stripea, a Roster dodaje porez na promet koji postavite.', alt: 'Roster majica, SAD' },
       ] },
     nav: [["Aplikacije", "aplikacii"], ["Fiskalizacija", "fiskalna"], ["Početak", "pocetok"], ["Ponuda", "ponuda"], ["Pitanja", "prasanja"]] as [string, string][], contact: 'Kontakt', home: 'Roster, početna',
