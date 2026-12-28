@@ -736,6 +736,13 @@ const WALL_CONSENT: Record<Lang, string> = {
   hr: 'Osobe na fotografijama pristale su biti prikazane na našoj stranici.',
 }
 
+// the people in the handshake photo agreed to be shown on this website
+const PHOTO_CONSENT: Record<Lang, string> = {
+  mk: 'Луѓето на сликата се согласија да бидат прикажани на нашиот сајт.',
+  en: 'The people in this photo agreed to be shown on our website.',
+  hr: 'Osobe na fotografiji pristale su biti prikazane na našoj stranici.',
+}
+
 const FI = {
   off: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 2l20 20" /><path d="M8.5 16.4a5 5 0 0 1 7 0" /><path d="M5 12.9a10 10 0 0 1 5.2-2.7" /><path d="M14.2 10.3A10 10 0 0 1 19 12.9" /><path d="M1.5 9.3a15 15 0 0 1 4.3-2.6" /><path d="M10.7 5.1A15 15 0 0 1 22.5 9.3" /><path d="M12 20h.01" /></svg>,
   qr: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="3.5" width="6" height="6" rx="1.2" /><rect x="14.5" y="3.5" width="6" height="6" rx="1.2" /><rect x="3.5" y="14.5" width="6" height="6" rx="1.2" /><path d="M14.5 14.5h2v2h-2zM18.5 18.5h2v2h-2zM18.5 14.5h2M14.5 19.5v1" /></svg>,
@@ -1024,7 +1031,7 @@ export default function App() {
 
         <section className="band trust">
           <Reveal className="trust-inner has-photo">
-            <figure className="trust-photo"><img src="/photos/rakuvanje.webp" width={720} height={1073} loading="lazy" decoding="async" alt={t.trustPhotoAlt} /><figcaption>{t.trustPhoto}</figcaption></figure>
+            <div className="trust-media"><figure className="trust-photo"><img src="/photos/rakuvanje.webp" width={720} height={1073} loading="lazy" decoding="async" alt={t.trustPhotoAlt} /><figcaption>{t.trustPhoto}</figcaption></figure><p className="photo-consent">{PHOTO_CONSENT[lang]}</p></div>
             <div className="trust-body">
               <h2 className="title">{t.trustT}</h2>
               <div className="trust-grid">{t.trust.map(([h, d], i) => <div key={h}><span className="trust-ic" aria-hidden="true">{TRUST_ICONS[i]}</span><h3>{h}</h3><p>{d}</p></div>)}</div>
