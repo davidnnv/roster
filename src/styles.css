@@ -762,3 +762,5 @@ a { color: inherit; }
 @keyframes fe-dot { 0%, 60%, 100% { transform: translateY(0); opacity: .55; } 30% { transform: translateY(-4px); opacity: 1; } }
 @media (max-width: 560px) { .faq-elena { width: 96px; } .faq-elena img { border-radius: 18px; } .fe-bubble { padding: 7px 9px; left: -14px; top: 12px; } }
 @media (prefers-reduced-motion: reduce) { .faq-elena, .fe-ring, .fe-bubble i { animation: none; } }
+.contact-grid.solo { grid-template-columns: 1fr; max-width: 720px; }
+.contact-grid.solo .contact-inner { align-items: center; text-align: center; }

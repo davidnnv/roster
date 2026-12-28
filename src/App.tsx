@@ -1078,11 +1078,7 @@ export default function App() {
         </section>
 
         <section id="kontakt" className="band contact">
-          <div className="contact-grid">
-            <Reveal className="contact-photo">
-              <img src="/photos/elena-kontakt.webp" srcSet="/photos/elena-kontakt-720.webp 720w, /photos/elena-kontakt.webp 1080w" sizes="(max-width: 820px) 92vw, 420px" alt={ASK[lang].alt} width={1080} height={1350} loading="lazy" decoding="async" />
-              <span className="contact-chip">{ASK[lang].chip}</span>
-            </Reveal>
+          <div className="contact-grid solo">
             <Reveal delay={120} className="contact-inner">
               <h2 id="pocni">{t.endT}</h2>
               <p className="lead">{t.endP}</p>
