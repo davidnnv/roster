@@ -753,7 +753,7 @@ a { color: inherit; }
 .px-contact .contact-grid { grid-template-columns: 1fr; max-width: 720px; }
 .px-contact .contact-grid .contact-inner { align-items: center; text-align: center; }
 .px-contact .px-bg img { object-position: 50% 30%; }
-.px-contact .px-bg::after { background: rgba(10, 11, 12, .7); }
+.px-contact .px-bg::after { background: rgba(10, 11, 12, .82); }
 .px-contact .lead, .px-contact .who { color: rgba(255, 255, 255, .82); }
 .px-contact .who a { color: #fff; }
 .px-contact .cform label { color: rgba(255, 255, 255, .86); }
