@@ -879,16 +879,17 @@ export default function App() {
 
         {t.fis && (
           <section id="fiskalna" className="band fis">
-            <div className="fis-grid">
-              <Reveal className="fis-copy">
+            <Reveal className="pay-row solo px-pay fis-px">
+              <ParallaxBg src={`/photos/fis-phone${t.sx}.webp`} srcSet="" w={900} h={1878} />
+              <div className="pay-copy fis-copy">
                 <p className="kicker">{t.fis.k}</p>
                 <h2 className="title">{t.fis.t}</h2>
                 <p>{t.fis.p}</p>
                 <ul className="ticks">{t.fis.ticks.map((y) => <li key={y}>{y}</li>)}</ul>
                 {t.fis.note && <p className="fis-note">{t.fis.note}</p>}
-              </Reveal>
-              <Reveal delay={150} className="fis-visual"><FisVisual rc={t.rc} /></Reveal>
-            </div>
+              </div>
+              <TallReceipt rc={t.rc} />
+            </Reveal>
             <span id="online" className="anchor" aria-hidden="true" />
             <Reveal className="pay-row solo px-pay">
               <ParallaxBg src="/photos/pay-phone.webp" srcSet="" w={900} h={1880} />
@@ -1194,11 +1195,36 @@ function Gallery({ t }: { t: Dict }) {
 /** What is new: group classes (included), front-desk sales and the gym's own logo. Each row: the words,
  *  a photo with the phone screen over it and, for the first two, the screen at the front desk. */
 // A real sale screen from Roster and the receipt it would print: the same items (2 waters, a protein bar, a pre-workout).
+/** A tall, narrow thermal receipt: each item on its own line, the amount under it on the right. */
+function TallReceipt({ rc }: { rc: Rc }) {
+  const W = 160, y0 = 100, step = 36, line = y0 + rc.rows.length * step - 4, H = line + 140
+  const teeth = Array.from({ length: W / 5 }, (_, i) => `l-5 ${i % 2 ? -10 : 10}`).join('')
+  return (
+    <div className="fis-rc">
+      <svg className="fis-receipt" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        <path d={`M0 0h${W}v${H - 12}${teeth}z`} fill="#fff" />
+        <g fontFamily="ui-monospace, Menlo, Consolas, monospace" fill="#222" fontSize="9.5">
+          <text x={W / 2} y="28" textAnchor="middle" fontWeight="700" fontSize="11">{rc.name}</text>
+          <text x={W / 2} y="43" textAnchor="middle" fill="#666">{rc.city}</text>
+          <text x={W / 2} y="66" textAnchor="middle" fontWeight="700">{rc.head}</text>
+          <path d={`M12 80h${W - 24}`} stroke="#bbb" strokeDasharray="3 3" />
+          {rc.rows.map(([a, b], i) => <g key={a}><text x="12" y={y0 + i * step}>{a}</text><text x={W - 12} y={y0 + i * step + 14} textAnchor="end">{b}</text></g>)}
+          <path d={`M12 ${line}h${W - 24}`} stroke="#bbb" strokeDasharray="3 3" />
+          <text x="12" y={line + 22} fontWeight="700" fontSize="11">{rc.total}</text><text x={W - 12} y={line + 22} textAnchor="end" fontWeight="700" fontSize="11">{rc.totalN}</text>
+          <text x="12" y={line + 42} fill="#666">{rc.pay}</text><text x={W - 12} y={line + 42} textAnchor="end" fill="#666">{rc.payN}</text>
+          <text x={W / 2} y={line + 72} textAnchor="middle" fill="#666" fontSize="8.5">{rc.foot}</text>
+          <text x={W / 2} y={line + 92} textAnchor="middle" fontWeight="700" letterSpacing="1.5">{rc.foot2}</text>
+        </g>
+      </svg>
+    </div>
+  )
+}
+
 function FisVisual({ rc }: { rc: Rc }) {
   const n = rc.rows.length, y0 = 104, step = 22, line = y0 + n * step - 8
   return (
     <div className="fis-stage">
-      <img className="fis-phone" src={`/shots/${rc.img}.webp`} alt="" width={540} height={1169} loading="lazy" decoding="async" />
+      {<img className="fis-phone" src={`/shots/${rc.img}.webp`} alt="" width={540} height={1169} loading="lazy" decoding="async" />}
       <svg className="fis-receipt" viewBox={`0 0 220 ${line + 138}`} aria-hidden="true">
         <path d={`M0 0h220v${line + 126}l-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12-11-12-11 12L0 ${line + 126}z`} fill="#fff" />
         <g fontFamily="ui-monospace, Menlo, Consolas, monospace" fill="#222" fontSize="10.5">
