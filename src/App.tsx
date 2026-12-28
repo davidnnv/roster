@@ -971,13 +971,12 @@ export default function App() {
 
         <section className="band wall">
           <div className="award-grid">
-            <Reveal delay={150} className="wall-mock-wrap"><Tilt className="wall-tilt"><WallMock t={t} /></Tilt></Reveal>
+            <Reveal delay={150} className="wall-mock-wrap"><Tilt className="wall-tilt"><WallMock t={t} /></Tilt><p className="wall-consent">{WALL_CONSENT[lang]}</p></Reveal>
             <Reveal className="award-copy">
               <p className="kicker">{t.wallK}</p>
               <h2 className="title">{t.wallT}</h2>
               <p>{t.wallP}</p>
               <p className="muted">{t.wallM}</p>
-              <p className="wall-consent">{WALL_CONSENT[lang]}</p>
             </Reveal>
           </div>
         </section>
