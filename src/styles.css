@@ -161,7 +161,9 @@ a { color: inherit; }
 .tp-frame { position: relative; display: block; border-radius: 20px; aspect-ratio: 720 / 980; }
 .tp-frame::before { content: ""; position: absolute; inset: 18px -14px -14px 18px; border-radius: 22px; border: 2px solid var(--or); opacity: .85; z-index: 0; }
 .tp-frame img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 20px;
-  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(255, 255, 255, .08); filter: contrast(1.04) saturate(.92); }
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(255, 255, 255, .08); filter: brightness(.82) contrast(1.08) saturate(.85) sepia(.08); }
+/* a soft vignette over the photo, like a graded portrait */
+.tp-frame::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 20px; pointer-events: none; background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, .45) 100%); }
 .trust-photo figcaption { position: relative; margin-top: 30px; padding: 4px 0 4px 18px; border-left: 3px solid var(--or); font-family: Manrope, Inter, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.4; letter-spacing: -0.01em; color: var(--trust-fg); }
 .tp-mark { display: none; }
 .has-photo .trust-grid { grid-template-columns: 1fr; gap: 22px; }
