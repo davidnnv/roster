@@ -754,10 +754,12 @@ const WALL_CONSENT: Record<Lang, string> = {
 // the people in the handshake photo agreed to be shown on this website
 // the hero sentence about the member app carrying the gym's own name and logo, shown in bold
 /** Own-brand section: the member app carries the gym's logo and name once the gym adds its logo. */
-const WL: Record<Lang, { k: string; t: string; p: string; before: string; after: string; ticks: string[]; note: string; alt: string }> = {
+const WL: Record<Lang, { k: string; t: string; p: string; how: string; ex: string; before: string; after: string; ticks: string[]; note: string; alt: string }> = {
   mk: {
     k: 'Вашата апликација', t: 'Вашето лого. Вашето име. Без Roster.',
-    p: 'Roster не го промовира своето лого кај вашите членови. Штом го ставите логото, апликацијата за членовите е ваша: на телефонот, внатре во апликацијата и во сè што членовите споделуваат.',
+    p: 'Roster не го промовира своето лого кај вашите членови. Штом го прикачите вашето лого во Поставки, апликацијата за членовите е ваша.',
+    how: 'Поставки → Лого на теретаната → Додај лого',
+    ex: 'На пример: со логото на American Iron Gym, членовите на телефонот ја имаат иконата и името „American Iron Gym“, без Roster.',
     before: 'Пред логото', after: 'Со вашето лого',
     ticks: ['Иконата и името на почетниот екран на телефонот', 'Логото и името внатре во апликацијата и на киоскот на рецепција', 'Известувањата до членовите доаѓаат со вашата икона', 'Сликите што членовите ги споделуваат и маиците за член на месецот: само вашето лого', 'Поканата: „Активирај ја апликацијата на вашата теретана“'],
     note: 'Додека не ставите лого, апликацијата се прикажува како Roster. Условите и политиката за приватност го наведуваат iomys како обработувач на податоците, како што бара законот.',
@@ -765,7 +767,9 @@ const WL: Record<Lang, { k: string; t: string; p: string; before: string; after:
   },
   en: {
     k: 'Your app', t: 'Your logo. Your name. No Roster.',
-    p: "Roster doesn't promote its own logo to your members. Once you add your logo, the member app is yours: on the phone, inside the app and in everything members share.",
+    p: "Roster doesn't promote its own logo to your members. Once you upload your logo in Settings, the member app is yours.",
+    how: 'Settings → Gym logo → Add logo',
+    ex: 'For example: with the American Iron Gym logo, members get the “American Iron Gym” icon and name on their phones, no Roster.',
     before: 'Before your logo', after: 'With your logo',
     ticks: ['The icon and name on the phone’s home screen', 'Your logo and name inside the app and on the front-desk kiosk', 'Notifications to members arrive with your icon', 'Photos members share and the member-of-the-month shirt: only your logo', 'The invite: “Activate the [your gym] app”'],
     note: 'Until you add a logo, the app shows as Roster. The terms and privacy policy name iomys as the data processor, as the law requires.',
@@ -773,7 +777,9 @@ const WL: Record<Lang, { k: string; t: string; p: string; before: string; after:
   },
   hr: {
     k: 'Vaša aplikacija', t: 'Vaš logo. Vaše ime. Bez Rostera.',
-    p: 'Roster ne promovira svoj logo vašim članovima. Čim dodate logo, aplikacija za članove je vaša: na mobitelu, unutar aplikacije i u svemu što članovi dijele.',
+    p: 'Roster ne promovira svoj logo vašim članovima. Čim učitate svoj logo u Postavkama, aplikacija za članove je vaša.',
+    how: 'Postavke → Logo teretane → Dodaj logo',
+    ex: 'Na primjer: s logom American Iron Gyma članovi na mobitelu imaju ikonu i ime „American Iron Gym”, bez Rostera.',
     before: 'Prije loga', after: 'S vašim logom',
     ticks: ['Ikona i ime na početnom zaslonu mobitela', 'Logo i ime unutar aplikacije i na kiosku na recepciji', 'Obavijesti članovima stižu s vašom ikonom', 'Fotografije koje članovi dijele i majice za člana mjeseca: samo vaš logo', 'Pozivnica: „Aktiviraj aplikaciju vaše teretane”'],
     note: 'Dok ne dodate logo, aplikacija se prikazuje kao Roster. Uvjeti i pravila privatnosti navode iomys kao izvršitelja obrade podataka, kako zakon traži.',
@@ -924,6 +930,8 @@ export default function App() {
               <p className="kicker">{WL[lang].k}</p>
               <h2 className="title">{WL[lang].t}</h2>
               <p className="wl-lead">{WL[lang].p}</p>
+              <p className="wl-how">{WL[lang].how}</p>
+              <p className="wl-ex">{WL[lang].ex}</p>
               <ul className="ticks">{WL[lang].ticks.map((y) => <li key={y}>{y}</li>)}</ul>
             </Reveal>
             <Reveal delay={150} className="wl-visual">
