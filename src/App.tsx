@@ -100,7 +100,7 @@ const T = {
       ['Обука', '15 минути со рецепционерите. Сè е на македонски, со големи копчиња.'],
       ['Првите денови', 'Ние сме на рецепција во најголемата гужва, рамо до рамо со вашиот тим.'],
     ],
-    trustT: 'Вашите податоци се ваши', trustPhoto: 'Некои теретани ни веруваат уште од денот на отворањето.', trustPhotoAlt: 'Ракување со сопственик на теретана',
+    trustT: 'Вашите податоци се ваши', trustPhoto: 'Некои теретани ни веруваат уште од денот на отворањето.', trustPhotoAlt: 'Ракување во теретана',
     trust: [['Извоз во секое време', 'Сите податоци во еден Excel-фајл, со едно копче, без да прашувате никого.'], ['Писмена гаранција', 'Ако Roster некогаш престане: известување најмалку 3 месеци однапред, а платеното се враќа.'], ['Одвоено и заштитено', 'Секоја теретана ги гледа само своите податоци. Шифрите се чуваат шифрирани.']],
     clientsK: 'Нашите клиенти', clientsT: 'Некои од нашите клиенти', clientsGo: 'Погледнете го сајтот',
     clientsP: 'Сајт за вашата теретана е вклучен во секој пакет на Roster. Кликнете и видете.',
@@ -212,7 +212,7 @@ const T = {
       ['Training', '15 minutes with your receptionists. All in Macedonian, with big buttons.'],
       ['The first days', 'We’re at the front desk at the busiest hours, side by side with your team.'],
     ],
-    trustT: 'Your data is yours', trustPhoto: 'Some gyms have trusted us since the day they opened.', trustPhotoAlt: 'Handshake with a gym owner',
+    trustT: 'Your data is yours', trustPhoto: 'Some gyms have trusted us since the day they opened.', trustPhotoAlt: 'A handshake in a gym',
     trust: [['Export any time', 'All your data in one Excel file, one click, without asking anyone.'], ['A written guarantee', 'If Roster ever stops: at least 3 months’ notice, and paid time is refunded.'], ['Separate and protected', 'Each gym sees only its own data. Passwords are stored encrypted.']],
     clientsK: 'Our clients', clientsT: 'Some of our clients', clientsGo: 'View the website',
     clientsP: 'A website for your gym comes with every Roster package. Click and have a look.',
@@ -324,7 +324,7 @@ const T = {
       ['Obuka', '15 minuta s vašim recepcionarima. Jednostavno, s velikim gumbima.'],
       ['Prvi dani', 'Na recepciji smo u najprometnijim satima, rame uz rame s vašim timom.'],
     ],
-    trustT: 'Vaši podaci su vaši', trustPhoto: 'Neke teretane nam vjeruju od dana otvaranja.', trustPhotoAlt: 'Rukovanje s vlasnikom teretane',
+    trustT: 'Vaši podaci su vaši', trustPhoto: 'Neke teretane nam vjeruju od dana otvaranja.', trustPhotoAlt: 'Rukovanje u teretani',
     trust: [['Izvoz bilo kada', 'Svi vaši podaci u jednoj Excel datoteci, jednim klikom, bez pitanja ikoga.'], ['Pisano jamstvo', 'Ako Roster ikad prestane s radom: najmanje 3 mjeseca unaprijed obavijest, a plaćeno vrijeme se vraća.'], ['Odvojeno i zaštićeno', 'Svaka teretana vidi samo svoje podatke. Lozinke se čuvaju šifrirane.']],
     clientsK: 'Naši klijenti', clientsT: 'Neki od naših klijenata', clientsGo: 'Pogledajte web stranicu',
     clientsP: 'Web stranica za vašu teretanu dolazi uz svaki Roster paket. Kliknite i pogledajte.',
@@ -1140,7 +1140,7 @@ export default function App() {
 
         <section className="band trust">
           <Reveal className="trust-inner has-photo">
-            <div className="trust-media"><figure className="trust-photo"><span className="tp-frame"><img src="/photos/rakuvanje.webp" width={720} height={1073} loading="lazy" decoding="async" alt={t.trustPhotoAlt} /></span><figcaption><span className="tp-mark" aria-hidden="true">“</span>{t.trustPhoto}</figcaption></figure></div>
+            <div className="trust-media"><figure className="trust-photo"><span className="tp-frame"><img src="/photos/rakuvanje.webp" width={720} height={1073} loading="lazy" decoding="async" alt={t.trustPhotoAlt} /></span></figure></div>
             <div className="trust-body">
               <h2 className="title">{t.trustT}</h2>
               <div className="trust-grid">{t.trust.map(([h, d], i) => <div key={h}><span className="trust-ic" aria-hidden="true">{TRUST_ICONS[i]}</span><h3>{h}</h3><p>{d}</p></div>)}</div>
