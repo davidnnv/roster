@@ -753,6 +753,48 @@ const WALL_CONSENT: Record<Lang, string> = {
 
 // the people in the handshake photo agreed to be shown on this website
 // the hero sentence about the member app carrying the gym's own name and logo, shown in bold
+/** Own-brand section: the member app carries the gym's logo and name once the gym adds its logo. */
+const WL: Record<Lang, { k: string; t: string; p: string; before: string; after: string; ticks: string[]; note: string; alt: string }> = {
+  mk: {
+    k: 'Вашата апликација', t: 'Вашето лого. Вашето име. Без Roster.',
+    p: 'Roster не го промовира своето лого кај вашите членови. Штом го ставите логото, апликацијата за членовите е ваша: на телефонот, внатре во апликацијата и во сè што членовите споделуваат.',
+    before: 'Пред логото', after: 'Со вашето лого',
+    ticks: ['Иконата и името на почетниот екран на телефонот', 'Логото и името внатре во апликацијата и на киоскот на рецепција', 'Известувањата до членовите доаѓаат со вашата икона', 'Сликите што членовите ги споделуваат и маиците за член на месецот: само вашето лого', 'Поканата: „Активирај ја апликацијата на вашата теретана“'],
+    note: 'Додека не ставите лого, апликацијата се прикажува како Roster. Условите и политиката за приватност го наведуваат iomys како обработувач на податоците, како што бара законот.',
+    alt: 'Почетен екран на телефон: пред логото иконата е Roster, со логото е иконата на American Iron Gym',
+  },
+  en: {
+    k: 'Your app', t: 'Your logo. Your name. No Roster.',
+    p: "Roster doesn't promote its own logo to your members. Once you add your logo, the member app is yours: on the phone, inside the app and in everything members share.",
+    before: 'Before your logo', after: 'With your logo',
+    ticks: ['The icon and name on the phone’s home screen', 'Your logo and name inside the app and on the front-desk kiosk', 'Notifications to members arrive with your icon', 'Photos members share and the member-of-the-month shirt: only your logo', 'The invite: “Activate the [your gym] app”'],
+    note: 'Until you add a logo, the app shows as Roster. The terms and privacy policy name iomys as the data processor, as the law requires.',
+    alt: 'Phone home screen: before the logo the icon is Roster, with the logo it is the American Iron Gym icon',
+  },
+  hr: {
+    k: 'Vaša aplikacija', t: 'Vaš logo. Vaše ime. Bez Rostera.',
+    p: 'Roster ne promovira svoj logo vašim članovima. Čim dodate logo, aplikacija za članove je vaša: na mobitelu, unutar aplikacije i u svemu što članovi dijele.',
+    before: 'Prije loga', after: 'S vašim logom',
+    ticks: ['Ikona i ime na početnom zaslonu mobitela', 'Logo i ime unutar aplikacije i na kiosku na recepciji', 'Obavijesti članovima stižu s vašom ikonom', 'Fotografije koje članovi dijele i majice za člana mjeseca: samo vaš logo', 'Pozivnica: „Aktiviraj aplikaciju vaše teretane”'],
+    note: 'Dok ne dodate logo, aplikacija se prikazuje kao Roster. Uvjeti i pravila privatnosti navode iomys kao izvršitelja obrade podataka, kako zakon traži.',
+    alt: 'Početni zaslon mobitela: prije loga ikona je Roster, s logom je ikona American Iron Gyma',
+  },
+}
+
+function HomeScreen({ icon, name, label, on }: { icon: string; name: string; label: string; on?: boolean }) {
+  return (
+    <figure className={'wl-phone' + (on ? ' on' : '')}>
+      <div className="wl-screen">
+        <div className="wl-grid">
+          {Array.from({ length: 11 }, (_, i) => <span key={i} className="wl-app" />)}
+          <span className="wl-app me"><img src={icon} alt="" width={192} height={192} loading="lazy" decoding="async" /><small>{name}</small></span>
+        </div>
+      </div>
+      <figcaption>{label}</figcaption>
+    </figure>
+  )
+}
+
 const BRAND_LINE: Record<Lang, string> = {
   mk: 'Апликацијата за членовите е со името и логото на вашата теретана.',
   en: "The member app carries your gym's name and logo.",
@@ -874,6 +916,25 @@ export default function App() {
             ))}
           </div>
           <p className="brand-note">{t.brandNote}</p>
+        </section>
+
+        <section id="vashe-logo" className="band wl">
+          <div className="wl-grid2">
+            <Reveal className="wl-copy">
+              <p className="kicker">{WL[lang].k}</p>
+              <h2 className="title">{WL[lang].t}</h2>
+              <p className="wl-lead">{WL[lang].p}</p>
+              <ul className="ticks">{WL[lang].ticks.map((y) => <li key={y}>{y}</li>)}</ul>
+            </Reveal>
+            <Reveal delay={150} className="wl-visual">
+              <div className="wl-pair" role="img" aria-label={WL[lang].alt}>
+                <HomeScreen icon="/photos/wl-roster.webp" name="Roster" label={WL[lang].before} />
+                <span className="wl-arrow" aria-hidden="true">→</span>
+                <HomeScreen icon="/photos/wl-aig.webp" name="American Iron Gym" label={WL[lang].after} on />
+              </div>
+            </Reveal>
+          </div>
+          <p className="brand-note">{WL[lang].note}</p>
         </section>
 
         <section className="band kio">
