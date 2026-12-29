@@ -655,10 +655,12 @@ function MobileMenu({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang
   const [open, setOpen] = useState(false)
   const m = MENU[lang]
   useEffect(() => {
+    // while the menu is open the contact bar at the bottom steps away, so the language and theme buttons stay reachable
+    document.body.classList.toggle('menu-open', open)
     if (!open) return
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
     addEventListener('keydown', key)
-    return () => removeEventListener('keydown', key)
+    return () => { removeEventListener('keydown', key); document.body.classList.remove('menu-open') }
   }, [open])
   const go = (id: string) => (e: { preventDefault(): void }) => {
     e.preventDefault(); setOpen(false)
