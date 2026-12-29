@@ -1130,8 +1130,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="pocetok" className="band px-sec">
-          <ParallaxBg />
+        <section id="pocetok" className="band">
           <Reveal><h2 className="title">{t.stepsT}</h2></Reveal>
           <ol className="steps">
             {t.steps.map(([h, d], i) => <Reveal key={h} delay={i * 100}><li><span className="snum">{i + 1}</span><h3>{h}</h3><p>{d}</p></li></Reveal>)}
