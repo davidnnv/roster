@@ -68,8 +68,8 @@ const T = {
     wallK: 'Ново за членовите', wallT: 'Ѕидот на денот: слики само од теретаната',
     wallP: 'Членовите објавуваат слика само додека се внатре во вашата теретана. На секоја слика Roster сам става печат што не може да се смени: време на влез, посети овој месец и недели по ред. Не е обично story, туку доказ дека бил на тренинг.',
     wallM: 'Ѕидот почнува празен секој ден. Другите членови даваат 💪, а рецепцијата со еден клик ја гледа секоја слика и ја крие ако не е во ред.',
-    shotsK: 'Од демото', shotsT: 'Погледнете ја апликацијата',
-    shotsP: 'Вистински екрани од Roster, од демо-теретана со измислени членови.',
+    shotsK: 'Пример за брендирање', shotsT: 'Погледнете ја апликацијата',
+    shotsP: 'Вистински екрани од Roster, со брендирањето на American Iron Gym.',
     shots: [
       ['d-dashboard', 'Преглед', 'Сè на еден поглед: кој е внатре, приходот овој месец, најпрометните часови и предупредувања.'],
       ['d-checkin', 'Влезови', 'QR-кодот на членот се скенира со камерата на лаптоп или телефон. Рачен влез секогаш се запишува со име.'],
@@ -180,8 +180,8 @@ const T = {
     wallK: 'New for members', wallT: 'The wall of the day: photos from the gym only',
     wallP: 'Members post a photo only while they are inside your gym. Roster puts a stamp on every photo that cannot be changed: check-in time, visits this month and weeks in a row. Not just another story, but proof they trained.',
     wallM: 'The wall starts empty every day. Other members give a 💪, and the front desk sees every photo with one click and hides it if it is not right.',
-    shotsK: 'From the demo', shotsT: 'See the app',
-    shotsP: 'Real Roster screens, from a demo gym with made-up members.',
+    shotsK: 'Branding example', shotsT: 'See the app',
+    shotsP: 'Real Roster screens, branded for American Iron Gym.',
     shots: [
       ['d-dashboard', 'Overview', 'Everything at a glance: who is inside, revenue this month, the busiest hours and warnings.'],
       ['d-checkin', 'Check-in', 'The member’s QR code is scanned with a laptop or phone camera. A manual entry is always logged with a name.'],
@@ -292,8 +292,8 @@ const T = {
     wallK: 'Novo za članove', wallT: 'Zid dana: samo fotografije iz teretane',
     wallP: 'Članovi objavljuju fotografiju samo dok su u vašoj teretani. Roster na svaku fotografiju stavlja pečat koji se ne može promijeniti: vrijeme ulaska, dolasci ovaj mjesec i tjedni zaredom. Ne još jedan story, nego dokaz da su trenirali.',
     wallM: 'Zid svaki dan počinje prazan. Drugi članovi daju 💪, a recepcija jednim klikom vidi svaku fotografiju i sakrije je ako nije u redu.',
-    shotsK: 'Iz demoa', shotsT: 'Pogledajte aplikaciju',
-    shotsP: 'Pravi zasloni Rostera, iz demo teretane s izmišljenim članovima.',
+    shotsK: 'Primjer brendiranja', shotsT: 'Pogledajte aplikaciju',
+    shotsP: 'Pravi zasloni Rostera, s brendiranjem American Iron Gyma.',
     shots: [
       ['d-dashboard', 'Pregled', 'Sve na prvi pogled: tko je unutra, prihod ovaj mjesec, najprometniji sati i upozorenja.'],
       ['d-checkin', 'Ulazi', 'QR kod člana skenira se kamerom laptopa ili mobitela. Ručni ulaz uvijek se bilježi s imenom.'],
