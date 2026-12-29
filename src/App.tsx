@@ -425,6 +425,7 @@ function CallButton({ t, big }: { t: Dict; big?: boolean }) {
 // what the form data is used for, next to the form, with a link to the privacy policy
 /** Online membership payments: the photo with an iPhone-style notification, and the honest status (live in the US, next at home). */
 // "Where Roster works" cards: each card always in its own country's language, whatever the page language
+const CTRY_FLAG: Record<string, string> = { mk: '🇲🇰', hr: '🇭🇷', us: '🇺🇸' }
 const CTRY_LANG: [string, Lang][] = [['mk', 'mk'], ['hr', 'hr'], ['us', 'en']]
 
 const PAY: Record<Lang, { k: string; h: string; p: string; ticks: string[]; go: string; now: string; paid: string; msg: string; alt: string }> = {
@@ -1022,8 +1023,9 @@ export default function App() {
               <Reveal key={c.id} delay={n * 120}>
                 <figure lang={l === 'en' ? 'en' : l} className={'ctry-card' + (c.id === (lang === 'en' ? 'us' : lang) ? ' here' : '')}>
                   <img src={`/photos/country-${c.id}.webp`} alt={c.alt} width={720} height={1290} loading="lazy" decoding="async" />
-                  <figcaption className="ctry-glass">
-                    <span className="ctry-head"><b>{c.name}</b><em>{c.st}</em></span>
+                  <figcaption className="ctry-body">
+                    <span className="ctry-top"><span className="ctry-flag" aria-hidden="true">{CTRY_FLAG[c.id]}</span><em>{c.st}</em></span>
+                    <b className="ctry-name">{c.name}</b>
                     <span className="ctry-p">{c.p}</span>
                   </figcaption>
                 </figure>

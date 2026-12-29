@@ -342,19 +342,22 @@ a { color: inherit; }
 /* where Roster works: a photo per country with a glass caption */
 .ctry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
 @media (max-width: 900px) { .ctry-grid { grid-template-columns: 1fr; max-width: 460px; } }
-.ctry-card { position: relative; margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 9 / 16; background: #1b1d20; box-shadow: 0 24px 50px -28px rgba(0, 0, 0, .55); }
-.ctry-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-.ctry-card:hover img { transform: scale(1.03); }
-.ctry-card.here { outline: 3px solid var(--or); outline-offset: 3px; }
-.ctry-glass { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 20px; color: #fff;
-  background: linear-gradient(160deg, rgba(20, 22, 25, .42), rgba(20, 22, 25, .24)); border: 1px solid rgba(255, 255, 255, .22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); backdrop-filter: blur(6px) saturate(140%); text-shadow: 0 1px 3px rgba(0, 0, 0, .45); }
-.ctry-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.ctry-head b { font: 800 21px Manrope, Inter, sans-serif; letter-spacing: -0.02em; }
-.ctry-head em { font-style: normal; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--or); color: #111315; white-space: nowrap; }
-.ctry-p { font-size: 14.5px; line-height: 1.45; color: rgba(255, 255, 255, .9); }
-@media (prefers-reduced-transparency: reduce) { .ctry-glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(20, 22, 25, .88); } }
-@media (prefers-reduced-motion: reduce) { .ctry-card img { transition: none; } .ctry-card:hover img { transform: none; } }
+.ctry-card { position: relative; isolation: isolate; margin: 0; border-radius: 24px; overflow: hidden; min-height: 340px; display: flex; background: #111315; border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .6); transition: transform .4s cubic-bezier(.2, .8, .2, 1), border-color .3s; }
+.ctry-card img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: saturate(.7); transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.ctry-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(17, 19, 21, .78) 0%, rgba(17, 19, 21, .88) 55%, rgba(17, 19, 21, .96) 100%); }
+.ctry-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--or); transform: scaleX(.18); transform-origin: left; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.ctry-card:hover { transform: translateY(-4px); border-color: rgba(255, 77, 46, .45); }
+.ctry-card:hover::after { transform: scaleX(1); }
+.ctry-card:hover img { transform: scale(1.05); }
+.ctry-card.here { border-color: var(--or); }
+.ctry-card.here::after { transform: scaleX(1); }
+.ctry-body { display: flex; flex-direction: column; gap: 12px; padding: 24px 22px 28px; color: #fff; width: 100%; }
+.ctry-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ctry-flag { font-size: 30px; line-height: 1; }
+.ctry-top em { font-style: normal; font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--or); color: #111315; white-space: nowrap; }
+.ctry-name { margin-top: auto; font: 800 26px Manrope, Inter, sans-serif; letter-spacing: -0.02em; }
+.ctry-p { font-size: 14.5px; line-height: 1.5; color: rgba(255, 255, 255, .82); }
+@media (prefers-reduced-motion: reduce) { .ctry-card, .ctry-card img, .ctry-card::after { transition: none; } .ctry-card:hover, .ctry-card:hover img { transform: none; } }
 
 /* first clients */
 .cl-sub { margin: -24px 0 28px; max-width: 640px; }
