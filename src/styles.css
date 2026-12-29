@@ -492,11 +492,12 @@ a { color: inherit; }
 /* two apps: one card each, the picture on top */
 .apps-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
 .app-card { height: 100%; padding: 28px; border-radius: 28px; background: var(--bg2); border: 1px solid var(--line); }
-.app-shot { height: 300px; margin: 0 0 24px; border-radius: 20px; background: var(--bg3); border: 1px solid var(--line); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.app-shot { position: relative; height: 440px; margin: 0 0 24px; border-radius: 20px; background: radial-gradient(120% 80% at 50% 0%, #2a1712 0%, #111 60%); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
 .app-shot img { display: block; height: auto; }
-.app-shot.phone img { width: 46%; max-width: 220px; margin-bottom: -40%; border-radius: 22px 22px 0 0; box-shadow: 0 20px 50px -20px var(--shadow); }
-.app-shot.desk { align-items: center; padding: 18px; }
-.app-shot.desk img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+.app-shot.phone { padding-top: 36px; align-items: flex-start; }
+.app-shot.phone img { width: 64%; max-width: 300px; border-radius: 26px 26px 0 0; border: 6px solid #222; border-bottom: 0; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
+.app-shot.desk { padding: 36px 0 0 36px; align-items: flex-start; justify-content: flex-start; }
+.app-shot.desk img { width: 720px; max-width: none; border-radius: 12px 0 0 0; border: 6px solid #222; border-right: 0; border-bottom: 0; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
 .app-card h3 { font-size: 24px; line-height: 1.2; margin: 0 0 8px; }
 .app-card > p { margin: 0; color: var(--fg2); }
 .app-card .ticks { margin-top: 18px; font-size: 15px; }
@@ -517,11 +518,12 @@ a { color: inherit; }
 
 @media (max-width: 860px) {
   .apps-grid, .fis-grid { grid-template-columns: 1fr; }
-  .app-shot { height: 300px; }
+  .app-shot { height: 400px; }
   /* phones: show the screens bigger, cropped instead of shrunk */
-  .app-shot.phone img { width: 66%; max-width: 270px; margin-bottom: -70%; }
-  .app-shot.desk { padding: 0; align-items: flex-start; justify-content: flex-start; }
-  .app-shot.desk img { flex: none; width: 170%; max-width: none; height: auto; object-fit: initial; border-radius: 0; }
+  .app-shot.phone { padding-top: 28px; }
+  .app-shot.phone img { width: 74%; max-width: 290px; }
+  .app-shot.desk { padding: 28px 0 0 24px; }
+  .app-shot.desk img { width: 520px; }
 }
 
 .hero h1 .h1-sub { display: block; margin-top: .18em; font-size: .52em; line-height: 1.12; color: var(--or); letter-spacing: -0.025em; }
