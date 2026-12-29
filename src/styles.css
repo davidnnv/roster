@@ -768,3 +768,16 @@ a { color: inherit; }
 .contact-grid.solo { grid-template-columns: 1fr; max-width: 720px; }
 .contact-grid.solo .contact-inner { align-items: center; text-align: center; }
 .lead-brand { color: inherit; font-weight: 700; }
+/* Review of the week */
+.rv-card { position: relative; margin: 0; max-width: 900px; padding: clamp(28px, 4vw, 48px); border-radius: 24px; background: #111315; color: #fff; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .6); background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 7px); }
+.rv-mark { position: absolute; right: 26px; top: -18px; font: 800 170px/1 Manrope, Inter, sans-serif; color: var(--or); opacity: .9; pointer-events: none; }
+.rv-card blockquote { position: relative; margin: 0 0 28px; max-width: 34ch; font: 700 clamp(21px, 2.4vw, 28px)/1.35 Manrope, Inter, sans-serif; letter-spacing: -.01em; }
+.rv-card figcaption { display: flex; align-items: center; gap: 14px; }
+.rv-av { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--or); color: #111315; font: 800 17px Manrope, Inter, sans-serif; }
+.rv-who { display: flex; flex-direction: column; gap: 2px; font-size: 14.5px; color: rgba(255, 255, 255, .78); }
+.rv-who b { color: #fff; font-size: 16.5px; }
+.rv-since { color: rgba(255, 255, 255, .6); font-size: 13.5px; }
+.rv-since a { color: var(--or); text-decoration: none; }
+.rv-since a:hover { text-decoration: underline; }
+@media (max-width: 640px) { .rv-card { padding-top: 64px; } .rv-mark { font-size: 120px; right: 18px; top: -14px; } }
+.rv-note { margin: 12px 4px 0; font-size: 13px; font-style: italic; color: var(--mute); }

@@ -425,6 +425,16 @@ function CallButton({ t, big }: { t: Dict; big?: boolean }) {
 // what the form data is used for, next to the form, with a link to the privacy policy
 /** Online membership payments: the photo with an iPhone-style notification, and the honest status (live in the US, next at home). */
 // "Where Roster works" cards: each card always in its own country's language, whatever the page language
+// Review of the week: a real client's words, exactly as he wrote them (kept in English on every language).
+const REVIEW = {
+  quote: 'Top-notch technical support! We use Roster for our weekly group training sessions and new member check-ins. So far, David has been our go-to remote support guy, helping us out from across the globe!',
+  name: 'Felix Scharf', role: 'Owner, American Iron Gym · Pittsburgh, PA', url: 'https://theamericanirongym.com/', site: 'theamericanirongym.com',
+}
+const REVIEW_T: Record<Lang, { k: string; t: string; since: string; note: string }> = {
+  mk: { k: 'Прашајте ги клиентите', t: 'Рецензија на неделата', since: 'Користи Roster од декември 2026', note: 'Рецензијата е на оригиналниот јазик, без превод, за да остане автентична.' },
+  en: { k: 'Ask the clients', t: 'Review of the week', since: 'Using Roster since December 2026', note: '' },
+  hr: { k: 'Pitajte klijente', t: 'Recenzija tjedna', since: 'Koristi Roster od prosinca 2026.', note: 'Recenzija je na izvornom jeziku, bez prijevoda, radi autentičnosti.' },
+}
 const CTRY_FLAG: Record<string, string> = { mk: '🇲🇰', hr: '🇭🇷', us: '🇺🇸' }
 const CTRY_LANG: [string, Lang][] = [['mk', 'mk'], ['hr', 'hr'], ['us', 'en']]
 
@@ -1010,6 +1020,24 @@ export default function App() {
               ))}
             </div>
           </div>
+        </section>
+
+        <section id="recenzija" className="band review">
+          <Reveal>
+            <p className="kicker">{REVIEW_T[lang].k}</p>
+            <h2 className="title">{REVIEW_T[lang].t}</h2>
+          </Reveal>
+          <Reveal delay={120}>
+            <figure className="rv-card">
+              <span className="rv-mark" aria-hidden="true">“</span>
+              <blockquote lang="en">{REVIEW.quote}</blockquote>
+              <figcaption>
+                <span className="rv-av" aria-hidden="true">FS</span>
+                <span className="rv-who"><b>{REVIEW.name} <span aria-hidden="true">🇺🇸</span></b><span>{REVIEW.role}</span><span className="rv-since">{REVIEW_T[lang].since} · <a href={REVIEW.url} target="_blank" rel="noopener">{REVIEW.site}</a></span></span>
+              </figcaption>
+            </figure>
+            {REVIEW_T[lang].note && <p className="rv-note">{REVIEW_T[lang].note}</p>}
+          </Reveal>
         </section>
 
         <section id="drzave" className="band ctry">
