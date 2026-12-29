@@ -781,3 +781,8 @@ a { color: inherit; }
 .rv-since a:hover { text-decoration: underline; }
 @media (max-width: 640px) { .rv-card { padding-top: 64px; } .rv-mark { font-size: 120px; right: 18px; top: -14px; } }
 .rv-note { margin: 12px 4px 0; font-size: 13px; font-style: italic; color: var(--mute); }
+.hero-review { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin-top: 16px; font-size: 14.5px; color: var(--fg2, inherit); text-decoration: none; opacity: .9; }
+.hero-review q { font-weight: 700; color: var(--fg, inherit); quotes: "„" "“"; }
+.hero-review .hr-stars { color: var(--or); letter-spacing: 1px; }
+.hero-review .hr-who { color: var(--mute); }
+.hero-review:hover q { text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 3px; }

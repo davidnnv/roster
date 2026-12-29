@@ -734,6 +734,7 @@ const CLIENT_LOGOS = [
   { id: 'redline-gym', name: 'Redline Gym', w: 203, s: 1.5 },
   { id: 'iron-revolution', name: 'Iron Revolution', w: 591, s: 0.8 },
   { id: 'powerhouse-gym', name: 'Powerhouse Gym', w: 178, s: 1.5 },
+  { id: 'american-iron-gym', name: 'American Iron Gym', w: 136, s: 1.7 },
 ]
 
 // the two Instagram slides in the members section, described per language
@@ -850,6 +851,7 @@ export default function App() {
             <h1>{t.h1a} <span className="h1-sub">{t.h1b}</span></h1>
             <p className="lead">{t.lead.split(BRAND_LINE[lang]).flatMap((x, i) => i ? [<b key={i} className="lead-brand">{BRAND_LINE[lang]}</b>, x] : [x])}</p>
             <CallButton t={t} big />
+            <a className="hero-review" href="#recenzija"><q lang="en">Top-notch technical support!</q> <span className="hr-who">· {REVIEW.name}, American Iron Gym 🇺🇸</span> <span aria-hidden="true">→</span></a>
             <ul className="hero-facts">{t.facts.map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ul>
           </div>
           <div className="hero-3d">
