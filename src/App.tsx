@@ -1145,7 +1145,7 @@ export default function App() {
 
         <section className="band trust">
           <Reveal className="trust-inner has-photo">
-            <div className="trust-media"><figure className="trust-photo"><img src="/photos/rakuvanje.webp" width={720} height={1073} loading="lazy" decoding="async" alt={t.trustPhotoAlt} /><figcaption>{t.trustPhoto}</figcaption></figure><p className="photo-consent">{PHOTO_CONSENT[lang]}</p></div>
+            <div className="trust-media"><figure className="trust-photo"><span className="tp-frame"><img src="/photos/rakuvanje.webp" width={720} height={1073} loading="lazy" decoding="async" alt={t.trustPhotoAlt} /></span><figcaption><span className="tp-mark" aria-hidden="true">“</span>{t.trustPhoto}</figcaption></figure><p className="photo-consent">{PHOTO_CONSENT[lang]}</p></div>
             <div className="trust-body">
               <h2 className="title">{t.trustT}</h2>
               <div className="trust-grid">{t.trust.map(([h, d], i) => <div key={h}><span className="trust-ic" aria-hidden="true">{TRUST_ICONS[i]}</span><h3>{h}</h3><p>{d}</p></div>)}</div>
