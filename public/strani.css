@@ -1,6 +1,6 @@
 /* The pages of their own (фискална каса, QR влез, прашања, цени): plain HTML, same colours and type as the home page. */
-:root { --ink: #111315; --or: #FF4D2E; --bg: #111315; --bg2: #171A1E; --line: #2A2F35; --fg: #F3F4F1; --fg2: #BFC3BC; --mute: #A3A8A0; --kick: #FF7A5E; color-scheme: dark; }
-:root[data-theme=light] { --bg: #F3F4F1; --bg2: #FFFFFF; --line: #DFE1DB; --fg: #111315; --fg2: #4A4E48; --mute: #686C65; --kick: #C4321A; color-scheme: light; }
+:root { --ink: #111315; --or: #FF4D2E; --bg: #111315; --bg2: #171A1E; --line: #2A2F35; --fg: #DFE5EB; --fg2: #BFC3BC; --mute: #A3A8A0; --kick: #FF7A5E; color-scheme: dark; }
+:root[data-theme=light] { --bg: #DFE5EB; --bg2: #FFFFFF; --line: #DFE1DB; --fg: #111315; --fg2: #4A4E48; --mute: #686C65; --kick: #C4321A; color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { font-family: Manrope, Inter, sans-serif; letter-spacing: -0.02em; line-height: 1.15; }

@@ -851,7 +851,7 @@ export default function App() {
   }, [])
   const setTheme = (x: Theme) => { setThemeS(x); store.set('roster.site.theme', x) }
   useEffect(() => { document.documentElement.lang = lang; document.title = PAGES[lang].title; document.querySelector('meta[name=description]')?.setAttribute('content', PAGES[lang].desc) }, [lang])
-  useEffect(() => { document.documentElement.dataset.theme = theme; document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#111315' : '#F3F4F1') }, [theme])
+  useEffect(() => { document.documentElement.dataset.theme = theme; document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#111315' : '#DFE5EB') }, [theme])
   const t = T[lang]
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => { const f = () => setScrolled(scrollY > 20); addEventListener('scroll', f, { passive: true }); f(); return () => removeEventListener('scroll', f) }, [])
