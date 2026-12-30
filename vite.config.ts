@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { viteSingleFile } from 'vite-plugin-singlefile'
 import fs from 'node:fs'
 import path from 'node:path'
-import { SITE, PAGES, type PageLang } from './seo.config'
+import { SITE, PAGES, HOLIDAY_HAT, type PageLang } from './seo.config'
 import { SEO_PAGES, type SeoPage, type Block } from './seo-pages'
 import { LEGAL } from './legal'
 
@@ -63,7 +63,7 @@ function seoPage(pg: SeoPage): string {
 ${data}
 </head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32">Roster</a>
+<header class="top"><a class="brand" href="/"><span class="brand-ic"><img src="/favicon.svg" alt="" width="32" height="32">${HOLIDAY_HAT ? '<img class="hat" src="/santa-hat.svg" alt="" width="29" height="26">' : ''}</span>Roster</a>
 <nav aria-label="Страници">${SEO_PAGES.map((x) => `<a href="${x.path}"${x.path === pg.path ? ' aria-current="page"' : ''}>${esc(x.nav)}</a>`).join('')}</nav>
 <a class="btn sm" href="/#kontakt">Закажи средба</a></header>
 <main>
@@ -107,7 +107,7 @@ ${alt}
 <link rel="stylesheet" href="/strani.css">
 </head>
 <body class="legal">
-<header class="top"><a class="brand" href="${L.paths.home}"><img src="/favicon.svg" alt="" width="32" height="32">Roster</a>
+<header class="top"><a class="brand" href="${L.paths.home}"><span class="brand-ic"><img src="/favicon.svg" alt="" width="32" height="32">${HOLIDAY_HAT ? '<img class="hat" src="/santa-hat.svg" alt="" width="29" height="26">' : ''}</span>Roster</a>
 <nav aria-label="${esc(u.privacy)} · ${esc(u.terms)}"><a href="${L.paths.privacy}"${kind === 'privacy' ? ' aria-current="page"' : ''}>${esc(u.privacy)}</a><a href="${L.paths.terms}"${kind === 'terms' ? ' aria-current="page"' : ''}>${esc(u.terms)}</a></nav>
 <a class="btn sm" href="${L.paths.home}">${esc(u.home)}</a></header>
 <main>

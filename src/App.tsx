@@ -1,7 +1,7 @@
 // roster.mk: the site a gym owner opens after the meeting. Everything here is true today; no made-up clients or numbers.
 import { SEO_PAGES } from '../seo-pages'
 import { LEGAL } from '../legal'
-import { PAGES } from '../seo.config'
+import { HOLIDAY_HAT, PAGES } from '../seo.config'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { haptic, project, reducedMotion, rubberband, Spring, Tracker } from './spring'
@@ -402,6 +402,7 @@ function Logo({ size = 34 }: { size?: number }) {
           <rect x="20" y="8.2" width="2.4" height="7.6" rx="1.1" opacity=".75" />
         </g>
       </svg>
+      {HOLIDAY_HAT && <img className="logo-hat" src="/santa-hat.svg" alt="" width={Math.round(size * 0.82)} height={Math.round(size * 0.72)} style={{ top: -size * 0.36, left: -size * 0.2 }} />}
       <b>Roster</b>
     </span>
   )
