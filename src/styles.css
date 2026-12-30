@@ -839,3 +839,13 @@ body.menu-open .sheet, body.menu-open .sheet-back { visibility: hidden !importan
 /* the holidays (HOLIDAY_HAT): a Santa hat on the logo's top left corner, floating with it */
 .logo { position: relative; }
 .logo .logo-hat { position: absolute; pointer-events: none; animation: pn-float 3.2s ease-in-out infinite; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+/* Elena by the questions: her own layer, so her floating does not repaint the page while it scrolls */
+.faq-elena, .fe-ring { will-change: transform; backface-visibility: hidden; }
+.faq-elena img { transform: translateZ(0); }
+@media (max-width: 820px), (hover: none) {
+  /* phones: she floats up and down only; turning a picture with a shadow is what costs */
+  @keyframes fe-float-m { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -6px, 0); } }
+  .faq-elena { animation-name: fe-float-m; }
+  .faq-elena img { box-shadow: none; }
+  .faq-elena::after { content: ''; position: absolute; z-index: 0; left: 10%; right: 10%; bottom: -8px; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .35), rgba(0, 0, 0, 0)); }
+}
