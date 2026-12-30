@@ -2,18 +2,18 @@
 VOICE: confident, plain Macedonian, always "we" (iomys), never "I".
 IDEA: the gym at night through the member's phone: dark room, one orange light.
 PICTURE: a 3D phone with a single-use QR code, a dumbbell orbiting it.
-COLOUR and TYPE: ink #111315, chalk #DFE5EB, Roster orange #FF4D2E; Manrope 800 for titles, Inter for text.
+COLOUR and TYPE: ink #111315, chalk #F3F4F1, Roster orange #FF4D2E; Manrope 800 for titles, Inter for text.
 LAYOUT: full-width bands, content up to 1200px, the offer as one orange band.
 */
-:root { --ink: #111315; --chalk: #DFE5EB; --or: #FF4D2E; --or2: #FF7A5E;
-  --bg: #111315; --bg2: #171A1E; --bg3: #1F2328; --line: #2A2F35; --fg: #DFE5EB; --fg2: #BFC3BC; --mute: #A3A8A0; --kick: #FF7A5E;
+:root { --ink: #111315; --chalk: #F3F4F1; --or: #FF4D2E; --or2: #FF7A5E;
+  --bg: #111315; --bg2: #171A1E; --bg3: #1F2328; --line: #2A2F35; --fg: #F3F4F1; --fg2: #BFC3BC; --mute: #A3A8A0; --kick: #FF7A5E;
   --navbg: rgba(17, 19, 21, .82); --glow: rgba(255, 77, 46, .28); --ghost: rgba(255, 255, 255, .04); --ghost2: rgba(255, 255, 255, .09);
-  --trust-bg: #DFE5EB; --trust-fg: #111315; --trust-p: #4A4E48; --shadow: rgba(0, 0, 0, .8); color-scheme: dark;
+  --trust-bg: #F3F4F1; --trust-fg: #111315; --trust-p: #4A4E48; --shadow: rgba(0, 0, 0, .8); color-scheme: dark;
   --navedge: rgba(0, 0, 0, .35); --glass: rgba(23, 26, 30, .78); --glass-edge: rgba(255, 255, 255, .08);
   --spring: cubic-bezier(.22, 1, .36, 1); }
-:root[data-theme=light] { --bg: #DFE5EB; --bg2: #FFFFFF; --bg3: #FBFBF8; --line: #DFE1DB; --fg: #111315; --fg2: #4A4E48; --mute: #686C65; --kick: #C4321A;
+:root[data-theme=light] { --bg: #F3F4F1; --bg2: #FFFFFF; --bg3: #FBFBF8; --line: #DFE1DB; --fg: #111315; --fg2: #4A4E48; --mute: #686C65; --kick: #C4321A;
   --navbg: rgba(243, 244, 241, .86); --glow: rgba(255, 77, 46, .2); --ghost: rgba(17, 19, 21, .03); --ghost2: rgba(17, 19, 21, .07);
-  --trust-bg: #111315; --trust-fg: #DFE5EB; --trust-p: #BFC3BC; --shadow: rgba(17, 19, 21, .25); color-scheme: light;
+  --trust-bg: #111315; --trust-fg: #F3F4F1; --trust-p: #BFC3BC; --shadow: rgba(17, 19, 21, .25); color-scheme: light;
   --navedge: rgba(17, 19, 21, .07); --glass: rgba(255, 255, 255, .78); --glass-edge: rgba(255, 255, 255, .9); }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
@@ -319,7 +319,7 @@ a { color: inherit; }
 .browser-bar span { margin-left: 12px; font-size: 12.5px; color: #8b9089; background: #111315; border-radius: 8px; padding: 3px 12px; }
 .browser img { display: block; width: 100%; height: auto; animation: galfade .35s ease; }
 .browser figcaption { padding: 14px 18px; color: #BFC3BC; font-size: 15.5px; background: #171A1E; border-top: 1px solid #2a2f35; }
-.browser figcaption b { color: #DFE5EB; margin-right: 6px; }
+.browser figcaption b { color: #F3F4F1; margin-right: 6px; }
 @keyframes galfade { from { opacity: .25; } to { opacity: 1; } }
 .gal-phones-t { font-size: clamp(24px, 3vw, 32px); margin: 56px 0 22px; }
 .gal-phones-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
