@@ -742,9 +742,9 @@ const CLIENT_LOGOS = [
 
 // the two Instagram slides in the members section, described per language
 const AWARD_ALT: Record<Lang, [string, string]> = {
-  mk: ['Member of the Quarter маичка', 'Потсетник за членовите'],
-  en: ['Member of the Quarter T-shirt', 'Member reminder'],
-  hr: ['Majica za člana tromjesečja', 'Podsjetnik za članove'],
+  mk: ['Member of the Quarter маичка', 'Потсетник за членовите, со илустрација на членка во маица Member of the Quarter'],
+  en: ['Member of the Quarter T-shirt', 'Member reminder, with an illustration of a member in a Member of the Quarter T-shirt'],
+  hr: ['Majica za člana tromjesečja', 'Podsjetnik za članove, s ilustracijom članice u majici Member of the Quarter'],
 }
 
 // the people in the wall photos agreed to be shown on this website
