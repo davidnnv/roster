@@ -603,6 +603,38 @@ function OwnerScreen({ t }: { t: Dict }) {
 // Roster's motto: one line, kept in English on every language, like a brand signature
 const MOTTO = 'Your gym. Your app.'
 
+// small flags for the language menu, drawn in SVG (Windows shows letters instead of flag emoji)
+function Flag({ lang }: { lang: Lang }) {
+  const sh = 20 / 13
+  return (
+    <svg className="flag" viewBox="0 0 30 20" width="21" height="14" aria-hidden="true">
+      <defs><clipPath id={'fl-' + lang}><rect width="30" height="20" rx="3" /></clipPath></defs>
+      <g clipPath={'url(#fl-' + lang + ')'}>
+        {lang === 'mk' && <>
+          <rect width="30" height="20" fill="#D20000" />
+          <g fill="#FFE600">
+            <path d="M15 10L0 0h4zM15 10L0 0v3zM15 10L30 0h-4zM15 10L30 0v3zM15 10L0 20h4zM15 10L0 20v-3zM15 10L30 20h-4zM15 10L30 20v-3z" />
+            <path d="M15 10L12.6 0h4.8zM15 10L12.6 20h4.8zM15 10L0 8v4zM15 10L30 8v4z" />
+          </g>
+          <circle cx="15" cy="10" r="3.9" fill="#D20000" /><circle cx="15" cy="10" r="3.1" fill="#FFE600" />
+        </>}
+        {lang === 'hr' && <>
+          <rect width="30" height="20" fill="#171796" /><rect width="30" height="13.33" fill="#fff" /><rect width="30" height="6.67" fill="#FF0000" />
+          <rect x="12" y="5" width="6" height="7.5" rx="0.6" fill="#fff" />
+          {Array.from({ length: 20 }, (_, i) => (i % 4 + Math.floor(i / 4)) % 2 ? null : <rect key={i} x={12 + (i % 4) * 1.5} y={5 + Math.floor(i / 4) * 1.5} width="1.5" height="1.5" fill="#FF0000" />)}
+        </>}
+        {lang === 'en' && <>
+          <rect width="30" height="20" fill="#fff" />
+          {Array.from({ length: 7 }, (_, i) => <rect key={i} y={i * 2 * sh} width="30" height={sh} fill="#B22234" />)}
+          <rect width="12.5" height={7 * sh} fill="#3C3B6E" />
+          {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={1.8 + (i % 4) * 3} cy={1.6 + Math.floor(i / 4) * 3.2} r="0.65" fill="#fff" />)}
+        </>}
+      </g>
+      <rect width="30" height="20" rx="3" fill="none" stroke="rgba(0,0,0,.18)" strokeWidth="0.8" />
+    </svg>
+  )
+}
+
 function LangMenu({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLSpanElement>(null)
@@ -616,11 +648,11 @@ function LangMenu({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void })
   const cur = LANGS.find((l) => l[0] === lang)!
   return (
     <span className="lang" ref={box}>
-      <button className="tog tog-lang" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open} aria-label={'Јазик · Language · Jezik: ' + cur[2]}><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2" /><path d="M2.8 12h18.4" /><path d="M12 2.8c2.5 2.6 3.8 5.7 3.8 9.2s-1.3 6.6-3.8 9.2c-2.5-2.6-3.8-5.7-3.8-9.2S9.5 5.4 12 2.8z" /></svg><span>{lang}</span></button>
+      <button className="tog tog-lang" onClick={() => setOpen(!open)} aria-haspopup="menu" aria-expanded={open} aria-label={'Јазик · Language · Jezik: ' + cur[2]}><Flag lang={lang} /><span>{lang}</span></button>
       <span className={'lang-menu' + (open ? ' on' : '')} role="menu" inert={!open}>
         {LANGS.map(([k, code, name]) => (
           <button key={k} role="menuitemradio" aria-checked={k === lang} className={k === lang ? 'here' : ''} onClick={() => { setLang(k); setOpen(false) }}>
-            <b>{code}</b>{name}
+            <Flag lang={k} /><b>{code}</b>{name}
           </button>
         ))}
       </span>
