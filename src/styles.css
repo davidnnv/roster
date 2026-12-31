@@ -31,6 +31,13 @@ a { color: inherit; }
 .title { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.06; margin: 0 0 40px; text-wrap: balance; font-weight: 800; max-width: 900px; }
 .kicker { color: var(--kick); font-weight: 650; font-size: 15px; margin: 0 0 14px; }
 .kicker.dark { color: var(--ink); }
+/* the motto above the hero headline */
+.kicker.motto { font-size: 17px; font-weight: 700; letter-spacing: .01em; }
+/* closing sign-off: the motto once more, as the page's last word */
+.signoff { text-align: center; padding: clamp(56px, 9vw, 120px) 20px clamp(64px, 10vw, 132px); border-top: 1px solid var(--line); }
+.so-brand { margin: 0; font-size: clamp(56px, 10vw, 128px); font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: var(--fg); }
+.so-brand span { color: var(--or); }
+.so-line { margin: 14px 0 0; font-size: clamp(20px, 2.6vw, 30px); font-weight: 500; letter-spacing: -0.01em; color: var(--fg2); }
 .muted { color: var(--mute); }
 .small { font-size: 14px; }
 

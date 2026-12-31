@@ -600,6 +600,9 @@ function OwnerScreen({ t }: { t: Dict }) {
 }
 
 /** Language picker: a small menu that grows out of its own button. */
+// Roster's motto: one line, kept in English on every language, like a brand signature
+const MOTTO = 'Your gym. Your app.'
+
 function LangMenu({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLSpanElement>(null)
@@ -894,7 +897,7 @@ export default function App() {
         <section className="hero">
           <div className="hero-glow" aria-hidden="true" />
           <div className="hero-copy">
-            <p className="kicker">{t.kicker}</p>
+            <p className="kicker motto" lang="en">{MOTTO}</p>
             <h1>{t.h1a} <span className="h1-sub">{t.h1b}</span></h1>
             <p className="lead">{t.lead.split(BRAND_LINE[lang]).flatMap((x, i) => i ? [<b key={i} className="lead-brand">{BRAND_LINE[lang]}</b>, x] : [x])}</p>
             <CallButton t={t} big />
@@ -1192,6 +1195,10 @@ export default function App() {
               <p className="who">{t.form.or} <a href={'mailto:' + EMAIL}>{EMAIL}</a> · {t.city}</p>
             </Reveal>
           </div>
+        </section>
+        <section className="signoff" aria-label={'Roster · ' + MOTTO}>
+          <p className="so-brand" aria-hidden="true">Roster<span>.</span></p>
+          <p className="so-line" lang="en">{MOTTO}</p>
         </section>
       </main>
 
