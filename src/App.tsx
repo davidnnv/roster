@@ -31,7 +31,8 @@ const T = {
         { id: 'us', name: 'САД', st: 'Активни корисници', p: 'На англиски, во долари. Автоматско плаќање на членарината со картичка преку Stripe и данок на промет што го поставувате вие.', alt: 'Девојка со таблет во теретана, САД' },
       ] },
     nav: [["Апликации", "aplikacii"], ["Фискална каса", "fiskalna"], ["Почеток", "pocetok"], ["Понуда", "ponuda"], ["Прашања", "prasanja"]] as [string, string][], contact: 'Контакт', home: 'Roster, почеток',
-    kicker: "iomys", h1a: "Софтвер за теретани", h1b: "со фискална каса.",
+    kicker: "iomys", h1a: "Софтвер за теретани со фискална каса.", h1b: "Апликација за членовите со вашето име и лого.",
+    heroTicks: ["Ормари и клучеви, групни тренинзи со распоред и резервации во апликацијата", "Влез со QR-код на вратата и потсетник пред да истече членарината", "Наплата од телефон или компјутер, а фискалната сметка се печати на рецепција", "Преглед за вас: кој влегол, кој платил и колку е полна теретаната, и кога не сте таму"],
     lead: "Членови, QR влез, ормари, наплата и фискални сметки на едно место. Апликацијата за членовите е со името и логото на вашата теретана. Работи на компјутерите и телефоните што веќе ги имате.",
     cta: 'Закажи бесплатна средба', copied: 'Копирано',
     sheet: { t: 'Бесплатна средба', p: 'Првиот месец е гратис. Повлечи нагоре.', pDown: 'Повлечи надолу за да затвориш.', open: 'Отвори контакт', close: 'Затвори контакт' },
@@ -143,7 +144,8 @@ const T = {
         { id: 'us', name: 'United States', st: 'Active users', p: 'In English, in dollars. Members pay automatically by card through Stripe, and Roster adds the sales tax you set.', alt: 'A woman with a tablet in a gym, USA' },
       ] },
     nav: [["Apps", "aplikacii"], ["Payments", "fiskalna"], ["Getting started", "pocetok"], ["Offer", "ponuda"], ["FAQ", "prasanja"]] as [string, string][], contact: 'Contact', home: 'Roster, home',
-    kicker: "iomys", h1a: "Gym software", h1b: "with autopay built in.",
+    kicker: "iomys", h1a: "Gym software with autopay built in.", h1b: "A member app with your name and logo.",
+    heroTicks: ["Lockers and keys, plus group classes with a schedule and bookings in the app", "QR check-in at the door and a reminder before a membership runs out", "Memberships charge themselves by card through Stripe, with your sales tax", "An overview for you: who came in, who paid and how full the gym is, even when you're not there"],
     lead: "Members, QR check-ins, lockers, autopay and sales tax in one place. The member app carries your gym's name and logo. It runs on the computers and phones you already have.",
     cta: 'Book a free meeting', copied: 'Copied',
     sheet: { t: 'Free meeting', p: 'The first month is free. Swipe up.', pDown: 'Swipe down to close.', open: 'Open contact', close: 'Close contact' },
@@ -255,7 +257,8 @@ const T = {
         { id: 'us', name: 'SAD', st: 'Aktivni korisnici', p: 'Na engleskom, u dolarima. Članovi plaćaju automatski karticom preko Stripea, a Roster dodaje porez na promet koji postavite.', alt: 'Djevojka s tabletom u teretani, SAD' },
       ] },
     nav: [["Aplikacije", "aplikacii"], ["Fiskalizacija", "fiskalna"], ["Početak", "pocetok"], ["Ponuda", "ponuda"], ["Pitanja", "prasanja"]] as [string, string][], contact: 'Kontakt', home: 'Roster, početna',
-    kicker: "iomys", h1a: "Softver za teretane", h1b: "s fiskalizacijom.",
+    kicker: "iomys", h1a: "Softver za teretane s fiskalizacijom.", h1b: "Aplikacija za članove s vašim imenom i logom.",
+    heroTicks: ["Ormarići i ključevi, grupni treninzi s rasporedom i rezervacijama u aplikaciji", "Ulaz QR kodom na vratima i podsjetnik prije isteka članarine", "Naplata s mobitela ili računala, a svaki račun ide Poreznoj upravi i dobiva JIR", "Pregled za vas: tko je ušao, tko je platio i koliko je teretana puna, i kad niste tamo"],
     lead: "Članovi, QR ulazi, ormarići, uplate, smjene i fiskalni računi na jednom mjestu. Aplikacija za članove nosi ime i logo vaše teretane. Radi na računalima i mobitelima koje već imate.",
     cta: 'Dogovorite besplatni sastanak', copied: 'Kopirano',
     sheet: { t: 'Besplatni sastanak', p: 'Prvi mjesec je besplatan. Povucite gore.', pDown: 'Povucite dolje za zatvaranje.', open: 'Otvori kontakt', close: 'Zatvori kontakt' },
@@ -931,7 +934,7 @@ export default function App() {
           <div className="hero-copy">
             <p className="kicker motto" lang="en">{MOTTO}</p>
             <h1>{t.h1a} <span className="h1-sub">{t.h1b}</span></h1>
-            <p className="lead">{t.lead.split(BRAND_LINE[lang]).flatMap((x, i) => i ? [<b key={i} className="lead-brand">{BRAND_LINE[lang]}</b>, x] : [x])}</p>
+            <ul className="hero-ticks">{t.heroTicks.map((x) => <li key={x}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{x}</li>)}</ul>
             <CallButton t={t} big />
             <a className="hero-review" href="#recenzija"><q lang="en">Top-notch technical support!</q> <span className="hr-who">· {REVIEW.name}, American Iron Gym 🇺🇸</span> <span aria-hidden="true">→</span></a>
             <ul className="hero-facts">{t.facts.map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ul>
