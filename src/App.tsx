@@ -8,6 +8,7 @@ import { haptic, project, reducedMotion, rubberband, Spring, Tracker } from './s
 
 
 const EMAIL = 'iomysagency@gmail.com'
+const INSTAGRAM = 'https://www.instagram.com/rostergyms/'
 const FORM_URL = 'https://formsubmit.co/ajax/' + EMAIL
 
 export type Lang = 'mk' | 'en' | 'hr'
@@ -1198,6 +1199,7 @@ export default function App() {
       <footer className="foot"><Logo size={26} />
         {lang === 'mk' && <nav className="foot-links" aria-label="Повеќе за Roster">{SEO_PAGES.map((p) => <a key={p.path} href={p.path}>{p.h1}</a>)}</nav>}
         <nav className="foot-links foot-legal" aria-label={LEGAL[lang].ui.privacy + ' · ' + LEGAL[lang].ui.terms}><a href={LEGAL[lang].paths.privacy}>{LEGAL[lang].ui.privacy}</a><a href={LEGAL[lang].paths.terms}>{LEGAL[lang].ui.terms}</a></nav>
+        <a className="foot-ig" href={INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram @rostergyms"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>@rostergyms</a>
         <span>{t.foot}</span></footer>
     </>
   )

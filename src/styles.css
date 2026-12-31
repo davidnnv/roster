@@ -849,3 +849,5 @@ body.menu-open .sheet, body.menu-open .sheet-back { visibility: hidden !importan
   .faq-elena img { box-shadow: none; }
   .faq-elena::after { content: ''; position: absolute; z-index: 0; left: 10%; right: 10%; bottom: -8px; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .35), rgba(0, 0, 0, 0)); }
 }
+.foot-ig { display: inline-flex; align-items: center; gap: 7px; color: var(--fg2); text-decoration: none; font-weight: 600; }
+.foot-ig:hover { color: var(--fg); text-decoration: underline; }

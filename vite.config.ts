@@ -9,7 +9,7 @@ import { LEGAL } from './legal'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const ld = (o: object) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`
-const ORG = { '@type': 'Organization', name: 'iomys', url: SITE, email: 'iomysagency@gmail.com', address: { '@type': 'PostalAddress', addressLocality: 'Скопје', addressCountry: 'MK' } }
+const ORG = { '@type': 'Organization', name: 'iomys', url: SITE, email: 'iomysagency@gmail.com', sameAs: ['https://www.instagram.com/rostergyms/'], address: { '@type': 'PostalAddress', addressLocality: 'Скопје', addressCountry: 'MK' } }
 const FONTS = 'https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Inter:wght@400;500;600&display=swap'
 
 /** What the home page is, for search engines: the software, its price in North Macedonia and who runs it. */
@@ -74,7 +74,7 @@ ${pg.blocks.map(block).join('\n')}
 <aside class="cta"><h2>Пробајте го Roster бесплатно</h2><p>Првиот месец е бесплатен, без картичка и без обврска. Закажете средба од 15 минути во вашата теретана, или пишете ни на <a class="mail" href="mailto:iomysagency@gmail.com">iomysagency@gmail.com</a>.</p><a class="btn" href="/#kontakt">Закажи бесплатна средба</a></aside>
 <nav class="more" aria-label="Повеќе за Roster"><a href="/">Roster<span>Софтвер за теретани со фискална каса</span></a>${others.map((x) => `<a href="${x.path}">${esc(x.h1)}<span>${esc(x.desc.split(':')[0])}</span></a>`).join('')}</nav>
 </main>
-<footer class="foot"><span>© 2026 iomys · Направено во Македонија</span><a href="mailto:iomysagency@gmail.com">iomysagency@gmail.com</a></footer>
+<footer class="foot"><span>© 2026 iomys · Направено во Македонија</span><span><a href="mailto:iomysagency@gmail.com">iomysagency@gmail.com</a> · <a href="https://www.instagram.com/rostergyms/" rel="noopener">Instagram @rostergyms</a></span></footer>
 </body>
 </html>
 `
@@ -118,7 +118,7 @@ ${alt}
 ${body}
 <p class="updated">${esc(u.contact)}</p>
 </main>
-<footer class="foot"><span>© 2026 iomys</span><span><a href="${L.paths.privacy}">${esc(u.privacy)}</a> · <a href="${L.paths.terms}">${esc(u.terms)}</a> · <a href="mailto:iomysagency@gmail.com">iomysagency@gmail.com</a></span></footer>
+<footer class="foot"><span>© 2026 iomys</span><span><a href="${L.paths.privacy}">${esc(u.privacy)}</a> · <a href="${L.paths.terms}">${esc(u.terms)}</a> · <a href="mailto:iomysagency@gmail.com">iomysagency@gmail.com</a> · <a href="https://www.instagram.com/rostergyms/" rel="noopener">Instagram @rostergyms</a></span></footer>
 </body>
 </html>
 `
