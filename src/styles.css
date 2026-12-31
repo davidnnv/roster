@@ -863,3 +863,7 @@ body.menu-open .sheet, body.menu-open .sheet-back { visibility: hidden !importan
 }
 .foot-ig { display: inline-flex; align-items: center; gap: 7px; color: var(--fg2); text-decoration: none; font-weight: 600; }
 .foot-ig:hover { color: var(--fg); text-decoration: underline; }
+
+/* clients strip label: small, uppercase, widely tracked, grey */
+.cl-label { margin: 0 0 28px; text-align: center; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); }
+@media (min-width: 640px) { .cl-label { font-size: 14px; } }

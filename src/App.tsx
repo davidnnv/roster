@@ -1110,8 +1110,7 @@ export default function App() {
 
         <section id="klienti" className="band clients">
           <Reveal>
-            <p className="kicker">{t.clientsK}</p>
-            <h2 className="title">{t.clientsT}</h2>
+            <h2 className="cl-label" lang="en">Proudly featuring</h2>
           </Reveal>
           <ul className="sr-only">{CLIENT_LOGOS.map((c) => <li key={c.id}>{c.name}</li>)}</ul>
           <div className="cl-marquee" aria-hidden="true">
