@@ -2,7 +2,7 @@
 //   /     Macedonian      /hr/   Croatian      /en/   English
 // `npm run build` writes /hr/index.html and /en/index.html with their own title, description and language,
 // plus links between the three (hreflang), sitemap.xml and robots.txt.
-export const SITE = 'https://roster.iomys.mk'
+export const SITE = 'https://rosterforgyms.com'
 /** The holidays: the Roster logo wears a Santa hat, on the home page and on every other page. Turned off by hand when David says so. */
 export const HOLIDAY_HAT = true
 
