@@ -54,14 +54,14 @@ const T = {
       ["Никој не влегува бесплатно", "QR-кодот важи за едно скенирање, а слика од екранот не работи. Секој рачен влез е запишан со име и време."],
       ["Касата се совпаѓа", "Секоја смена се брои посебно, без рецепционерот да знае колку треба да има. Грешка се поправа со сторно, никогаш со бришење."],
       ["Ормари и клучеви", "Ормарот се доделува при влез, во машката или женската гардероба. Се гледа кој клуч не е вратен."],
-      ["Вратата се отвора од телефон", "Членот ја отвора од апликацијата, само со важечка членарина и кога е пред теретаната. Мало Shelly реле на постоечката брава, без турникет."],
       ["Продажба и залиха", "Вода, суплементи, опрема: сметката, фискалната сметка и залихата, одеднаш. Предупредување кога нешто е при крај."],
       ["Групни тренинзи", "Распоред и резервација во апликацијата за членовите. Без доплата: кажете ни и ги вклучуваме кога ќе ви требаат."],
-      ["Вашето лого", "Името и логото на вашата теретана на секој екран, кај членовите и на рецепција. На македонски и англиски, на компјутер, таблет и телефон."],
+      ["Вашето лого", "Името и логото на вашата теретана на секој екран, кај членовите и на рецепција."],
       ['FitKit и партнери', 'Гостите од FitKit се внесуваат со еден клик. Месечен извештај по датум и име, за споредба со нивната пресметка.'],
       ['Фактури на фирми', 'Членарина што ја плаќа фирмата, со фактура, рок и потсетник за неплатените.'],
       ['Замрзнување', 'Членарината се замрзнува кога членот е болен или патува, и платените денови не се губат.'],
       ['Сите податоци во Excel', 'Со едно копче, кога сакате: членови, плаќања, посети, смени. Податоците се ваши.'],
+      ['Македонски и англиски', 'За рецепцијата и за членовите, со светла и темна тема, на компјутер, таблет и телефон.'],
     ],
     awardK: 'За членовите', awardT: 'Member of the Quarter добива маица, на подарок',
     awardP: ['Годината ја делиме на 4 поглавја. На крајот на секое, Roster сам го наоѓа најредовниот член. Вие го прогласувате и ни го кажувате неговото Instagram име и бројот на маицата. Ние ја изработуваме, со логото на вашата теретана и „powered by Roster“, ', 'бесплатно', ', како подарок и благодарност од тимот на Roster за секој член што е дел од приказната на теретаната.'],
@@ -168,14 +168,14 @@ const T = {
       ["Nobody trains for free", "The QR code works for one scan, and a screenshot doesn’t work. Every manual check-in is logged with name and time."],
       ["The till adds up", "Each shift is counted on its own, without the receptionist knowing what should be there. Mistakes are fixed with a storno, never deleted."],
       ["Lockers and keys", "A locker is assigned at check-in, in the men’s or women’s changing room. You see which key wasn’t returned."],
-      ["The door opens from the phone", "Members open it from the app, only with a valid membership and when standing at the gym. A small Shelly relay on your existing lock, no turnstile."],
       ["Sales and stock", "Water, supplements, gear: the bill, the sales tax, the receipt and the stock in one go, with a warning when something runs low."],
       ["Group classes", "Timetable and booking in the member app. At no extra cost: tell us and we switch them on when you need them."],
-      ["Your logo", "Your gym’s name and logo on every screen, for members and at the front desk. In English and Macedonian, on computer, tablet and phone."],
+      ["Your logo", "Your gym’s name and logo on every screen, for members and at the front desk."],
       ['Partner platforms', 'Guests from pass platforms are checked in with one click. A monthly report by date and name, to check against their statement.'],
       ['Autopay', 'Memberships renew by card on their own, through your Stripe account. Declined cards show up at the front desk.'],
       ['Freezing', 'A membership can be frozen when a member is ill or travelling, and the paid days are not lost.'],
       ['All your data in Excel', 'One click, whenever you like: members, payments, visits, shifts. The data is yours.'],
+      ['Macedonian and English', 'For the front desk and for members, light and dark, on computer, tablet and phone.'],
     ],
     awardK: 'For members', awardT: 'Member of the Quarter gets a T-shirt, as a gift',
     awardP: ['We split the year into 4 chapters. At the end of each, Roster finds the most regular member on its own. You announce them and tell us their Instagram name and T-shirt size. We make it, with your gym’s logo and “powered by Roster”, ', 'free', ', as a gift and a thank-you from the Roster team to every member who is part of the gym’s story.'],
@@ -282,14 +282,14 @@ const T = {
       ["Nitko ne trenira besplatno", "QR kod vrijedi za jedno skeniranje, a snimka zaslona ne radi. Svaki ručni ulaz bilježi se s imenom i vremenom."],
       ["Blagajna se slaže", "Svaka smjena broji se zasebno, a da recepcionar ne zna koliko bi trebalo biti. Greške se ispravljaju stornom, nikad brisanjem."],
       ["Ormarići i ključevi", "Ormarić se dodjeljuje pri ulazu, u muškoj ili ženskoj svlačionici. Vidite koji ključ nije vraćen."],
-      ["Vrata se otvaraju mobitelom", "Član ih otvara iz aplikacije, samo s važećom članarinom i kad je ispred teretane. Mali Shelly relej na postojećoj bravi, bez okretišta."],
       ["Prodaja i zaliha", "Voda, suplementi, oprema: fiskalni račun i zaliha odjednom, s upozorenjem kad nešto ponestaje."],
       ["Grupni treninzi", "Raspored i rezervacija u aplikaciji za članove. Bez doplate: javite nam i uključujemo ih kad vam zatrebaju."],
-      ["Vaš logo", "Ime i logo vaše teretane na svakom zaslonu, kod članova i na recepciji. Na računalu, tabletu i mobitelu."],
+      ["Vaš logo", "Ime i logo vaše teretane na svakom zaslonu, kod članova i na recepciji."],
       ['FitKit i partneri', 'FitKit gosti ulaze jednim klikom. Mjesečni izvještaj po datumu i imenu, za usporedbu s njihovim obračunom.'],
       ['Fiskalizacija', 'Svaki račun dobiva JIR od Porezne uprave, a ispisuje se na običnom pisaču na recepciji, i s mobitela.'],
       ['Zamrzavanje', 'Članarina se može zamrznuti kad je član bolestan ili na putu, a plaćeni dani se ne gube.'],
       ['Svi podaci u Excelu', 'Jednim klikom, kad god želite: članovi, uplate, dolasci, smjene. Podaci su vaši.'],
+      ['Makedonski i engleski', 'Za recepciju i za članove, svijetla i tamna tema, na računalu, tabletu i mobitelu.'],
     ],
     awardK: 'Za članove', awardT: 'Član tromjesečja dobiva majicu, na dar',
     awardP: ['Godinu dijelimo na 4 poglavlja. Na kraju svakog Roster sam pronalazi najredovitijeg člana. Vi ga objavite i javite nam njegovo Instagram ime i veličinu majice. Mi je izrađujemo, s logom vaše teretane i „powered by Roster”, ', 'besplatno', ', kao dar i zahvalu Roster tima svakom članu koji je dio priče teretane.'],
@@ -811,6 +811,75 @@ const WALL_CONSENT: Record<Lang, string> = {
 // the people in the handshake photo agreed to be shown on this website
 // the hero sentence about the member app carrying the gym's own name and logo, shown in bold
 /** Own-brand section: the member app carries the gym's logo and name once the gym adds its logo. */
+// the door opening from the member app (Shelly relay on the gym's own electric lock), on request
+const DOOR: Record<Lang, { k: string; t: string; p: string; steps: [string, string][]; ticks: string[]; note: string; cta: string; btn: string; ok: string; lock: string; alt: string }> = {
+  mk: {
+    k: 'По желба', t: 'Вратата се отвора од телефон',
+    p: 'Ако сакате, ја поврзуваме вашата врата со Roster. Членот притиска „Отвори“ во апликацијата и вратата се отклучува, без картички, без клучеви и без турникет.',
+    steps: [['Членот притиска Отвори', 'Во апликацијата со името и логото на вашата теретана.'], ['Roster проверува', 'Важечка членарина, одобрен телефон, дека е пред теретаната и работното време. Ако нешто не е во ред, вратата останува заклучена.'], ['Бравата се отклучува', 'За неколку секунди, а влезот се брои како посета.']],
+    ticks: ['Рецепцијата отвора од компјутер за гости, нови членови и доставувачи', 'Секое отворање се запишува: кој, кога, и зошто не успеало', 'Мало Shelly реле на вашата електрична брава, без менување на вратата'],
+    note: 'Се договара посебно со секоја теретана: каква брава имате, монтажа и цена на уредот.', cta: 'Прашајте за вашата врата',
+    btn: 'Отвори: Влез', ok: 'Отворено, влези', lock: 'Shelly реле', alt: 'Копче Отвори во апликацијата за членови ја отклучува вратата на теретаната',
+  },
+  en: {
+    k: 'On request', t: 'The door opens from the phone',
+    p: 'If you want, we connect your door to Roster. The member taps “Open” in the app and the door unlocks: no cards, no keys, no turnstile.',
+    steps: [['The member taps Open', 'In the app with your gym’s name and logo.'], ['Roster checks', 'A valid membership, an approved phone, that they are at the gym, and opening hours. If anything is off, the door stays locked.'], ['The lock opens', 'For a few seconds, and the entry counts as a visit.']],
+    ticks: ['The front desk opens it from the computer for guests, new members and deliveries', 'Every opening is logged: who, when, and why it failed', 'A small Shelly relay on your electric lock, no new door needed'],
+    note: 'Arranged with each gym: what lock you have, installation and the price of the device.', cta: 'Ask about your door',
+    btn: 'Open: Entrance', ok: 'Open, come in', lock: 'Shelly relay', alt: 'The Open button in the member app unlocks the gym door',
+  },
+  hr: {
+    k: 'Po želji', t: 'Vrata se otvaraju mobitelom',
+    p: 'Ako želite, vaša vrata povezujemo s Rosterom. Član pritisne „Otvori“ u aplikaciji i vrata se otključaju, bez kartica, bez ključeva i bez okretišta.',
+    steps: [['Član pritisne Otvori', 'U aplikaciji s imenom i logom vaše teretane.'], ['Roster provjerava', 'Važeću članarinu, odobreni mobitel, da je ispred teretane i radno vrijeme. Ako nešto nije u redu, vrata ostaju zaključana.'], ['Brava se otključa', 'Na nekoliko sekundi, a ulaz se broji kao dolazak.']],
+    ticks: ['Recepcija otvara s računala za goste, nove članove i dostavljače', 'Svako otvaranje se bilježi: tko, kada i zašto nije uspjelo', 'Mali Shelly relej na vašoj električnoj bravi, bez mijenjanja vrata'],
+    note: 'Dogovara se posebno sa svakom teretanom: kakvu bravu imate, montaža i cijena uređaja.', cta: 'Pitajte za svoja vrata',
+    btn: 'Otvori: Ulaz', ok: 'Otvoreno, uđi', lock: 'Shelly relej', alt: 'Gumb Otvori u aplikaciji za članove otključava vrata teretane',
+  },
+}
+
+function DoorSection({ lang }: { lang: Lang }) {
+  const d = DOOR[lang]
+  return (
+    <section id="vrata" className="band doors">
+      <div className="wl-grid2">
+        <Reveal className="wl-copy">
+          <p className="kicker">{d.k}</p>
+          <h2 className="title">{d.t}</h2>
+          <p className="wl-lead">{d.p}</p>
+          <ol className="door-steps">{d.steps.map(([h, x]) => <li key={h}><b>{h}</b><span>{x}</span></li>)}</ol>
+          <ul className="ticks">{d.ticks.map((y) => <li key={y}>{y}</li>)}</ul>
+          <p className="door-note">{d.note}</p>
+          <a className="btn primary" href="#kontakt">{d.cta}</a>
+        </Reveal>
+        <Reveal delay={150} className="wl-visual">
+          <div className="door-pair" role="img" aria-label={d.alt}>
+            <div className="door-phone" aria-hidden="true">
+              <span className="door-app-top"><i /><b /></span>
+              <span className="door-app-card"><b /><i /><i /></span>
+              <span className="grow" />
+              <span className="door-app-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21" /><path d="M3 21h18" /><path d="M15 12h.01" /></svg>{d.btn}</span>
+              <span className="door-app-ok">✓ {d.ok}</span>
+            </div>
+            <span className="wl-arrow" aria-hidden="true">→</span>
+            <svg className="door-art" viewBox="0 0 180 220" aria-hidden="true">
+              <rect x="20" y="14" width="120" height="196" rx="6" className="door-frame" />
+              <rect x="32" y="26" width="96" height="184" rx="3" className="door-leaf" />
+              <circle cx="112" cy="122" r="5" className="door-knob" />
+              <rect x="100" y="60" width="26" height="30" rx="5" className="door-relay" />
+              <circle cx="107" cy="69" r="2.4" className="door-led" />
+              <path d="M113 60c0-10 10-18 22-18" className="door-wave" />
+              <path d="M113 60c0-16 16-28 34-28" className="door-wave w2" />
+            </svg>
+          </div>
+          <p className="door-cap">{d.lock}</p>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
 const WL: Record<Lang, { k: string; t: string; p: string; how: string; ex: string; before: string; after: string; ticks: string[]; note: string; alt: string }> = {
   mk: {
     k: 'Вашата апликација', t: 'Вашето лого. Вашето име. Без Roster.',
@@ -879,11 +948,10 @@ const FI = {
   rcpt: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z" /><path d="M9 8h6M9 12h6M9 16h3" /></svg>,
   snow: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17" /><path d="m9.5 4 2.5 2 2.5-2M9.5 20l2.5-2 2.5 2" /></svg>,
   xls: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" /><path d="M3.5 9h17M3.5 14.5h17M10 9v11.5" /></svg>,
-  door: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21" /><path d="M3 21h18" /><path d="M15 12h.01" /></svg>,
   globe: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>,
 }
-// one icon per card in the same order as t.features; the 10th card differs per language
-const featIcons = (lang: Lang) => [FI.off, FI.qr, FI.till, FI.key, FI.door, FI.bag, FI.cal, FI.logo, FI.users, lang === 'en' ? FI.card : lang === 'hr' ? FI.rcpt : FI.inv, FI.snow, FI.xls]
+// one icon per card in the same order as t.features; the 9th card differs per language
+const featIcons = (lang: Lang) => [FI.off, FI.qr, FI.till, FI.key, FI.bag, FI.cal, FI.logo, FI.users, lang === 'en' ? FI.card : lang === 'hr' ? FI.rcpt : FI.inv, FI.snow, FI.xls, FI.globe]
 
 /** ssrLang: the build renders the page to HTML ahead of time (vite.config.ts), so search engines read the text without running JavaScript. */
 export default function App({ ssrLang }: { ssrLang?: Lang } = {}) {
@@ -1001,6 +1069,8 @@ export default function App({ ssrLang }: { ssrLang?: Lang } = {}) {
           </div>
           <p className="brand-note">{WL[lang].note}</p>
         </section>
+
+        <DoorSection lang={lang} />
 
         <section className="band kio">
           <div className="kio-grid">
