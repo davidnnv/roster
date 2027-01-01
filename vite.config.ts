@@ -18,7 +18,7 @@ function homeData(l: PageLang): string {
   const app: Record<string, unknown> = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Roster', url: SITE + P.path, description: P.desc,
     applicationCategory: 'BusinessApplication', applicationSubCategory: l === 'en' ? 'Gym management software' : l === 'hr' ? 'Softver za teretane' : 'Софтвер за теретани',
     operatingSystem: 'Web, Windows, macOS, Android, iOS', inLanguage: l, publisher: ORG }
-  if (l === 'mk') app.offers = { '@type': 'AggregateOffer', priceCurrency: 'MKD', lowPrice: 1190, highPrice: 3830, offerCount: 3, description: 'Првиот месец бесплатно' }
+  if (l === 'mk') app.offers = { '@type': 'AggregateOffer', priceCurrency: 'MKD', lowPrice: 1190, highPrice: 1990, offerCount: 2, description: 'Првиот месец бесплатно' }
   return ld(app)
 }
 
@@ -36,7 +36,7 @@ function seoPage(pg: SeoPage): string {
       { '@type': 'ListItem', position: 1, name: 'Roster', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: pg.h1, item: url }] }),
     faq.length ? ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }) : '',
     pg.path === '/ceni/' ? ld({ '@context': 'https://schema.org', '@type': 'Product', name: 'Roster', description: pg.desc, brand: { '@type': 'Brand', name: 'Roster' },
-      offers: [['Старт', 1190], ['Стандард', 1990], ['Ланец', 3830]].map(([n, p]) => ({ '@type': 'Offer', name: n, price: p, priceCurrency: 'MKD', url, availability: 'https://schema.org/InStock' })) }) : '',
+      offers: [['Старт', 1190], ['Стандард', 1990]].map(([n, p]) => ({ '@type': 'Offer', name: n, price: p, priceCurrency: 'MKD', url, availability: 'https://schema.org/InStock' })) }) : '',
   ].join('\n')
   const others = SEO_PAGES.filter((x) => x.path !== pg.path)
   return `<!doctype html>
