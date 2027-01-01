@@ -23,7 +23,7 @@ type Rc = { img: string; name: string; city: string; head: string; rows: [string
 
 const T = {
   mk: {
-    sx: '', perMo: 'месечно',
+    sx: '', perMo: 'месечно', billYear: 'Годишно', billFree: '2 месеци бесплатно', billMonth: 'Месечно', yearLine: 'Плаќате 10 од 12 месеци: {total} годишно',
     ctry: { k: 'Каде работи Roster', t: 'Една апликација, прилагодена за секоја земја', p: 'Јазикот, валутата и сметките се по правилата на земјата каде е вашата теретана.',
       list: [
         { id: 'mk', name: 'Македонија', st: 'Активни корисници', p: 'На македонски, во денари. Фискалната сметка се печати на печатачот Synergy на рецепција, и кога наплаќате од телефон.', alt: 'Roster маичка, Македонија' },
@@ -137,7 +137,7 @@ const T = {
     canvas: 'Телефонот на членот се прислонува на читачот, QR-кодот се чита и влезот е одобрен',
   },
   en: {
-    sx: '-en', perMo: '/ month',
+    sx: '-en', perMo: '/ month', billYear: 'Yearly', billFree: '2 months free', billMonth: 'Monthly', yearLine: 'Pay 10 of 12 months: {total} a year',
     ctry: { k: 'Where Roster works', t: 'One app, made for each country', p: 'Language, currency and receipts follow the rules of the country your gym is in.',
       list: [
         { id: 'mk', name: 'North Macedonia', st: 'Active users', p: 'In Macedonian, in denars. The fiscal receipt prints on the Synergy printer at the front desk, also when you charge from a phone.', alt: 'Roster T-shirt, North Macedonia' },
@@ -251,7 +251,7 @@ const T = {
     canvas: 'A member’s phone rests on the reader, the QR code is read and the entry is approved',
   },
   hr: {
-    sx: '-hr', perMo: 'mjesečno',
+    sx: '-hr', perMo: 'mjesečno', billYear: 'Godišnje', billFree: '2 mjeseca gratis', billMonth: 'Mjesečno', yearLine: 'Plaćate 10 od 12 mjeseci: {total} godišnje',
     ctry: { k: 'Gdje radi Roster', t: 'Jedna aplikacija, prilagođena svakoj zemlji', p: 'Jezik, valuta i računi prate pravila zemlje u kojoj je vaša teretana.',
       list: [
         { id: 'mk', name: 'Sjeverna Makedonija', st: 'Aktivni korisnici', p: 'Na makedonskom, u denarima. Fiskalni račun ispisuje se na Synergy pisaču na recepciji, i kad naplaćujete s mobitela.', alt: 'Roster majica, Sjeverna Makedonija' },
@@ -609,6 +609,15 @@ function OwnerScreen({ t }: { t: Dict }) {
 // the Christmas offer ends after 6 January (Skopje time, UTC+1): from 7 January 00:00 the regular prices show on their own
 const XMAS = Date.now() < Date.UTC(2027, 0, 6, 23)
 
+// a yearly plan is paid at once for 10 months and runs 12: "1.490 ден." → 1.242 a month, 14.900 a year
+function yearPrice(p: string, lang: Lang): { month: string; total: string } | null {
+  const m = p.match(/^(\D*)([\d.,]+)(.*)$/)
+  if (!m) return null
+  const n = Number(m[2].replace(/[.,]/g, ''))
+  const f = (x: number) => m[1] + x.toLocaleString(lang === 'en' ? 'en-US' : 'de-DE') + m[3]
+  return { month: f(Math.round(n * 10 / 12)), total: f(n * 10) }
+}
+
 // Roster's motto: one line, kept in English on every language, like a brand signature
 const MOTTO = 'Your gym. Your app.'
 
@@ -876,6 +885,8 @@ const FI = {
 const featIcons = (lang: Lang) => [FI.off, FI.qr, FI.till, FI.key, FI.bag, FI.cal, FI.logo, FI.users, lang === 'en' ? FI.card : lang === 'hr' ? FI.rcpt : FI.inv, FI.snow, FI.xls, FI.globe]
 
 export default function App() {
+  // the yearly plan is shown first: it saves the gym two months
+  const [yearly, setYearly] = useState(true)
   const [featAll, setFeatAll] = useState(false)
   // each language has its own address: / Macedonian, /hr/ Croatian, /en/ English (see seo.config.ts)
   const [lang, setLangS] = useState<Lang>(() => {
@@ -1200,7 +1211,8 @@ export default function App() {
               <p className="price">{t.priceN} <span>{t.per}</span></p>
               <p>{XMAS ? t.offerP : t.offerPAfter}</p>
             </div>
-            <div className="tiers">{t.tiers.map(([h, w, pr0, was0], i) => { const pr = XMAS || !was0 ? pr0 : was0, was = XMAS ? was0 : undefined; return <div key={h} className={i === 1 ? 'tier hot' : 'tier'}>{(i === 1 || was) && <div className="tier-tags">{i === 1 && <span className="tier-tag hot">{t.tierHot}</span>}{was && <span className="tier-tag xmas">{t.tierXmas}</span>}</div>}<h3>{h}</h3><p>{w}</p><ul className="tier-inc">{(i === 2 ? [TIER_INC[lang].chain, ...TIER_INC[lang].all, TIER_INC[lang].std] : i === 1 ? [...TIER_INC[lang].all, TIER_INC[lang].std] : TIER_INC[lang].all).map((x) => <li key={x}>{x}</li>)}</ul><span className="tier-price"><b>{pr}</b>{/\d/.test(pr) && <small>{t.perMo}</small>}{was && <span className="tier-was"><s><span className="sr-only">{t.tierWas} </span>{was}</s><span className="tier-off">−20%</span></span>}</span></div> })}</div>
+            <div className="bill" role="group" aria-label={`${t.billYear} / ${t.billMonth}`}><button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>{t.billYear} <em>{t.billFree}</em></button><button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>{t.billMonth}</button></div>
+            <div className="tiers">{t.tiers.map(([h, w, pr0, was0], i) => { const prM = XMAS || !was0 ? pr0 : was0, yp = yearly ? yearPrice(prM, lang) : null, pr = yp ? yp.month : prM, was = XMAS && !yp ? was0 : undefined; return <div key={h} className={i === 1 ? 'tier hot' : 'tier'}>{(i === 1 || (XMAS && was0)) && <div className="tier-tags">{i === 1 && <span className="tier-tag hot">{t.tierHot}</span>}{XMAS && was0 && <span className="tier-tag xmas">{t.tierXmas}</span>}</div>}<h3>{h}</h3><p>{w}</p><ul className="tier-inc">{(i === 2 ? [TIER_INC[lang].chain, ...TIER_INC[lang].all, TIER_INC[lang].std] : i === 1 ? [...TIER_INC[lang].all, TIER_INC[lang].std] : TIER_INC[lang].all).map((x) => <li key={x}>{x}</li>)}</ul><span className="tier-price"><b>{pr}</b>{/\d/.test(pr) && <small>{t.perMo}</small>}{was && <span className="tier-was"><s><span className="sr-only">{t.tierWas} </span>{was}</s><span className="tier-off">−20%</span></span>}{yp && <span className="tier-year">{t.yearLine.replace('{total}', yp.total)}</span>}</span></div> })}</div>
             <p className="addon"><span aria-hidden="true">+</span> {t.addon}</p>
             <ul className="incl" aria-label={t.inclK}><li className="incl-k">{t.inclK}</li>{t.incl.map(([h, tag]) => <li key={h} className="incl-i"><span aria-hidden="true">✓</span><span>{h}{tag && <> <em>{tag}</em></>}</span></li>)}</ul>
             <p className="small">{t.offerS}</p>
