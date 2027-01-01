@@ -725,7 +725,7 @@ function MobileMenu({ t, lang, setLang, theme, setTheme }: { t: Dict; lang: Lang
   return (
     <>
       <button className={'burger' + (open ? ' on' : '')} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mmenu" aria-label={open ? m.close : m.open}><i /><i /><i /></button>
-      {createPortal(<>
+      {typeof document !== 'undefined' && createPortal(<>
       <div className={'mmenu-back' + (open ? ' on' : '')} onClick={() => setOpen(false)} aria-hidden="true" />
       <div id="mmenu" className={'mmenu' + (open ? ' on' : '')} role="dialog" aria-modal="true" aria-label={m.open} inert={!open}>
         <button className="burger on mm-close" onClick={() => setOpen(false)} aria-label={m.close}><i /><i /><i /></button>
@@ -884,12 +884,14 @@ const FI = {
 // one icon per card in the same order as t.features; the 9th card differs per language
 const featIcons = (lang: Lang) => [FI.off, FI.qr, FI.till, FI.key, FI.bag, FI.cal, FI.logo, FI.users, lang === 'en' ? FI.card : lang === 'hr' ? FI.rcpt : FI.inv, FI.snow, FI.xls, FI.globe]
 
-export default function App() {
+/** ssrLang: the build renders the page to HTML ahead of time (vite.config.ts), so search engines read the text without running JavaScript. */
+export default function App({ ssrLang }: { ssrLang?: Lang } = {}) {
   // the yearly plan is shown first: it saves the gym two months
   const [yearly, setYearly] = useState(true)
   const [featAll, setFeatAll] = useState(false)
   // each language has its own address: / Macedonian, /hr/ Croatian, /en/ English (see seo.config.ts)
   const [lang, setLangS] = useState<Lang>(() => {
+    if (ssrLang) return ssrLang
     const ok = (v: string | null) => (LANGS.some((l) => l[0] === v) ? (v as Lang) : null)
     const fromPath = location.pathname.match(/^\/(hr|en)(\/|$)/)?.[1] as Lang | undefined
     if (fromPath) { store.set('roster.site.lang', fromPath); return fromPath }
@@ -899,7 +901,7 @@ export default function App() {
     else if (location.search.includes('lang=')) history.replaceState(null, '', '/' + location.hash)
     return want
   })
-  const [theme, setThemeS] = useState<Theme>(() => (store.get('roster.site.theme') as Theme) ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
+  const [theme, setThemeS] = useState<Theme>(() => ssrLang ? 'dark' : (store.get('roster.site.theme') as Theme) ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
   const setLang = (l: Lang) => { setLangS(l); store.set('roster.site.lang', l); history.pushState(null, '', langPath(l) + location.hash) }
   useEffect(() => {
     const back = () => { const m = location.pathname.match(/^\/(hr|en)(\/|$)/)?.[1] as Lang | undefined; setLangS(m ?? 'mk') }

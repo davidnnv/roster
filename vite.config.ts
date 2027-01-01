@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from 'vite'
+import { createServer, defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { viteSingleFile } from 'vite-plugin-singlefile'
 import fs from 'node:fs'
@@ -129,9 +129,15 @@ function languagePages(): Plugin {
   return {
     name: 'language-pages',
     apply: 'build',
-    closeBundle() {
+    async closeBundle() {
       const out = path.resolve('dist')
       const base = fs.readFileSync(path.join(out, 'index.html'), 'utf8')
+      // the home page as HTML: search engines read the headings and text without running JavaScript
+      const vs = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error', configFile: false, plugins: [react()] })
+      const { renderToString } = await import('react-dom/server')
+      const { createElement } = await import('react')
+      const App = (await vs.ssrLoadModule('/src/App.tsx')).default
+      const ssr = (l: PageLang) => renderToString(createElement(App, { ssrLang: l }))
       const langs = Object.keys(PAGES) as PageLang[]
       const alternates = langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${PAGES[l].path}">`).join('\n')
         + `\n<link rel="alternate" hreflang="x-default" href="${SITE}/">`
@@ -144,6 +150,7 @@ function languagePages(): Plugin {
           .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(P.desc)}">`)
           .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(P.title)}">`)
           .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(P.og)}">`)
+          .replace('<div id="root"></div>', `<div id="root">${ssr(l)}</div>`)
           .replace('</head>', `${homeData(l)}\n<link rel="canonical" href="${SITE}${P.path}">\n${alternates}\n<meta property="og:url" content="${SITE}${P.path}">\n<meta property="og:locale" content="${P.locale}">\n<meta property="og:type" content="website">\n</head>`)
         const dir = path.join(out, P.path)
         fs.mkdirSync(dir, { recursive: true })
@@ -163,6 +170,7 @@ function languagePages(): Plugin {
       const urls = langs.map((l) => `  <url>\n    <loc>${SITE}${PAGES[l].path}</loc>\n    <lastmod>${today}</lastmod>\n${langs.map((a) => `    <xhtml:link rel="alternate" hreflang="${a}" href="${SITE}${PAGES[a].path}"/>`).join('\n')}\n  </url>`).join('\n')
       const own = [...SEO_PAGES.map((pg) => pg.path), ...(['mk', 'en', 'hr'] as const).flatMap((l) => [LEGAL[l].paths.privacy, LEGAL[l].paths.terms])].map((pth) => `  <url>\n    <loc>${SITE}${pth}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`).join('\n')
       fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n${own}\n</urlset>\n`)
+      await vs.close()
       fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
     },
   }

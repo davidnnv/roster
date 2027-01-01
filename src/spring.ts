@@ -2,7 +2,7 @@
 // It is described by a damping ratio (1 = no overshoot) and a response in seconds,
 // always continues from the value on screen and carries its velocity through a re-target.
 
-export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+export const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Where a flick would come to rest (Apple's projection, the same decay as scrolling). */
 export function project(velocity: number, rate = 0.998) {
