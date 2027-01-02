@@ -35,8 +35,6 @@ function seoPage(pg: SeoPage): string {
     ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Roster', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: pg.h1, item: url }] }),
     faq.length ? ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }) : '',
-    pg.path === '/ceni/' ? ld({ '@context': 'https://schema.org', '@type': 'Product', name: 'Roster', description: pg.desc, brand: { '@type': 'Brand', name: 'Roster' },
-      offers: [['Старт', 1190], ['Стандард', 1990]].map(([n, p]) => ({ '@type': 'Offer', name: n, price: p, priceCurrency: 'MKD', url, availability: 'https://schema.org/InStock' })) }) : '',
   ].join('\n')
   const others = SEO_PAGES.filter((x) => x.path !== pg.path)
   return `<!doctype html>
